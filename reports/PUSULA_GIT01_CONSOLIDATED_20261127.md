@@ -1,6 +1,6 @@
 **PUSULA — HR-LEDGER02 / GIT01 konsolide sonuç raporu · 27.11.2026**
 
-HR-LEDGER02'nin istenen kaynak geliştirmeleri ve yerel kabulü tamamlandı. Canlı kullanım kabulü yapılmadı. GIT01 teslimatı commit/push aşamasında; henüz push başarısı iddia edilmiyor.
+HR-LEDGER02'nin istenen kaynak geliştirmeleri ve yerel kabulü tamamlandı. Canlı kullanım kabulü yapılmadı. Güvenli kaynak teslimatı origin/main üzerinde doğrulandı.
 
 | Görev | Sonuç |
 |---|---|
@@ -39,9 +39,9 @@ Effect bulgusu gizlenmedi: Prisma 7.10.1 korunarak Effect 3.22.1 exact override,
 
 Yerel rapor performansı her rapor/format başına 10 örnekle ölçüldü; iki fixture'da toplam 180 handler örneği. Driver çağrısı, byte ve heap/RSS farkları ayrıntılı JSON'dadır. Stored function iç SQL sayısı, HTTP/Neon, soğuk başlangıç ve büyük hacim ölçümü değildir; hızlanma yüzdesi verilmez. Sentetik GET bütçeleri 1/1/1 korunur.
 
-Depo: https://github.com/akinarslan/muhasebe-saas. Remote origin, hedef main. Kaynak kabulü tamamlandı. Yerel commitler: 751d5f04bb9db4cc159a315b17464e3e2f0280c4 — feat(pusula): deliver verified finance and personnel workspace; b4bc4d9b251c3298fb19a1c7aa6a70cee7bac09e — chore(deps): pin secure framework and reporting toolchain. Main birleştirme/push PENDING; uzak eşitlik veya push başarısı iddia edilmez.
+Depo: https://github.com/akinarslan/muhasebe-saas. Remote origin, hedef main. Kaynak teslimat commit'i: 84664dbb9f559a806bd72eb7e94f3f2256029261. Commit mesajı: merge(pusula): deliver verified finance and personnel development to main. Push sonucu: PASS — fast-forward. Doğrulanan uzak main SHA: 84664dbb9f559a806bd72eb7e94f3f2256029261; teslimat worktree SHA ile eşleşti. Bu kayıt kaynak teslimatının doğrulamasıdır; raporun kendi commit SHA'sı final konsol teyidinde ayrıca verilir.
 
-GIT01 kalıcı kuralı AGENTS.md ve ROADMAP.md'ye eklendi. İşlem öncesi kaynak branch feat/pusula-v030-neon-cloud idi; main ile 16/60 ayrı commit vardı. Teslimat izole delivery/git01-20261127 worktree'sinde hazırlanır; kullanıcı değişiklikleri silinmez, force push/reset/rebase yapılmaz. Birleştirme/push sonucu henüz PENDING.
+GIT01 kalıcı kuralı AGENTS.md ve ROADMAP.md'ye eklendi. İşlem öncesi kaynak branch feat/pusula-v030-neon-cloud idi; main ile 16/60 ayrı commit vardı. Teslimat izole delivery/git01-20261127 worktree'sinde hazırlanır; kullanıcı değişiklikleri silinmez, force push/reset/rebase yapılmaz. Birleştirme ve aktarılan dosyalar teslimat manifestinde kayıtlıdır.
 
 Aktarım kapsamı: doğrulanmış src, Prisma M018–M020/schema, PDF font/lisansı, yerel DB/test araçları, seçili regresyonlar, kabul raporları, iki incelenmiş ekran görüntüsü ve GIT01 kuralları. Açık stage listesi kullanılır; git add . kullanılmaz. Aktarım dışı: env/credential ve yerel arm paketleri, gerçek veriler, PostgreSQL data directory, node_modules, .next, loglar, gereksiz test çıktıları, incelenmemiş eski backup/closer/operasyon dosyaları. Kalan değişikliklerin tam listesi teslimat envanterindedir; bu dosyalar kayıp veya başarı sayılmaz.
 
@@ -54,3 +54,7 @@ Son kaynak kabulü sonrası ölçüm (2026-11-27T19:22:25.345Z): C: 21895516160 
 HR11 WorkOrder/stok/demirbaş maliyet modeli ve aktarımı; FIN01–FIN12 kalan ürün/canlı kapsamları; RPT01–03; DOC02/08/09; FX01; USR01; UI insan kabulü; PERF02; P03/P06–P11; BCK01 ve canlı dağıtım açık kalır. Bu yerel kabul bunları kapatmaz. Sonraki geliştirme otomatik başlatılmadı.
 
 Ayrıntılar: [teknik rapor](reports/PUSULA_HR_LEDGER02_IMPLEMENTATION_20261127.md), [son doğrulama](reports/PUSULA_GIT01_FINAL_VALIDATION_20261127.json), [kabul ayrıntıları](reports/PUSULA_HR_LEDGER02_ACCEPTANCE_DETAILS_20261127.json). Önceki raporlar korundu. Sonraki öneri, kalan ürün/canlı kabul kapsamını kullanıcıyla seçmektir; yeni görev başlatılmadı.
+
+Teslimat sonrası doğrulama: birleşmiş main ağacında secretsiz production build PASS; mevcut manuel workflow için 2 dosyada 65 test PASS. 629 takipli dosya tarandı; gerçek env dosyası yok, .env.example sır alanları boş. Kaynak teslimatında 566 dosya main başlangıcından farklıdır; tam liste ve 316 korunmuş yerel dosya reports/PUSULA_GIT01_DELIVERY_MANIFEST_20261127.json dosyasındadır.
+
+Git checkout checksum düzeltmesi: beş eski migration dosyasındaki tek CRLF dizisini Git text filtresi kaldırıyordu. Migration kuralı -text yapılarak kabul edilmiş kaynak byte'ları Git nesnelerine aynen kaydedildi. Çalışma kaynağı ve veritabanı geçmişi değiştirilmedi; M001–M019 checksum 19/19 korunuyor. Kanıt: reports/PUSULA_GIT01_CANONICAL_BYTES_20261127.json. Canlı checksum uyumluluğu sınanmadı.

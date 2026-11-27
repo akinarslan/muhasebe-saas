@@ -1,0 +1,40 @@
+{
+  "status": "CANONICAL_GIT_BYTE_REVIEW_PASS",
+  "canonicalSourceChanged": false,
+  "databaseHistoryChanged": false,
+  "canonicalRootAndIndexMatched": 19,
+  "changedGitArtifacts": [
+    {
+      "path": "prisma/migrations/202610160004_auth_mfa/migration.sql",
+      "previousGitBlobSha256": "eced9930cf54c6253430f3a5b3a77d4e98906ee6978b620769be8af181359abb",
+      "validatedCanonicalSha256": "96a7e660105b3ff8f897e0894d6eb8ceea3ee7152a4747c04cd1cbf449020644",
+      "restoredCRLF": 1
+    },
+    {
+      "path": "prisma/migrations/202610160005_authorization/migration.sql",
+      "previousGitBlobSha256": "813bb385499c1f39c7a808ca030ac8f9585ddbb4db32bbfa0d7b6f6858b04a98",
+      "validatedCanonicalSha256": "27bfae7c1ba1622774e57d4fe226893f46089b5c68bef3e8779fe2c7c7ed899a",
+      "restoredCRLF": 1
+    },
+    {
+      "path": "prisma/migrations/202610160007_resource_policy/migration.sql",
+      "previousGitBlobSha256": "014cf289639104b7549448d0a0c752feb153c7be07cc707eaa9cfe55a48cba6d",
+      "validatedCanonicalSha256": "b0154ad979dd5a3ba077dbfa65379fee95eb420283b59166c2c52ca0a986bd86",
+      "restoredCRLF": 1
+    },
+    {
+      "path": "prisma/migrations/202610160008_company_metadata/migration.sql",
+      "previousGitBlobSha256": "5aa71bc7fd52a4d06b053623205dbe9f5530959bd46682dd7030722c1f2955ec",
+      "validatedCanonicalSha256": "db552670276d5e5d5b7ed37a78cc618bac9a79d8dc3e5d72cabe239dd4e7d36a",
+      "restoredCRLF": 1
+    },
+    {
+      "path": "prisma/migrations/202610170012_cloud_catalog_controls/migration.sql",
+      "previousGitBlobSha256": "5179a9075660b49861b9176fc5713e28c6ee59109f083473525a1209a77ced39",
+      "validatedCanonicalSha256": "ee460b6466adbae8755b64840af36de3eb4d52756947ce6e6153fb2a791e2e2e",
+      "restoredCRLF": 1
+    }
+  ],
+  "explanation": "Restore one pre-existing CRLF byte sequence removed by the old Git text filter in each of five historical blobs; source/accepted SQL bytes were never edited.",
+  "formatExceptions": "Whitespace in checksum-protected canonical SQL is intentionally preserved."
+}
