@@ -1,0 +1,1417 @@
+{
+  "evidence": [
+    {
+      "scenario": "fresh",
+      "status": "PASS",
+      "checks": [
+        "real-prisma-to-17-minimum-role",
+        "synthetic-legacy-records-relations-and-decimals-preserved",
+        "repeat-setup-idempotent-17-history",
+        "runtime-is-not-table-owner",
+        "cross-company-read-denied",
+        "cross-tenant-read-denied",
+        "transaction-local-scope-cleared",
+        "cross-tenant-insert-denied",
+        "cross-tenant-update-denied",
+        "cross-company-update-denied",
+        "composite-scope-fk-rejected",
+        "rollback-and-pooled-scope-cleared",
+        "same-pooled-connection-scope-reuse",
+        "explicit-deny-over-master",
+        "inactive-membership-and-revocation",
+        "activity-permission-isolation",
+        "real-ledger-command-two-balanced-postings",
+        "finance-posting-immutable",
+        "unbalanced-journal-transaction-rejected",
+        "56-tables-42-forced-rls",
+        "generated-prisma-real-runtime-identity",
+        "prisma-authorized-and-denied-read",
+        "prisma-authorized-write-rolled-back",
+        "prisma-cross-scope-write-rejected",
+        "prisma-decimal-exact",
+        "prisma-pooled-connection-rollback-scope-clear",
+        "repeat-setup-preserves-real-synthetic-ledger"
+      ],
+      "directory": "D:\\PUSULA-Local-Tests\\HR_LEDGER01_20261127_8f43e0b2\\.data\\r2-fixtures\\7e847204-e724-4c70-a305-c0e609358310",
+      "stopped": true,
+      "preservation": {
+        "before": {
+          "Tenant": {
+            "count": 2,
+            "hash": "3dce2ad50efe08d8bab3e4626975f45e"
+          },
+          "LegalEntity": {
+            "count": 2,
+            "hash": "0e202554e11dee27f9305722af4f21fc"
+          },
+          "Activity": {
+            "count": 1,
+            "hash": "94587fa6840749eefd8a15b05bfbeb89"
+          },
+          "AuthUser": {
+            "count": 1,
+            "hash": "a87adfa57865f75db4a5adb34761e559"
+          },
+          "Membership": {
+            "count": 1,
+            "hash": "538a684634dca988adaaf7044af31e52"
+          },
+          "Customer": {
+            "count": 1,
+            "hash": "eb5d8ac41f5f49e478de21ba5cb06e9a"
+          },
+          "Material": {
+            "count": 1,
+            "hash": "7c3bef02823afcf1050c3a9d5153c6ef"
+          },
+          "MaterialVariant": {
+            "count": 1,
+            "hash": "7ec05cfb62690a908e626c6d31ddbd47"
+          },
+          "Supplier": {
+            "count": 1,
+            "hash": "1b3141cbe2aa5f8a59e904248f767a1e"
+          },
+          "PurchaseOrder": {
+            "count": 1,
+            "hash": "4f99cf10fb1c01e46f2be5614c2f495a"
+          },
+          "RoleAssignment": {
+            "count": 1,
+            "hash": "502547befb392e6aa5b179c400056aae"
+          },
+          "PermissionScope": {
+            "count": 1,
+            "hash": "05896731af91234dac707aaa4effcd49"
+          },
+          "StockLocation": {
+            "count": 1,
+            "hash": "9b77f145254a30cb05e603ea76bb77d6"
+          },
+          "FinanceJournal": {
+            "count": 0,
+            "hash": "d41d8cd98f00b204e9800998ecf8427e"
+          },
+          "FinancePosting": {
+            "count": 0,
+            "hash": "d41d8cd98f00b204e9800998ecf8427e"
+          }
+        },
+        "after": {
+          "Tenant": {
+            "count": 2,
+            "hash": "3dce2ad50efe08d8bab3e4626975f45e"
+          },
+          "LegalEntity": {
+            "count": 2,
+            "hash": "0e202554e11dee27f9305722af4f21fc"
+          },
+          "Activity": {
+            "count": 1,
+            "hash": "94587fa6840749eefd8a15b05bfbeb89"
+          },
+          "AuthUser": {
+            "count": 1,
+            "hash": "a87adfa57865f75db4a5adb34761e559"
+          },
+          "Membership": {
+            "count": 1,
+            "hash": "538a684634dca988adaaf7044af31e52"
+          },
+          "Customer": {
+            "count": 1,
+            "hash": "eb5d8ac41f5f49e478de21ba5cb06e9a"
+          },
+          "Material": {
+            "count": 1,
+            "hash": "7c3bef02823afcf1050c3a9d5153c6ef"
+          },
+          "MaterialVariant": {
+            "count": 1,
+            "hash": "7ec05cfb62690a908e626c6d31ddbd47"
+          },
+          "Supplier": {
+            "count": 1,
+            "hash": "1b3141cbe2aa5f8a59e904248f767a1e"
+          },
+          "PurchaseOrder": {
+            "count": 1,
+            "hash": "4f99cf10fb1c01e46f2be5614c2f495a"
+          },
+          "RoleAssignment": {
+            "count": 1,
+            "hash": "502547befb392e6aa5b179c400056aae"
+          },
+          "PermissionScope": {
+            "count": 1,
+            "hash": "05896731af91234dac707aaa4effcd49"
+          },
+          "StockLocation": {
+            "count": 1,
+            "hash": "9b77f145254a30cb05e603ea76bb77d6"
+          },
+          "FinanceJournal": {
+            "count": 0,
+            "hash": "d41d8cd98f00b204e9800998ecf8427e"
+          },
+          "FinancePosting": {
+            "count": 0,
+            "hash": "d41d8cd98f00b204e9800998ecf8427e"
+          }
+        }
+      },
+      "history": [
+        {
+          "name": "202610160001_foundation",
+          "checksum": "8aee85371a154958570ba41ae9a4da7eefc6b54790c74e36af88a4a6a356af23"
+        },
+        {
+          "name": "202610160002_scope_security",
+          "checksum": "94d2742fdd32026bf430185366795498ad20351ff937566f0c50f08713ee7d86"
+        },
+        {
+          "name": "202610160003_auth_identity",
+          "checksum": "5280b80d14245e06f42df12d8dad0f5989f3b3e009c32172c617808ac8db7649"
+        },
+        {
+          "name": "202610160004_auth_mfa",
+          "checksum": "96a7e660105b3ff8f897e0894d6eb8ceea3ee7152a4747c04cd1cbf449020644"
+        },
+        {
+          "name": "202610160005_authorization",
+          "checksum": "27bfae7c1ba1622774e57d4fe226893f46089b5c68bef3e8779fe2c7c7ed899a"
+        },
+        {
+          "name": "202610160006_invitation",
+          "checksum": "800cafc67b3b22d52428bbb7081fd709cd52b86c04e50c36b0621b89e5585506"
+        },
+        {
+          "name": "202610160007_resource_policy",
+          "checksum": "b0154ad979dd5a3ba077dbfa65379fee95eb420283b59166c2c52ca0a986bd86"
+        },
+        {
+          "name": "202610160008_company_metadata",
+          "checksum": "db552670276d5e5d5b7ed37a78cc618bac9a79d8dc3e5d72cabe239dd4e7d36a"
+        },
+        {
+          "name": "202610160009_last_login",
+          "checksum": "f068d522fb5f8c7472294fd804c24952b3ab7704cd2c3d689587a2767cd51752"
+        },
+        {
+          "name": "202610170010_auth_mail",
+          "checksum": "662eb41d02e3b3d6707facb83a7d5c8209e7c7679cce236579278f1f791496a7"
+        },
+        {
+          "name": "202610170011_cloud_business",
+          "checksum": "d50442a98f4bc6dfce20f9daecced81755bb950bfc702bda60f148d2170c378c"
+        },
+        {
+          "name": "202610170012_cloud_catalog_controls",
+          "checksum": "ee460b6466adbae8755b64840af36de3eb4d52756947ce6e6153fb2a791e2e2e"
+        },
+        {
+          "name": "202610170013_sale_line_sealing",
+          "checksum": "91ab80f3b4b879007808377e6a43a477495426685d0f8c364384a2e370711085"
+        },
+        {
+          "name": "202610190014_supplier_catalog",
+          "checksum": "0950d8de6cc51930492491a91b1756c7cafb65c6ff05c4ee9310fd99cdfde1da"
+        },
+        {
+          "name": "202610200015_purchase_orders",
+          "checksum": "181a783a6b63b21016e789d4201781829063397d906b19ba7018a15735b1614a"
+        },
+        {
+          "name": "202610210016_goods_receipts",
+          "checksum": "27b2c82d9a2915ca1c32d516e578662f2b778b4d088cf9cf08f39ecfd886a567"
+        },
+        {
+          "name": "202610230017_finance",
+          "checksum": "9024e8fda804f7cddf74ae7fc2fd03a670604fd2a90995704738f80b1fb3587c"
+        }
+      ],
+      "financialPreservation": {
+        "before": {
+          "Tenant": {
+            "count": 2,
+            "hash": "3dce2ad50efe08d8bab3e4626975f45e"
+          },
+          "LegalEntity": {
+            "count": 2,
+            "hash": "0e202554e11dee27f9305722af4f21fc"
+          },
+          "Activity": {
+            "count": 2,
+            "hash": "40ca9f3bea8e0b370369ff9cd5efd16f"
+          },
+          "AuthUser": {
+            "count": 1,
+            "hash": "a87adfa57865f75db4a5adb34761e559"
+          },
+          "Membership": {
+            "count": 1,
+            "hash": "538a684634dca988adaaf7044af31e52"
+          },
+          "Customer": {
+            "count": 2,
+            "hash": "49706b632d0eb472feaa39cf6f2b4586"
+          },
+          "Material": {
+            "count": 1,
+            "hash": "7c3bef02823afcf1050c3a9d5153c6ef"
+          },
+          "MaterialVariant": {
+            "count": 1,
+            "hash": "7ec05cfb62690a908e626c6d31ddbd47"
+          },
+          "Supplier": {
+            "count": 1,
+            "hash": "1b3141cbe2aa5f8a59e904248f767a1e"
+          },
+          "PurchaseOrder": {
+            "count": 1,
+            "hash": "4f99cf10fb1c01e46f2be5614c2f495a"
+          },
+          "RoleAssignment": {
+            "count": 1,
+            "hash": "502547befb392e6aa5b179c400056aae"
+          },
+          "PermissionScope": {
+            "count": 1,
+            "hash": "05896731af91234dac707aaa4effcd49"
+          },
+          "StockLocation": {
+            "count": 1,
+            "hash": "9b77f145254a30cb05e603ea76bb77d6"
+          },
+          "FinanceJournal": {
+            "count": 1,
+            "hash": "b65312b0ebe294ef4d467909c5235d53"
+          },
+          "FinancePosting": {
+            "count": 2,
+            "hash": "b80fba1507b3f1fdfd044d478957ccd2"
+          }
+        },
+        "after": {
+          "Tenant": {
+            "count": 2,
+            "hash": "3dce2ad50efe08d8bab3e4626975f45e"
+          },
+          "LegalEntity": {
+            "count": 2,
+            "hash": "0e202554e11dee27f9305722af4f21fc"
+          },
+          "Activity": {
+            "count": 2,
+            "hash": "40ca9f3bea8e0b370369ff9cd5efd16f"
+          },
+          "AuthUser": {
+            "count": 1,
+            "hash": "a87adfa57865f75db4a5adb34761e559"
+          },
+          "Membership": {
+            "count": 1,
+            "hash": "538a684634dca988adaaf7044af31e52"
+          },
+          "Customer": {
+            "count": 2,
+            "hash": "49706b632d0eb472feaa39cf6f2b4586"
+          },
+          "Material": {
+            "count": 1,
+            "hash": "7c3bef02823afcf1050c3a9d5153c6ef"
+          },
+          "MaterialVariant": {
+            "count": 1,
+            "hash": "7ec05cfb62690a908e626c6d31ddbd47"
+          },
+          "Supplier": {
+            "count": 1,
+            "hash": "1b3141cbe2aa5f8a59e904248f767a1e"
+          },
+          "PurchaseOrder": {
+            "count": 1,
+            "hash": "4f99cf10fb1c01e46f2be5614c2f495a"
+          },
+          "RoleAssignment": {
+            "count": 1,
+            "hash": "502547befb392e6aa5b179c400056aae"
+          },
+          "PermissionScope": {
+            "count": 1,
+            "hash": "05896731af91234dac707aaa4effcd49"
+          },
+          "StockLocation": {
+            "count": 1,
+            "hash": "9b77f145254a30cb05e603ea76bb77d6"
+          },
+          "FinanceJournal": {
+            "count": 1,
+            "hash": "b65312b0ebe294ef4d467909c5235d53"
+          },
+          "FinancePosting": {
+            "count": 2,
+            "hash": "b80fba1507b3f1fdfd044d478957ccd2"
+          }
+        }
+      }
+    },
+    {
+      "scenario": "from15",
+      "status": "PASS",
+      "checks": [
+        "real-prisma-to-15-minimum-role",
+        "synthetic-legacy-records-relations-and-decimals-preserved",
+        "repeat-setup-idempotent-17-history",
+        "runtime-is-not-table-owner",
+        "cross-company-read-denied",
+        "cross-tenant-read-denied",
+        "transaction-local-scope-cleared",
+        "cross-tenant-insert-denied",
+        "cross-tenant-update-denied",
+        "cross-company-update-denied",
+        "composite-scope-fk-rejected",
+        "rollback-and-pooled-scope-cleared",
+        "same-pooled-connection-scope-reuse",
+        "explicit-deny-over-master",
+        "inactive-membership-and-revocation",
+        "activity-permission-isolation",
+        "real-ledger-command-two-balanced-postings",
+        "finance-posting-immutable",
+        "unbalanced-journal-transaction-rejected",
+        "56-tables-42-forced-rls",
+        "generated-prisma-real-runtime-identity",
+        "prisma-authorized-and-denied-read",
+        "prisma-authorized-write-rolled-back",
+        "prisma-cross-scope-write-rejected",
+        "prisma-decimal-exact",
+        "prisma-pooled-connection-rollback-scope-clear",
+        "repeat-setup-preserves-real-synthetic-ledger"
+      ],
+      "directory": "D:\\PUSULA-Local-Tests\\HR_LEDGER01_20261127_8f43e0b2\\.data\\r2-fixtures\\b4005b3a-935a-44cc-8046-f0b364e1be61",
+      "stopped": true,
+      "preservation": {
+        "before": {
+          "Tenant": {
+            "count": 2,
+            "hash": "3dce2ad50efe08d8bab3e4626975f45e"
+          },
+          "LegalEntity": {
+            "count": 2,
+            "hash": "0e202554e11dee27f9305722af4f21fc"
+          },
+          "Activity": {
+            "count": 1,
+            "hash": "94587fa6840749eefd8a15b05bfbeb89"
+          },
+          "AuthUser": {
+            "count": 1,
+            "hash": "f859653f5596fe783f35a2f2d1f10910"
+          },
+          "Membership": {
+            "count": 1,
+            "hash": "1c32fcd86b8d371973f708d3ca61fc96"
+          },
+          "Customer": {
+            "count": 1,
+            "hash": "ed3a573e775a4e417b74552fea1d8376"
+          },
+          "Material": {
+            "count": 1,
+            "hash": "7c3bef02823afcf1050c3a9d5153c6ef"
+          },
+          "MaterialVariant": {
+            "count": 1,
+            "hash": "7ec05cfb62690a908e626c6d31ddbd47"
+          },
+          "Supplier": {
+            "count": 1,
+            "hash": "3e61d38203fa932f52e0eebbd8721edf"
+          },
+          "PurchaseOrder": {
+            "count": 1,
+            "hash": "42cea2b84b5fdcd61581e153f869231f"
+          },
+          "RoleAssignment": {
+            "count": 1,
+            "hash": "ea15f52c1184bf6c1acefb24689ec16e"
+          },
+          "PermissionScope": {
+            "count": 1,
+            "hash": "05896731af91234dac707aaa4effcd49"
+          }
+        },
+        "after": {
+          "Tenant": {
+            "count": 2,
+            "hash": "3dce2ad50efe08d8bab3e4626975f45e"
+          },
+          "LegalEntity": {
+            "count": 2,
+            "hash": "0e202554e11dee27f9305722af4f21fc"
+          },
+          "Activity": {
+            "count": 1,
+            "hash": "94587fa6840749eefd8a15b05bfbeb89"
+          },
+          "AuthUser": {
+            "count": 1,
+            "hash": "f859653f5596fe783f35a2f2d1f10910"
+          },
+          "Membership": {
+            "count": 1,
+            "hash": "1c32fcd86b8d371973f708d3ca61fc96"
+          },
+          "Customer": {
+            "count": 1,
+            "hash": "ed3a573e775a4e417b74552fea1d8376"
+          },
+          "Material": {
+            "count": 1,
+            "hash": "7c3bef02823afcf1050c3a9d5153c6ef"
+          },
+          "MaterialVariant": {
+            "count": 1,
+            "hash": "7ec05cfb62690a908e626c6d31ddbd47"
+          },
+          "Supplier": {
+            "count": 1,
+            "hash": "3e61d38203fa932f52e0eebbd8721edf"
+          },
+          "PurchaseOrder": {
+            "count": 1,
+            "hash": "42cea2b84b5fdcd61581e153f869231f"
+          },
+          "RoleAssignment": {
+            "count": 1,
+            "hash": "ea15f52c1184bf6c1acefb24689ec16e"
+          },
+          "PermissionScope": {
+            "count": 1,
+            "hash": "05896731af91234dac707aaa4effcd49"
+          },
+          "StockLocation": {
+            "count": 0,
+            "hash": "d41d8cd98f00b204e9800998ecf8427e"
+          },
+          "FinanceJournal": {
+            "count": 0,
+            "hash": "d41d8cd98f00b204e9800998ecf8427e"
+          },
+          "FinancePosting": {
+            "count": 0,
+            "hash": "d41d8cd98f00b204e9800998ecf8427e"
+          }
+        }
+      },
+      "history": [
+        {
+          "name": "202610160001_foundation",
+          "checksum": "8aee85371a154958570ba41ae9a4da7eefc6b54790c74e36af88a4a6a356af23"
+        },
+        {
+          "name": "202610160002_scope_security",
+          "checksum": "94d2742fdd32026bf430185366795498ad20351ff937566f0c50f08713ee7d86"
+        },
+        {
+          "name": "202610160003_auth_identity",
+          "checksum": "5280b80d14245e06f42df12d8dad0f5989f3b3e009c32172c617808ac8db7649"
+        },
+        {
+          "name": "202610160004_auth_mfa",
+          "checksum": "96a7e660105b3ff8f897e0894d6eb8ceea3ee7152a4747c04cd1cbf449020644"
+        },
+        {
+          "name": "202610160005_authorization",
+          "checksum": "27bfae7c1ba1622774e57d4fe226893f46089b5c68bef3e8779fe2c7c7ed899a"
+        },
+        {
+          "name": "202610160006_invitation",
+          "checksum": "800cafc67b3b22d52428bbb7081fd709cd52b86c04e50c36b0621b89e5585506"
+        },
+        {
+          "name": "202610160007_resource_policy",
+          "checksum": "b0154ad979dd5a3ba077dbfa65379fee95eb420283b59166c2c52ca0a986bd86"
+        },
+        {
+          "name": "202610160008_company_metadata",
+          "checksum": "db552670276d5e5d5b7ed37a78cc618bac9a79d8dc3e5d72cabe239dd4e7d36a"
+        },
+        {
+          "name": "202610160009_last_login",
+          "checksum": "f068d522fb5f8c7472294fd804c24952b3ab7704cd2c3d689587a2767cd51752"
+        },
+        {
+          "name": "202610170010_auth_mail",
+          "checksum": "662eb41d02e3b3d6707facb83a7d5c8209e7c7679cce236579278f1f791496a7"
+        },
+        {
+          "name": "202610170011_cloud_business",
+          "checksum": "d50442a98f4bc6dfce20f9daecced81755bb950bfc702bda60f148d2170c378c"
+        },
+        {
+          "name": "202610170012_cloud_catalog_controls",
+          "checksum": "ee460b6466adbae8755b64840af36de3eb4d52756947ce6e6153fb2a791e2e2e"
+        },
+        {
+          "name": "202610170013_sale_line_sealing",
+          "checksum": "91ab80f3b4b879007808377e6a43a477495426685d0f8c364384a2e370711085"
+        },
+        {
+          "name": "202610190014_supplier_catalog",
+          "checksum": "0950d8de6cc51930492491a91b1756c7cafb65c6ff05c4ee9310fd99cdfde1da"
+        },
+        {
+          "name": "202610200015_purchase_orders",
+          "checksum": "181a783a6b63b21016e789d4201781829063397d906b19ba7018a15735b1614a"
+        },
+        {
+          "name": "202610210016_goods_receipts",
+          "checksum": "27b2c82d9a2915ca1c32d516e578662f2b778b4d088cf9cf08f39ecfd886a567"
+        },
+        {
+          "name": "202610230017_finance",
+          "checksum": "9024e8fda804f7cddf74ae7fc2fd03a670604fd2a90995704738f80b1fb3587c"
+        }
+      ],
+      "financialPreservation": {
+        "before": {
+          "Tenant": {
+            "count": 2,
+            "hash": "3dce2ad50efe08d8bab3e4626975f45e"
+          },
+          "LegalEntity": {
+            "count": 2,
+            "hash": "0e202554e11dee27f9305722af4f21fc"
+          },
+          "Activity": {
+            "count": 2,
+            "hash": "1c357a94c3ec250ac48fd50bbf28e052"
+          },
+          "AuthUser": {
+            "count": 1,
+            "hash": "f859653f5596fe783f35a2f2d1f10910"
+          },
+          "Membership": {
+            "count": 1,
+            "hash": "1c32fcd86b8d371973f708d3ca61fc96"
+          },
+          "Customer": {
+            "count": 2,
+            "hash": "b7d818f548f5d3553bd86216ed7f164d"
+          },
+          "Material": {
+            "count": 1,
+            "hash": "7c3bef02823afcf1050c3a9d5153c6ef"
+          },
+          "MaterialVariant": {
+            "count": 1,
+            "hash": "7ec05cfb62690a908e626c6d31ddbd47"
+          },
+          "Supplier": {
+            "count": 1,
+            "hash": "3e61d38203fa932f52e0eebbd8721edf"
+          },
+          "PurchaseOrder": {
+            "count": 1,
+            "hash": "42cea2b84b5fdcd61581e153f869231f"
+          },
+          "RoleAssignment": {
+            "count": 1,
+            "hash": "ea15f52c1184bf6c1acefb24689ec16e"
+          },
+          "PermissionScope": {
+            "count": 1,
+            "hash": "05896731af91234dac707aaa4effcd49"
+          },
+          "StockLocation": {
+            "count": 0,
+            "hash": "d41d8cd98f00b204e9800998ecf8427e"
+          },
+          "FinanceJournal": {
+            "count": 1,
+            "hash": "64c2d8b0a89672dc57a6e164c87e9797"
+          },
+          "FinancePosting": {
+            "count": 2,
+            "hash": "a9d64936e5a5af2e41882125d4ca05e6"
+          }
+        },
+        "after": {
+          "Tenant": {
+            "count": 2,
+            "hash": "3dce2ad50efe08d8bab3e4626975f45e"
+          },
+          "LegalEntity": {
+            "count": 2,
+            "hash": "0e202554e11dee27f9305722af4f21fc"
+          },
+          "Activity": {
+            "count": 2,
+            "hash": "1c357a94c3ec250ac48fd50bbf28e052"
+          },
+          "AuthUser": {
+            "count": 1,
+            "hash": "f859653f5596fe783f35a2f2d1f10910"
+          },
+          "Membership": {
+            "count": 1,
+            "hash": "1c32fcd86b8d371973f708d3ca61fc96"
+          },
+          "Customer": {
+            "count": 2,
+            "hash": "b7d818f548f5d3553bd86216ed7f164d"
+          },
+          "Material": {
+            "count": 1,
+            "hash": "7c3bef02823afcf1050c3a9d5153c6ef"
+          },
+          "MaterialVariant": {
+            "count": 1,
+            "hash": "7ec05cfb62690a908e626c6d31ddbd47"
+          },
+          "Supplier": {
+            "count": 1,
+            "hash": "3e61d38203fa932f52e0eebbd8721edf"
+          },
+          "PurchaseOrder": {
+            "count": 1,
+            "hash": "42cea2b84b5fdcd61581e153f869231f"
+          },
+          "RoleAssignment": {
+            "count": 1,
+            "hash": "ea15f52c1184bf6c1acefb24689ec16e"
+          },
+          "PermissionScope": {
+            "count": 1,
+            "hash": "05896731af91234dac707aaa4effcd49"
+          },
+          "StockLocation": {
+            "count": 0,
+            "hash": "d41d8cd98f00b204e9800998ecf8427e"
+          },
+          "FinanceJournal": {
+            "count": 1,
+            "hash": "64c2d8b0a89672dc57a6e164c87e9797"
+          },
+          "FinancePosting": {
+            "count": 2,
+            "hash": "a9d64936e5a5af2e41882125d4ca05e6"
+          }
+        }
+      }
+    },
+    {
+      "scenario": "from16",
+      "status": "PASS",
+      "checks": [
+        "real-prisma-to-16-minimum-role",
+        "synthetic-legacy-records-relations-and-decimals-preserved",
+        "repeat-setup-idempotent-17-history",
+        "runtime-is-not-table-owner",
+        "cross-company-read-denied",
+        "cross-tenant-read-denied",
+        "transaction-local-scope-cleared",
+        "cross-tenant-insert-denied",
+        "cross-tenant-update-denied",
+        "cross-company-update-denied",
+        "composite-scope-fk-rejected",
+        "rollback-and-pooled-scope-cleared",
+        "same-pooled-connection-scope-reuse",
+        "explicit-deny-over-master",
+        "inactive-membership-and-revocation",
+        "activity-permission-isolation",
+        "real-ledger-command-two-balanced-postings",
+        "finance-posting-immutable",
+        "unbalanced-journal-transaction-rejected",
+        "56-tables-42-forced-rls",
+        "generated-prisma-real-runtime-identity",
+        "prisma-authorized-and-denied-read",
+        "prisma-authorized-write-rolled-back",
+        "prisma-cross-scope-write-rejected",
+        "prisma-decimal-exact",
+        "prisma-pooled-connection-rollback-scope-clear",
+        "repeat-setup-preserves-real-synthetic-ledger"
+      ],
+      "directory": "D:\\PUSULA-Local-Tests\\HR_LEDGER01_20261127_8f43e0b2\\.data\\r2-fixtures\\9d6215af-7529-4c4a-a29d-72ae32e22364",
+      "stopped": true,
+      "preservation": {
+        "before": {
+          "Tenant": {
+            "count": 2,
+            "hash": "3dce2ad50efe08d8bab3e4626975f45e"
+          },
+          "LegalEntity": {
+            "count": 2,
+            "hash": "0e202554e11dee27f9305722af4f21fc"
+          },
+          "Activity": {
+            "count": 1,
+            "hash": "94587fa6840749eefd8a15b05bfbeb89"
+          },
+          "AuthUser": {
+            "count": 1,
+            "hash": "cacde8b71c24656a60d7f719a95f4fa4"
+          },
+          "Membership": {
+            "count": 1,
+            "hash": "004645fe6b4378ef145e3dedef19e2bd"
+          },
+          "Customer": {
+            "count": 1,
+            "hash": "b1015feeb0b0a66f52e4535260389979"
+          },
+          "Material": {
+            "count": 1,
+            "hash": "7c3bef02823afcf1050c3a9d5153c6ef"
+          },
+          "MaterialVariant": {
+            "count": 1,
+            "hash": "7ec05cfb62690a908e626c6d31ddbd47"
+          },
+          "Supplier": {
+            "count": 1,
+            "hash": "90e5ec9e4bd6ae132ca7828da27b4d66"
+          },
+          "PurchaseOrder": {
+            "count": 1,
+            "hash": "717b6a241d25c759240ef27cea19b0f7"
+          },
+          "RoleAssignment": {
+            "count": 1,
+            "hash": "bb4fd33035d60219c87cab03a7c085d2"
+          },
+          "PermissionScope": {
+            "count": 1,
+            "hash": "05896731af91234dac707aaa4effcd49"
+          },
+          "StockLocation": {
+            "count": 1,
+            "hash": "555c7002b702efc24ff9bf6fb0a7a729"
+          }
+        },
+        "after": {
+          "Tenant": {
+            "count": 2,
+            "hash": "3dce2ad50efe08d8bab3e4626975f45e"
+          },
+          "LegalEntity": {
+            "count": 2,
+            "hash": "0e202554e11dee27f9305722af4f21fc"
+          },
+          "Activity": {
+            "count": 1,
+            "hash": "94587fa6840749eefd8a15b05bfbeb89"
+          },
+          "AuthUser": {
+            "count": 1,
+            "hash": "cacde8b71c24656a60d7f719a95f4fa4"
+          },
+          "Membership": {
+            "count": 1,
+            "hash": "004645fe6b4378ef145e3dedef19e2bd"
+          },
+          "Customer": {
+            "count": 1,
+            "hash": "b1015feeb0b0a66f52e4535260389979"
+          },
+          "Material": {
+            "count": 1,
+            "hash": "7c3bef02823afcf1050c3a9d5153c6ef"
+          },
+          "MaterialVariant": {
+            "count": 1,
+            "hash": "7ec05cfb62690a908e626c6d31ddbd47"
+          },
+          "Supplier": {
+            "count": 1,
+            "hash": "90e5ec9e4bd6ae132ca7828da27b4d66"
+          },
+          "PurchaseOrder": {
+            "count": 1,
+            "hash": "717b6a241d25c759240ef27cea19b0f7"
+          },
+          "RoleAssignment": {
+            "count": 1,
+            "hash": "bb4fd33035d60219c87cab03a7c085d2"
+          },
+          "PermissionScope": {
+            "count": 1,
+            "hash": "05896731af91234dac707aaa4effcd49"
+          },
+          "StockLocation": {
+            "count": 1,
+            "hash": "555c7002b702efc24ff9bf6fb0a7a729"
+          },
+          "FinanceJournal": {
+            "count": 0,
+            "hash": "d41d8cd98f00b204e9800998ecf8427e"
+          },
+          "FinancePosting": {
+            "count": 0,
+            "hash": "d41d8cd98f00b204e9800998ecf8427e"
+          }
+        }
+      },
+      "history": [
+        {
+          "name": "202610160001_foundation",
+          "checksum": "8aee85371a154958570ba41ae9a4da7eefc6b54790c74e36af88a4a6a356af23"
+        },
+        {
+          "name": "202610160002_scope_security",
+          "checksum": "94d2742fdd32026bf430185366795498ad20351ff937566f0c50f08713ee7d86"
+        },
+        {
+          "name": "202610160003_auth_identity",
+          "checksum": "5280b80d14245e06f42df12d8dad0f5989f3b3e009c32172c617808ac8db7649"
+        },
+        {
+          "name": "202610160004_auth_mfa",
+          "checksum": "96a7e660105b3ff8f897e0894d6eb8ceea3ee7152a4747c04cd1cbf449020644"
+        },
+        {
+          "name": "202610160005_authorization",
+          "checksum": "27bfae7c1ba1622774e57d4fe226893f46089b5c68bef3e8779fe2c7c7ed899a"
+        },
+        {
+          "name": "202610160006_invitation",
+          "checksum": "800cafc67b3b22d52428bbb7081fd709cd52b86c04e50c36b0621b89e5585506"
+        },
+        {
+          "name": "202610160007_resource_policy",
+          "checksum": "b0154ad979dd5a3ba077dbfa65379fee95eb420283b59166c2c52ca0a986bd86"
+        },
+        {
+          "name": "202610160008_company_metadata",
+          "checksum": "db552670276d5e5d5b7ed37a78cc618bac9a79d8dc3e5d72cabe239dd4e7d36a"
+        },
+        {
+          "name": "202610160009_last_login",
+          "checksum": "f068d522fb5f8c7472294fd804c24952b3ab7704cd2c3d689587a2767cd51752"
+        },
+        {
+          "name": "202610170010_auth_mail",
+          "checksum": "662eb41d02e3b3d6707facb83a7d5c8209e7c7679cce236579278f1f791496a7"
+        },
+        {
+          "name": "202610170011_cloud_business",
+          "checksum": "d50442a98f4bc6dfce20f9daecced81755bb950bfc702bda60f148d2170c378c"
+        },
+        {
+          "name": "202610170012_cloud_catalog_controls",
+          "checksum": "ee460b6466adbae8755b64840af36de3eb4d52756947ce6e6153fb2a791e2e2e"
+        },
+        {
+          "name": "202610170013_sale_line_sealing",
+          "checksum": "91ab80f3b4b879007808377e6a43a477495426685d0f8c364384a2e370711085"
+        },
+        {
+          "name": "202610190014_supplier_catalog",
+          "checksum": "0950d8de6cc51930492491a91b1756c7cafb65c6ff05c4ee9310fd99cdfde1da"
+        },
+        {
+          "name": "202610200015_purchase_orders",
+          "checksum": "181a783a6b63b21016e789d4201781829063397d906b19ba7018a15735b1614a"
+        },
+        {
+          "name": "202610210016_goods_receipts",
+          "checksum": "27b2c82d9a2915ca1c32d516e578662f2b778b4d088cf9cf08f39ecfd886a567"
+        },
+        {
+          "name": "202610230017_finance",
+          "checksum": "9024e8fda804f7cddf74ae7fc2fd03a670604fd2a90995704738f80b1fb3587c"
+        }
+      ],
+      "financialPreservation": {
+        "before": {
+          "Tenant": {
+            "count": 2,
+            "hash": "3dce2ad50efe08d8bab3e4626975f45e"
+          },
+          "LegalEntity": {
+            "count": 2,
+            "hash": "0e202554e11dee27f9305722af4f21fc"
+          },
+          "Activity": {
+            "count": 2,
+            "hash": "f5df89a2fb3919ec3762cf66e4d18d6d"
+          },
+          "AuthUser": {
+            "count": 1,
+            "hash": "cacde8b71c24656a60d7f719a95f4fa4"
+          },
+          "Membership": {
+            "count": 1,
+            "hash": "004645fe6b4378ef145e3dedef19e2bd"
+          },
+          "Customer": {
+            "count": 2,
+            "hash": "3bdb4e861cdb5b2b5761d2bba1ee7288"
+          },
+          "Material": {
+            "count": 1,
+            "hash": "7c3bef02823afcf1050c3a9d5153c6ef"
+          },
+          "MaterialVariant": {
+            "count": 1,
+            "hash": "7ec05cfb62690a908e626c6d31ddbd47"
+          },
+          "Supplier": {
+            "count": 1,
+            "hash": "90e5ec9e4bd6ae132ca7828da27b4d66"
+          },
+          "PurchaseOrder": {
+            "count": 1,
+            "hash": "717b6a241d25c759240ef27cea19b0f7"
+          },
+          "RoleAssignment": {
+            "count": 1,
+            "hash": "bb4fd33035d60219c87cab03a7c085d2"
+          },
+          "PermissionScope": {
+            "count": 1,
+            "hash": "05896731af91234dac707aaa4effcd49"
+          },
+          "StockLocation": {
+            "count": 1,
+            "hash": "555c7002b702efc24ff9bf6fb0a7a729"
+          },
+          "FinanceJournal": {
+            "count": 1,
+            "hash": "67f8a17280330faa78dd10ceedd21438"
+          },
+          "FinancePosting": {
+            "count": 2,
+            "hash": "26492a68a891d4a1b78451d17c662611"
+          }
+        },
+        "after": {
+          "Tenant": {
+            "count": 2,
+            "hash": "3dce2ad50efe08d8bab3e4626975f45e"
+          },
+          "LegalEntity": {
+            "count": 2,
+            "hash": "0e202554e11dee27f9305722af4f21fc"
+          },
+          "Activity": {
+            "count": 2,
+            "hash": "f5df89a2fb3919ec3762cf66e4d18d6d"
+          },
+          "AuthUser": {
+            "count": 1,
+            "hash": "cacde8b71c24656a60d7f719a95f4fa4"
+          },
+          "Membership": {
+            "count": 1,
+            "hash": "004645fe6b4378ef145e3dedef19e2bd"
+          },
+          "Customer": {
+            "count": 2,
+            "hash": "3bdb4e861cdb5b2b5761d2bba1ee7288"
+          },
+          "Material": {
+            "count": 1,
+            "hash": "7c3bef02823afcf1050c3a9d5153c6ef"
+          },
+          "MaterialVariant": {
+            "count": 1,
+            "hash": "7ec05cfb62690a908e626c6d31ddbd47"
+          },
+          "Supplier": {
+            "count": 1,
+            "hash": "90e5ec9e4bd6ae132ca7828da27b4d66"
+          },
+          "PurchaseOrder": {
+            "count": 1,
+            "hash": "717b6a241d25c759240ef27cea19b0f7"
+          },
+          "RoleAssignment": {
+            "count": 1,
+            "hash": "bb4fd33035d60219c87cab03a7c085d2"
+          },
+          "PermissionScope": {
+            "count": 1,
+            "hash": "05896731af91234dac707aaa4effcd49"
+          },
+          "StockLocation": {
+            "count": 1,
+            "hash": "555c7002b702efc24ff9bf6fb0a7a729"
+          },
+          "FinanceJournal": {
+            "count": 1,
+            "hash": "67f8a17280330faa78dd10ceedd21438"
+          },
+          "FinancePosting": {
+            "count": 2,
+            "hash": "26492a68a891d4a1b78451d17c662611"
+          }
+        }
+      }
+    },
+    {
+      "scenario": "repeat17",
+      "status": "PASS",
+      "checks": [
+        "real-prisma-to-17-minimum-role",
+        "synthetic-legacy-records-relations-and-decimals-preserved",
+        "repeat-setup-idempotent-17-history",
+        "runtime-is-not-table-owner",
+        "cross-company-read-denied",
+        "cross-tenant-read-denied",
+        "transaction-local-scope-cleared",
+        "cross-tenant-insert-denied",
+        "cross-tenant-update-denied",
+        "cross-company-update-denied",
+        "composite-scope-fk-rejected",
+        "rollback-and-pooled-scope-cleared",
+        "same-pooled-connection-scope-reuse",
+        "explicit-deny-over-master",
+        "inactive-membership-and-revocation",
+        "activity-permission-isolation",
+        "real-ledger-command-two-balanced-postings",
+        "finance-posting-immutable",
+        "unbalanced-journal-transaction-rejected",
+        "56-tables-42-forced-rls",
+        "generated-prisma-real-runtime-identity",
+        "prisma-authorized-and-denied-read",
+        "prisma-authorized-write-rolled-back",
+        "prisma-cross-scope-write-rejected",
+        "prisma-decimal-exact",
+        "prisma-pooled-connection-rollback-scope-clear",
+        "repeat-setup-preserves-real-synthetic-ledger"
+      ],
+      "directory": "D:\\PUSULA-Local-Tests\\HR_LEDGER01_20261127_8f43e0b2\\.data\\r2-fixtures\\45ce0a87-f048-4864-8af2-54a5ab80a8c2",
+      "stopped": true,
+      "preservation": {
+        "before": {
+          "Tenant": {
+            "count": 2,
+            "hash": "3dce2ad50efe08d8bab3e4626975f45e"
+          },
+          "LegalEntity": {
+            "count": 2,
+            "hash": "0e202554e11dee27f9305722af4f21fc"
+          },
+          "Activity": {
+            "count": 1,
+            "hash": "94587fa6840749eefd8a15b05bfbeb89"
+          },
+          "AuthUser": {
+            "count": 1,
+            "hash": "0b0e40d0b6c373e1f318eca0681cd408"
+          },
+          "Membership": {
+            "count": 1,
+            "hash": "c800763212aafa2b7fee41dbd4e6cac5"
+          },
+          "Customer": {
+            "count": 1,
+            "hash": "025a92c2431e1aa951462ea71caa2562"
+          },
+          "Material": {
+            "count": 1,
+            "hash": "7c3bef02823afcf1050c3a9d5153c6ef"
+          },
+          "MaterialVariant": {
+            "count": 1,
+            "hash": "7ec05cfb62690a908e626c6d31ddbd47"
+          },
+          "Supplier": {
+            "count": 1,
+            "hash": "0b02d5d406849a680bd904b8eab9f81e"
+          },
+          "PurchaseOrder": {
+            "count": 1,
+            "hash": "903870f1390fcb37b49ebb6d05ffb46c"
+          },
+          "RoleAssignment": {
+            "count": 1,
+            "hash": "46d448038c3d6a9e09bd6435198398bc"
+          },
+          "PermissionScope": {
+            "count": 1,
+            "hash": "05896731af91234dac707aaa4effcd49"
+          },
+          "StockLocation": {
+            "count": 1,
+            "hash": "cae66bc6f7d817b32934d0d4f7781164"
+          },
+          "FinanceJournal": {
+            "count": 0,
+            "hash": "d41d8cd98f00b204e9800998ecf8427e"
+          },
+          "FinancePosting": {
+            "count": 0,
+            "hash": "d41d8cd98f00b204e9800998ecf8427e"
+          }
+        },
+        "after": {
+          "Tenant": {
+            "count": 2,
+            "hash": "3dce2ad50efe08d8bab3e4626975f45e"
+          },
+          "LegalEntity": {
+            "count": 2,
+            "hash": "0e202554e11dee27f9305722af4f21fc"
+          },
+          "Activity": {
+            "count": 1,
+            "hash": "94587fa6840749eefd8a15b05bfbeb89"
+          },
+          "AuthUser": {
+            "count": 1,
+            "hash": "0b0e40d0b6c373e1f318eca0681cd408"
+          },
+          "Membership": {
+            "count": 1,
+            "hash": "c800763212aafa2b7fee41dbd4e6cac5"
+          },
+          "Customer": {
+            "count": 1,
+            "hash": "025a92c2431e1aa951462ea71caa2562"
+          },
+          "Material": {
+            "count": 1,
+            "hash": "7c3bef02823afcf1050c3a9d5153c6ef"
+          },
+          "MaterialVariant": {
+            "count": 1,
+            "hash": "7ec05cfb62690a908e626c6d31ddbd47"
+          },
+          "Supplier": {
+            "count": 1,
+            "hash": "0b02d5d406849a680bd904b8eab9f81e"
+          },
+          "PurchaseOrder": {
+            "count": 1,
+            "hash": "903870f1390fcb37b49ebb6d05ffb46c"
+          },
+          "RoleAssignment": {
+            "count": 1,
+            "hash": "46d448038c3d6a9e09bd6435198398bc"
+          },
+          "PermissionScope": {
+            "count": 1,
+            "hash": "05896731af91234dac707aaa4effcd49"
+          },
+          "StockLocation": {
+            "count": 1,
+            "hash": "cae66bc6f7d817b32934d0d4f7781164"
+          },
+          "FinanceJournal": {
+            "count": 0,
+            "hash": "d41d8cd98f00b204e9800998ecf8427e"
+          },
+          "FinancePosting": {
+            "count": 0,
+            "hash": "d41d8cd98f00b204e9800998ecf8427e"
+          }
+        }
+      },
+      "history": [
+        {
+          "name": "202610160001_foundation",
+          "checksum": "8aee85371a154958570ba41ae9a4da7eefc6b54790c74e36af88a4a6a356af23"
+        },
+        {
+          "name": "202610160002_scope_security",
+          "checksum": "94d2742fdd32026bf430185366795498ad20351ff937566f0c50f08713ee7d86"
+        },
+        {
+          "name": "202610160003_auth_identity",
+          "checksum": "5280b80d14245e06f42df12d8dad0f5989f3b3e009c32172c617808ac8db7649"
+        },
+        {
+          "name": "202610160004_auth_mfa",
+          "checksum": "96a7e660105b3ff8f897e0894d6eb8ceea3ee7152a4747c04cd1cbf449020644"
+        },
+        {
+          "name": "202610160005_authorization",
+          "checksum": "27bfae7c1ba1622774e57d4fe226893f46089b5c68bef3e8779fe2c7c7ed899a"
+        },
+        {
+          "name": "202610160006_invitation",
+          "checksum": "800cafc67b3b22d52428bbb7081fd709cd52b86c04e50c36b0621b89e5585506"
+        },
+        {
+          "name": "202610160007_resource_policy",
+          "checksum": "b0154ad979dd5a3ba077dbfa65379fee95eb420283b59166c2c52ca0a986bd86"
+        },
+        {
+          "name": "202610160008_company_metadata",
+          "checksum": "db552670276d5e5d5b7ed37a78cc618bac9a79d8dc3e5d72cabe239dd4e7d36a"
+        },
+        {
+          "name": "202610160009_last_login",
+          "checksum": "f068d522fb5f8c7472294fd804c24952b3ab7704cd2c3d689587a2767cd51752"
+        },
+        {
+          "name": "202610170010_auth_mail",
+          "checksum": "662eb41d02e3b3d6707facb83a7d5c8209e7c7679cce236579278f1f791496a7"
+        },
+        {
+          "name": "202610170011_cloud_business",
+          "checksum": "d50442a98f4bc6dfce20f9daecced81755bb950bfc702bda60f148d2170c378c"
+        },
+        {
+          "name": "202610170012_cloud_catalog_controls",
+          "checksum": "ee460b6466adbae8755b64840af36de3eb4d52756947ce6e6153fb2a791e2e2e"
+        },
+        {
+          "name": "202610170013_sale_line_sealing",
+          "checksum": "91ab80f3b4b879007808377e6a43a477495426685d0f8c364384a2e370711085"
+        },
+        {
+          "name": "202610190014_supplier_catalog",
+          "checksum": "0950d8de6cc51930492491a91b1756c7cafb65c6ff05c4ee9310fd99cdfde1da"
+        },
+        {
+          "name": "202610200015_purchase_orders",
+          "checksum": "181a783a6b63b21016e789d4201781829063397d906b19ba7018a15735b1614a"
+        },
+        {
+          "name": "202610210016_goods_receipts",
+          "checksum": "27b2c82d9a2915ca1c32d516e578662f2b778b4d088cf9cf08f39ecfd886a567"
+        },
+        {
+          "name": "202610230017_finance",
+          "checksum": "9024e8fda804f7cddf74ae7fc2fd03a670604fd2a90995704738f80b1fb3587c"
+        }
+      ],
+      "financialPreservation": {
+        "before": {
+          "Tenant": {
+            "count": 2,
+            "hash": "3dce2ad50efe08d8bab3e4626975f45e"
+          },
+          "LegalEntity": {
+            "count": 2,
+            "hash": "0e202554e11dee27f9305722af4f21fc"
+          },
+          "Activity": {
+            "count": 2,
+            "hash": "1afdcbb294bf10fa56f0b1dd34ec32de"
+          },
+          "AuthUser": {
+            "count": 1,
+            "hash": "0b0e40d0b6c373e1f318eca0681cd408"
+          },
+          "Membership": {
+            "count": 1,
+            "hash": "c800763212aafa2b7fee41dbd4e6cac5"
+          },
+          "Customer": {
+            "count": 2,
+            "hash": "a1f4eb9d4c3680ccc9a38db817f98f71"
+          },
+          "Material": {
+            "count": 1,
+            "hash": "7c3bef02823afcf1050c3a9d5153c6ef"
+          },
+          "MaterialVariant": {
+            "count": 1,
+            "hash": "7ec05cfb62690a908e626c6d31ddbd47"
+          },
+          "Supplier": {
+            "count": 1,
+            "hash": "0b02d5d406849a680bd904b8eab9f81e"
+          },
+          "PurchaseOrder": {
+            "count": 1,
+            "hash": "903870f1390fcb37b49ebb6d05ffb46c"
+          },
+          "RoleAssignment": {
+            "count": 1,
+            "hash": "46d448038c3d6a9e09bd6435198398bc"
+          },
+          "PermissionScope": {
+            "count": 1,
+            "hash": "05896731af91234dac707aaa4effcd49"
+          },
+          "StockLocation": {
+            "count": 1,
+            "hash": "cae66bc6f7d817b32934d0d4f7781164"
+          },
+          "FinanceJournal": {
+            "count": 1,
+            "hash": "d6f86aa92110c20f35082c600251f9a6"
+          },
+          "FinancePosting": {
+            "count": 2,
+            "hash": "ed9e4df7a6fe04804c8855ae74378edc"
+          }
+        },
+        "after": {
+          "Tenant": {
+            "count": 2,
+            "hash": "3dce2ad50efe08d8bab3e4626975f45e"
+          },
+          "LegalEntity": {
+            "count": 2,
+            "hash": "0e202554e11dee27f9305722af4f21fc"
+          },
+          "Activity": {
+            "count": 2,
+            "hash": "1afdcbb294bf10fa56f0b1dd34ec32de"
+          },
+          "AuthUser": {
+            "count": 1,
+            "hash": "0b0e40d0b6c373e1f318eca0681cd408"
+          },
+          "Membership": {
+            "count": 1,
+            "hash": "c800763212aafa2b7fee41dbd4e6cac5"
+          },
+          "Customer": {
+            "count": 2,
+            "hash": "a1f4eb9d4c3680ccc9a38db817f98f71"
+          },
+          "Material": {
+            "count": 1,
+            "hash": "7c3bef02823afcf1050c3a9d5153c6ef"
+          },
+          "MaterialVariant": {
+            "count": 1,
+            "hash": "7ec05cfb62690a908e626c6d31ddbd47"
+          },
+          "Supplier": {
+            "count": 1,
+            "hash": "0b02d5d406849a680bd904b8eab9f81e"
+          },
+          "PurchaseOrder": {
+            "count": 1,
+            "hash": "903870f1390fcb37b49ebb6d05ffb46c"
+          },
+          "RoleAssignment": {
+            "count": 1,
+            "hash": "46d448038c3d6a9e09bd6435198398bc"
+          },
+          "PermissionScope": {
+            "count": 1,
+            "hash": "05896731af91234dac707aaa4effcd49"
+          },
+          "StockLocation": {
+            "count": 1,
+            "hash": "cae66bc6f7d817b32934d0d4f7781164"
+          },
+          "FinanceJournal": {
+            "count": 1,
+            "hash": "d6f86aa92110c20f35082c600251f9a6"
+          },
+          "FinancePosting": {
+            "count": 2,
+            "hash": "ed9e4df7a6fe04804c8855ae74378edc"
+          }
+        }
+      }
+    }
+  ],
+  "hashes": {
+    "202610210016_goods_receipts": "27b2c82d9a2915ca1c32d516e578662f2b778b4d088cf9cf08f39ecfd886a567",
+    "202610230017_finance": "9024e8fda804f7cddf74ae7fc2fd03a670604fd2a90995704738f80b1fb3587c"
+  },
+  "remoteConnections": false
+}

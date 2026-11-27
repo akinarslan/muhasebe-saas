@@ -1,0 +1,2024 @@
+{
+  "at": "2026-11-27T18:20:59.617Z",
+  "remote": "https://github.com/akinarslan/muhasebe-saas.git",
+  "branch": "feat/pusula-v030-neon-cloud",
+  "head": "a487d0b1ef6291ce21f8f257a09c265bc755b687",
+  "remoteMain": "bee8c0c8464fa18f59d0d5e6f5671a779aa08ee8",
+  "divergence": "16\t60",
+  "migrations": [
+    {
+      "path": "prisma/migrations/202610160001_foundation/migration.sql",
+      "sha256": "8aee85371a154958570ba41ae9a4da7eefc6b54790c74e36af88a4a6a356af23",
+      "currentSha256": "8aee85371a154958570ba41ae9a4da7eefc6b54790c74e36af88a4a6a356af23",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202610160002_scope_security/migration.sql",
+      "sha256": "94d2742fdd32026bf430185366795498ad20351ff937566f0c50f08713ee7d86",
+      "currentSha256": "94d2742fdd32026bf430185366795498ad20351ff937566f0c50f08713ee7d86",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202610160003_auth_identity/migration.sql",
+      "sha256": "5280b80d14245e06f42df12d8dad0f5989f3b3e009c32172c617808ac8db7649",
+      "currentSha256": "5280b80d14245e06f42df12d8dad0f5989f3b3e009c32172c617808ac8db7649",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202610160004_auth_mfa/migration.sql",
+      "sha256": "96a7e660105b3ff8f897e0894d6eb8ceea3ee7152a4747c04cd1cbf449020644",
+      "currentSha256": "96a7e660105b3ff8f897e0894d6eb8ceea3ee7152a4747c04cd1cbf449020644",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202610160005_authorization/migration.sql",
+      "sha256": "27bfae7c1ba1622774e57d4fe226893f46089b5c68bef3e8779fe2c7c7ed899a",
+      "currentSha256": "27bfae7c1ba1622774e57d4fe226893f46089b5c68bef3e8779fe2c7c7ed899a",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202610160006_invitation/migration.sql",
+      "sha256": "800cafc67b3b22d52428bbb7081fd709cd52b86c04e50c36b0621b89e5585506",
+      "currentSha256": "800cafc67b3b22d52428bbb7081fd709cd52b86c04e50c36b0621b89e5585506",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202610160007_resource_policy/migration.sql",
+      "sha256": "b0154ad979dd5a3ba077dbfa65379fee95eb420283b59166c2c52ca0a986bd86",
+      "currentSha256": "b0154ad979dd5a3ba077dbfa65379fee95eb420283b59166c2c52ca0a986bd86",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202610160008_company_metadata/migration.sql",
+      "sha256": "db552670276d5e5d5b7ed37a78cc618bac9a79d8dc3e5d72cabe239dd4e7d36a",
+      "currentSha256": "db552670276d5e5d5b7ed37a78cc618bac9a79d8dc3e5d72cabe239dd4e7d36a",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202610160009_last_login/migration.sql",
+      "sha256": "f068d522fb5f8c7472294fd804c24952b3ab7704cd2c3d689587a2767cd51752",
+      "currentSha256": "f068d522fb5f8c7472294fd804c24952b3ab7704cd2c3d689587a2767cd51752",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202610170010_auth_mail/migration.sql",
+      "sha256": "662eb41d02e3b3d6707facb83a7d5c8209e7c7679cce236579278f1f791496a7",
+      "currentSha256": "662eb41d02e3b3d6707facb83a7d5c8209e7c7679cce236579278f1f791496a7",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202610170011_cloud_business/migration.sql",
+      "sha256": "d50442a98f4bc6dfce20f9daecced81755bb950bfc702bda60f148d2170c378c",
+      "currentSha256": "d50442a98f4bc6dfce20f9daecced81755bb950bfc702bda60f148d2170c378c",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202610170012_cloud_catalog_controls/migration.sql",
+      "sha256": "ee460b6466adbae8755b64840af36de3eb4d52756947ce6e6153fb2a791e2e2e",
+      "currentSha256": "ee460b6466adbae8755b64840af36de3eb4d52756947ce6e6153fb2a791e2e2e",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202610170013_sale_line_sealing/migration.sql",
+      "sha256": "91ab80f3b4b879007808377e6a43a477495426685d0f8c364384a2e370711085",
+      "currentSha256": "91ab80f3b4b879007808377e6a43a477495426685d0f8c364384a2e370711085",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202610190014_supplier_catalog/migration.sql",
+      "sha256": "0950d8de6cc51930492491a91b1756c7cafb65c6ff05c4ee9310fd99cdfde1da",
+      "currentSha256": "0950d8de6cc51930492491a91b1756c7cafb65c6ff05c4ee9310fd99cdfde1da",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202610200015_purchase_orders/migration.sql",
+      "sha256": "181a783a6b63b21016e789d4201781829063397d906b19ba7018a15735b1614a",
+      "currentSha256": "181a783a6b63b21016e789d4201781829063397d906b19ba7018a15735b1614a",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202610210016_goods_receipts/migration.sql",
+      "sha256": "27b2c82d9a2915ca1c32d516e578662f2b778b4d088cf9cf08f39ecfd886a567",
+      "currentSha256": "27b2c82d9a2915ca1c32d516e578662f2b778b4d088cf9cf08f39ecfd886a567",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202610230017_finance/migration.sql",
+      "sha256": "9024e8fda804f7cddf74ae7fc2fd03a670604fd2a90995704738f80b1fb3587c",
+      "currentSha256": "9024e8fda804f7cddf74ae7fc2fd03a670604fd2a90995704738f80b1fb3587c",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202611270018_people_expense_metadata/migration.sql",
+      "sha256": "e2dbf4d51b31daba203ce0b24defd7c3c8ff18e515f51751847ee16351dd53ac",
+      "currentSha256": "e2dbf4d51b31daba203ce0b24defd7c3c8ff18e515f51751847ee16351dd53ac",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202611270019_employee_finance/migration.sql",
+      "sha256": "21dff7c1f6e550f368f807d20aaaeeda9145b051c46a890e9ba243a683e02117",
+      "currentSha256": "21dff7c1f6e550f368f807d20aaaeeda9145b051c46a890e9ba243a683e02117",
+      "unchanged": true
+    }
+  ],
+  "changed": [
+    {
+      "status": " M",
+      "path": ".gitignore"
+    },
+    {
+      "status": " M",
+      "path": "AGENTS.md"
+    },
+    {
+      "status": " M",
+      "path": "LAST_REPORT.md"
+    },
+    {
+      "status": " M",
+      "path": "ROADMAP.md"
+    },
+    {
+      "status": " M",
+      "path": "package-lock.json"
+    },
+    {
+      "status": " M",
+      "path": "package.json"
+    },
+    {
+      "status": " M",
+      "path": "prisma/schema.prisma"
+    },
+    {
+      "status": " M",
+      "path": "scripts/backup/risk-managed-lease.ts"
+    },
+    {
+      "status": " M",
+      "path": "scripts/backup/risk-managed-worker.ts"
+    },
+    {
+      "status": " M",
+      "path": "scripts/backup/verify-local.ts"
+    },
+    {
+      "status": " M",
+      "path": "src/app/api/exchange-rate/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "src/app/app/page.tsx"
+    },
+    {
+      "status": " M",
+      "path": "src/app/globals.css"
+    },
+    {
+      "status": " M",
+      "path": "src/app/layout.tsx"
+    },
+    {
+      "status": " M",
+      "path": "src/app/premium.css"
+    },
+    {
+      "status": " M",
+      "path": "src/app/v02.css"
+    },
+    {
+      "status": " M",
+      "path": "src/components/cloud-desk.tsx"
+    },
+    {
+      "status": " M",
+      "path": "src/components/cost-calculator.tsx"
+    },
+    {
+      "status": " M",
+      "path": "src/components/customer-drawer.tsx"
+    },
+    {
+      "status": " M",
+      "path": "src/components/customers.tsx"
+    },
+    {
+      "status": " M",
+      "path": "src/components/expense-desk.tsx"
+    },
+    {
+      "status": " M",
+      "path": "src/components/finance-desk.tsx"
+    },
+    {
+      "status": " M",
+      "path": "src/components/inventory-desk.tsx"
+    },
+    {
+      "status": " M",
+      "path": "src/components/pricing-workspace.tsx"
+    },
+    {
+      "status": " M",
+      "path": "src/components/purchase-desk.tsx"
+    },
+    {
+      "status": " M",
+      "path": "src/components/rate-panel.tsx"
+    },
+    {
+      "status": " M",
+      "path": "src/components/sale-form.tsx"
+    },
+    {
+      "status": " M",
+      "path": "src/components/supplier-desk.tsx"
+    },
+    {
+      "status": " M",
+      "path": "src/components/workspace.tsx"
+    },
+    {
+      "status": " M",
+      "path": "src/lib/auth/catalog.ts"
+    },
+    {
+      "status": " M",
+      "path": "src/lib/pricing-types.ts"
+    },
+    {
+      "status": " M",
+      "path": "src/lib/tcmb.ts"
+    },
+    {
+      "status": " M",
+      "path": "src/lib/types.ts"
+    },
+    {
+      "status": " M",
+      "path": "src/server/cloud/business/accounting/accounts.ts"
+    },
+    {
+      "status": " M",
+      "path": "src/server/cloud/business/accounting/expenses.ts"
+    },
+    {
+      "status": " M",
+      "path": "src/server/cloud/business/catalog.ts"
+    },
+    {
+      "status": " M",
+      "path": "src/server/cloud/business/documents.ts"
+    },
+    {
+      "status": " M",
+      "path": "src/server/cloud/handler.ts"
+    },
+    {
+      "status": " M",
+      "path": "src/server/db/local-fixture.ts"
+    },
+    {
+      "status": " M",
+      "path": "tests/purchase-pricing.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "tests/rate-route.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "tests/workspace.test.tsx"
+    },
+    {
+      "status": "??",
+      "path": ".github/workflows/pusula-close-only.yml"
+    },
+    {
+      "status": "??",
+      "path": "docs/design/doc01/DEPENDENCIES.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/design/doc01/schema-review.sql"
+    },
+    {
+      "status": "??",
+      "path": "docs/design/finance01c/ACCEPTANCE.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/design/finance01c/migration-review.sql"
+    },
+    {
+      "status": "??",
+      "path": "docs/design/finance01c/models.prisma"
+    },
+    {
+      "status": "??",
+      "path": "docs/design/hr01/ACCEPTANCE.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/design/hr01/migration-review.sql"
+    },
+    {
+      "status": "??",
+      "path": "docs/design/hr01/models.prisma"
+    },
+    {
+      "status": "??",
+      "path": "docs/operations/PUSULA_BACKUP_ROLE_MAINTENANCE_REVIEW_PLAN.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/operations/PUSULA_DB02_LOCAL_SETUP.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/operations/PUSULA_HR_LEDGER01_LOCAL_ACCEPTANCE.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/operations/PUSULA_HR_LEDGER02_LOCAL_ACCEPTANCE.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/operations/PUSULA_LOCAL_R2_SETUP.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/operations/PUSULA_NOLOGIN_MAINTENANCE_CONFIRMATION.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/operations/PUSULA_OFF_HOST_CLOSER_RUNBOOK.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/operations/PUSULA_SINGLE_OPERATOR_REAL_APPLY.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/operations/off-host-closer/cleanup.sql"
+    },
+    {
+      "status": "??",
+      "path": "docs/operations/off-host-closer/closer-workflow.yml.example"
+    },
+    {
+      "status": "??",
+      "path": "docs/operations/off-host-closer/expectation.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/operations/off-host-closer/install.sql"
+    },
+    {
+      "status": "??",
+      "path": "docs/operations/off-host-closer/manifest.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/validation/PUSULA_BACKUP_LOGIN_CLOSURE_VERIFICATION.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/validation/PUSULA_BACKUP_ROLE_REAL_APPLY_VERIFICATION.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/validation/PUSULA_OFF_HOST_CLOSER_VERIFICATION.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/validation/PUSULA_ROLE_POSTFLIGHT_ERROR_VERIFICATION.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/validation/PUSULA_SINGLE_OPERATOR_FINAL_REHEARSAL.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/validation/PUSULA_SINGLE_OPERATOR_REAL_APPLY_READINESS.md"
+    },
+    {
+      "status": "??",
+      "path": "prisma/migrations/202611270018_people_expense_metadata/migration.sql"
+    },
+    {
+      "status": "??",
+      "path": "prisma/migrations/202611270019_employee_finance/migration.sql"
+    },
+    {
+      "status": "??",
+      "path": "prisma/migrations/202611270020_personnel_reporting_security/migration.sql"
+    },
+    {
+      "status": "??",
+      "path": "public/fonts/OFL-geist-pdf.txt"
+    },
+    {
+      "status": "??",
+      "path": "public/fonts/geist-pdf-regular.ttf"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_ALL_REPORTS_COMBINED_20261127.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_CLOSER_CREDENTIAL_ARM_READINESS.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_CLOSER_FINAL_APPLICATION_READINESS_20261026_1915.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_CLOSER_INSTALL_RECONCILIATION.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_CLOSER_MAINTENANCE_WRITER_HOLD.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_CLOSER_NEW_MAINTENANCE_20261026_8a3222d3-693f-4f3d-9701-1ca2759816d3.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_CLOSER_XX000_ROOT_CAUSE.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_CLOUD_PERFORMANCE_AUDIT_20261126.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_CLOUD_PERFORMANCE_MEASUREMENTS_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_COORDINATED_CREDENTIAL_SECRET_EXECUTION_RESULT.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_CREDENTIAL_SECRET_COORDINATED_PLAN.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_DB01_R2_ACCEPTANCE_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_DB01_R2_POSTGRES_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_DB01_R2_REGRESSION_20261127.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_DB01_R_BROWSER_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_DB01_R_POSTGRES_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_DB01_R_UI03_7_IMPLEMENTATION_20261126.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_DB02_BROWSER_20261127.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_DB02_DEPENDENCY_REVIEW_20261127.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_DB02_DISK_CLEANUP_20261127.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_DB02_HR02_FIN11_IMPLEMENTATION_20261127.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_DB02_MIGRATION_CHECKSUMS_20261127.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_DB02_PERFORMANCE_20261127.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_DB02_POSTGRES_20261127.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_DB02_QUERY_PLANS_20261127.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_DB02_REENTRY_20261127.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_DB02_VALIDATION_20261127.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_DEV01_OBSERVATION_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_DIAGNOSTIC_EXECUTION_APPROVAL_PACKET.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_DIAGNOSTIC_EXECUTION_RESULT_7b58a0e6.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_DIAGNOSTIC_EXECUTION_WINDOW_RENEWAL_20261027_1815.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_DIAGNOSTIC_EXECUTOR_FINAL_ACCEPTANCE.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_DIAGNOSTIC_EXECUTOR_V2_PATH_FIX.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_DIAGNOSTIC_V2_EXECUTION_APPROVAL_PACKET.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_DIAGNOSTIC_V2_REAL_EXECUTION_RESULT.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_DOC01_BROWSER_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_DOC01_DEPENDENCY_REVIEW_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_DOC01_PDF_ACCEPTANCE_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_EARLY_CREDENTIAL_READINESS.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_FINAL_TWO_MAINTENANCE_CHECKS.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_FINANCE01_B_BROWSER_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_FINANCE01_B_IMPLEMENTATION_20261126.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_FINANCE01_B_PERFORMANCE_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_FINANCE01_C_BROWSER_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_FINANCE01_C_FX01_UI_IMPLEMENTATION_20261126.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_FINANCE01_C_PERFORMANCE_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_FINANCE01_C_SOURCE_CHECK_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_FINANCE01_C_TCMB_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_FINANCE01_C_VALIDATION_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_FINANCE01_INTERNAL_EXPENSES_20261126.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_GIT01_DEPLOYMENT_REVIEW_20261127.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_GIT01_EFFECT_PATCH_20261127.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_GIT01_RECOVERY_INVENTORY_20261127.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_GITHUB_CLOSER_DELIVERY_READINESS.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_HR01_BROWSER_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_HR01_PERFORMANCE_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_HR01_SIDEBAR_BEFORE_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_HR01_SOURCE_CHECK_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_HR01_UI02_SEC02_IMPLEMENTATION_20261126.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_HR01_VALIDATION_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_HR_LEDGER01_BROWSER_20261127.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_HR_LEDGER01_DB02_BROWSER_20261127.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_HR_LEDGER01_IMPLEMENTATION_20261127.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_HR_LEDGER01_LEGACY_POSTGRES_20261127.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_HR_LEDGER01_PERFORMANCE_20261127.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_HR_LEDGER01_POSTGRES_20261127.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_HR_LEDGER01_REENTRY_20261127.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_HR_LEDGER01_VALIDATION_20261127.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_HR_LEDGER02_DB02_BROWSER_20261127.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_HR_LEDGER02_DEVELOPMENT_REENTRY_20261127.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_HR_LEDGER02_LEGACY_BROWSER_20261127.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_HR_LEDGER02_POSTGRES_20261127.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_HR_LEDGER02_POSTGRES_AUDIT_GRANT_FAILURE_20261127.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_HR_LEDGER02_POSTGRES_BEFORE_GIT01_20261127.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_HR_LEDGER02_POSTGRES_ORACLE_INPUT_FAILURE_20261127.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_HR_LEDGER02_REENTRY_DOCUMENT_COLLISION_20261127.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_HR_LEDGER02_VALIDATION_20261127.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_HR_LEDGER02_VALIDATION_BEFORE_GIT01_20261127.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_LAST_REPORT_BEFORE_DB02_20261127.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_LAST_REPORT_BEFORE_GIT01_20261127.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_LAST_REPORT_BEFORE_HR_LEDGER01_20261127.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_LAST_REPORT_BEFORE_HR_LEDGER02_20261127.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_LAST_REPORT_BEFORE_MASTER_REPORT_20261127.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_LAST_REPORT_BEFORE_SEC02_R2_20261126.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_MAINTENANCE_1500_RESCHEDULE.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_MAINTENANCE_1600_PREPARATION.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_MAINTENANCE_1615_PREPARATION.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_MAINTENANCE_EVIDENCE_MAPPING_FIX.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_MASTER_REPORT_20261127.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_MASTER_REPORT_SOURCES_20261127.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_NEON_PASSWORD_COMPATIBILITY.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_NEON_PASSWORD_COMPATIBILITY_IMPLEMENTATION.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_NEON_R2_PERFORMANCE_P12_20261126.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_NOLOGIN_ROLE_APPLY_20261025.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_OFF_HOST_CLOSER_REAL_APPLY_READINESS.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_OFF_HOST_CLOSER_REAL_APPLY_RESULT.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_P13_PERFORMANCE_ACCEPTANCE_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_P13_STABILIZATION_20261126.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_P13_VALIDATION_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_PERFORMANCE_PHASE1_IMPLEMENTATION_20261126.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_PERFORMANCE_PHASE1_PLAN_20261126.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_PERFORMANCE_PHASE2_IMPLEMENTATION_20261126.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_PHASE1_BASELINE_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_PHASE1_P01_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_PHASE1_P02_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_PHASE2_A_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_PHASE2_B_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_PHASE2_FINAL_ACCEPTANCE_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_PHASE2_P05_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_PHASE2_VALIDATION_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_PLAINTEXT_LIVE_TRIAL_PREPARATION.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_PRODUCT_ROADMAP_AUDIT_20261126.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_R2_PRISMA_GENERATE_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_SEC01_BROWSER_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_SEC01_PERFORMANCE_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_SEC01_SECURITY_UPDATE_20261126.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_SEC01_VALIDATION_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_SEC02_A_AUDIT_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_SEC02_A_AUDIT_PROD_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_SEC02_A_DB01_R2_UI03_9_IMPLEMENTATION_20261126.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_SEC02_A_DB01_R2_VALIDATION_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_SEC02_DEPENDENCY_AUDIT_20261126.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_UI01_APPEARANCE_IMPLEMENTATION_20261126.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_UI01_BROWSER_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_UI01_PERFORMANCE_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_UI01_PROTECTED_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_UI01_SOURCE_PARITY_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_UI02_BROWSER_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_UI02_CHECKPOINT_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_UI02_DOC01_IMPLEMENTATION_20261126.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_UI02_DOC01_PERFORMANCE_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_UI02_DOC01_SOURCE_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_UI02_DOC01_VALIDATION_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_UI03_9_BROWSER_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_UI03_BROWSER_20261126.json"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_UI03_SEC02_A_DB01_IMPLEMENTATION_20261126.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_UNKNOWN_WRITER_DECISION.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_V3_FINAL_EXECUTION_READINESS.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_V4_FLEXIBLE_ACTIVATION_ACCEPTANCE.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_V4_REAL_EXECUTION_APPROVAL.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_V4_REAL_EXECUTION_RESULT.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_XX000_CONTROL_PLANE_ESCALATION.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_XX000_NEXT_DECISION.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/PUSULA_XX000_PROVIDER_DIAGNOSTICS.md"
+    },
+    {
+      "status": "??",
+      "path": "reports/samples/doc01/Sentetik-Maliyet-TASLAK.pdf"
+    },
+    {
+      "status": "??",
+      "path": "reports/samples/doc01/Sentetik-Teklif-TASLAK.pdf"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/db01r/after-dark-16-100.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/db01r/after-dark-20-150.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/db01r/after-light-16-100.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/db01r/after-light-20-150.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/db01r/before-dark-1366.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/db01r/before-light-1366.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/db02-hr-1366-20261127.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/db02-hr-1920-20261127.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/db02-hr-2560-20261127.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/db02-hr-390-20261127.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/db02-invoices-20261127.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/db02-reader-20261127.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/finance01b/collect-1366.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/finance01b/collect-390.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/finance01b/daily-1366.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/finance01b/daily-390.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/finance01b/expenses-1366.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/finance01b/expenses-390.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/finance01c/real-demo-category-1366.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/finance01c/real-demo-finance-1366.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/finance01c/real-demo-finance-390.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/finance01c/real-demo-rate-1366.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/finance01c/real-protected-unavailable.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/hr-ledger01-db02/db02-hr-1366-20261127.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/hr-ledger01-db02/db02-hr-1920-20261127.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/hr-ledger01-db02/db02-hr-2560-20261127.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/hr-ledger01-db02/db02-hr-390-20261127.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/hr-ledger01-db02/db02-invoices-20261127.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/hr-ledger01-db02/db02-reader-20261127.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/hr-ledger01/finance-1366.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/hr-ledger01/finance-1920.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/hr-ledger01/finance-2560.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/hr-ledger01/finance-390.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/hr-ledger02-db02/db02-hr-1366-20261127.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/hr-ledger02-db02/db02-hr-1920-20261127.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/hr-ledger02-db02/db02-hr-2560-20261127.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/hr-ledger02-db02/db02-hr-390-20261127.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/hr-ledger02-db02/db02-invoices-20261127.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/hr-ledger02-db02/db02-reader-20261127.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/hr-ledger02-legacy/finance-1366.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/hr-ledger02-legacy/finance-1920.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/hr-ledger02-legacy/finance-2560.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/hr-ledger02-legacy/finance-390.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/hr01/card-1366.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/hr01/dark20-scale150.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/hr01/form-1366.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/hr01/form-mobile-large.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/hr01/overview-1366.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/hr01/overview-1920.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/hr01/overview-2560.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/hr01/overview-390.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/sec01/appearance-1366.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui01/demo-mobile-150.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui01/login-mobile-150.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui01/settings-1366-100.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui01/settings-1366-150.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui01/settings-390-100.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui01/settings-390-150.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui02-doc01/doc01-customer-1366.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui02-doc01/doc01-dark20-scale150-desktop.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui02-doc01/doc01-dark20-scale150-mobile.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui02-doc01/doc01-expenses-1366.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui02-doc01/doc01-expenses-1920.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui02-doc01/doc01-expenses-2560.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui02-doc01/doc01-expenses-390.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui02-doc01/doc01-fx-1366.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui02-doc01/doc01-internal-1366.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui02-doc01/doc01-invoices-390.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui02-doc01/doc01-main-menu-1366.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui02-doc01/doc01-new-quote-1366.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui02-doc01/doc01-overview-1366.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui02-doc01/doc01-preview-diagnostic.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui02-doc01/ui02-expenses-1366.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui02-doc01/ui02-expenses-1920.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui02-doc01/ui02-expenses-2560.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui02-doc01/ui02-expenses-390.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui02-doc01/ui02-fx-1366.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui02-doc01/ui02-invoices-390.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui02-doc01/ui02-overview-1366.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui03/dark-16-100.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui03/dark-20-150.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui03/light-16-100.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui03/light-20-150.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui039/1366-dark-16-100.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui039/1366-dark-20-150.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui039/1366-light-16-100.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui039/1366-light-20-150.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui039/390-dark-16-100.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui039/390-dark-20-150.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui039/390-light-16-100.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui039/390-light-20-150.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui039/active-screen-closed.png"
+    },
+    {
+      "status": "??",
+      "path": "reports/screenshots/ui039/first-closed.png"
+    },
+    {
+      "status": "??",
+      "path": "research/PUSULA_BACKUP_FINAL_OPERATING_MODEL.md"
+    },
+    {
+      "status": "??",
+      "path": "research/PUSULA_BACKUP_LOGIN_CLOSURE_IMPLEMENTATION.md"
+    },
+    {
+      "status": "??",
+      "path": "research/PUSULA_BACKUP_LOGIN_NEXT_STEP.md"
+    },
+    {
+      "status": "??",
+      "path": "research/PUSULA_OFF_HOST_CLOSER_APPLY_PACKET.md"
+    },
+    {
+      "status": "??",
+      "path": "research/PUSULA_OFF_HOST_CLOSER_FEASIBILITY.md"
+    },
+    {
+      "status": "??",
+      "path": "research/PUSULA_SINGLE_OPERATOR_SAFETY_MODEL.md"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/activation-gate-v4.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/activation-gate.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/activation-timing-v4.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/activation-trusted-clock.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/closer-executor-diagnostics-v3.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/closer-executor-diagnostics.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/closer-executor-scope-v2.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/closer-executor-scope-v3.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/closer-executor-scope-v4-plaintext.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/closer-executor-scope-v4.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/closer-executor-scope.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/closer-preflight-v2.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/off-host-closer-fixture.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/off-host-closer-job.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/off-host-closer-package.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/off-host-closer-review.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/prepare-off-host-closer-local.cjs"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/prepare-off-host-closer.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/risk-managed-approval.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/risk-managed-closure-fixture.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/risk-managed-closure-worker.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/role-apply-terminal.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/role-final-rehearsal-reviewer.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/role-final-rehearsal.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/role-maintenance-evidence.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/role-maintenance-review.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/role-real-apply.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/role-real-cross-pins.json"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/role-real-cross-preflight.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/role-real-cross-queries.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/role-real-maintenance.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/role-review-collector.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/role-review-interlock.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/role-review-verifier.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/server-scram-client.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/server-scram-password.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/backup/server-scram-reviewer.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/db/check-hr-candidate.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/db/generate-offline.mjs"
+    },
+    {
+      "status": "??",
+      "path": "scripts/db/local-r2-setup.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/db/verify-db02.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/db/verify-hr-browser.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/db/verify-hr-ledger.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/db/verify-hr-reentry.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/db/verify-hr-reporting.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/db/verify-hr-services.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/db/verify-hr02-browser.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/db/verify-hr02-matrix.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/db/verify-hr02-performance.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/db/verify-hr02-reentry.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/db/verify-hr02-security.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/db/verify-people-app.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/db/verify-people-browser.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/db/verify-people-reentry.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/db/verify-r2-local.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/db/verify-r2-prisma.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/testing/collect-hr02-validation.mjs"
+    },
+    {
+      "status": "??",
+      "path": "scripts/testing/copy-hr-dependencies.mjs"
+    },
+    {
+      "status": "??",
+      "path": "scripts/testing/hr-local-workspace.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/testing/local-network-only.cjs"
+    },
+    {
+      "status": "??",
+      "path": "scripts/testing/run-hr-acceptance.mjs"
+    },
+    {
+      "status": "??",
+      "path": "scripts/testing/validate-db02.mjs"
+    },
+    {
+      "status": "??",
+      "path": "scripts/testing/validate-hr-ledger.mjs"
+    },
+    {
+      "status": "??",
+      "path": "src/app/api/cloud/print/[kind]/[id]/route.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/app/api/documents/demo/route.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/app/appearance.css"
+    },
+    {
+      "status": "??",
+      "path": "src/app/people.css"
+    },
+    {
+      "status": "??",
+      "path": "src/app/settings/appearance/page.tsx"
+    },
+    {
+      "status": "??",
+      "path": "src/components/appearance-settings.tsx"
+    },
+    {
+      "status": "??",
+      "path": "src/components/document-actions.tsx"
+    },
+    {
+      "status": "??",
+      "path": "src/components/document-settings.tsx"
+    },
+    {
+      "status": "??",
+      "path": "src/components/employee-finance-panel.tsx"
+    },
+    {
+      "status": "??",
+      "path": "src/components/expense-planning.tsx"
+    },
+    {
+      "status": "??",
+      "path": "src/components/finance-quick-actions.tsx"
+    },
+    {
+      "status": "??",
+      "path": "src/components/hr-workspace.tsx"
+    },
+    {
+      "status": "??",
+      "path": "src/components/people-panel.tsx"
+    },
+    {
+      "status": "??",
+      "path": "src/components/personnel-reporting-panel.tsx"
+    },
+    {
+      "status": "??",
+      "path": "src/components/use-automatic-rate.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/components/use-cloud-workspace.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/components/use-scoped-fetch.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/lib/appearance.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/lib/cloud/finance-ui.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/lib/document-adapters.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/lib/document-html.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/lib/document-types.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/lib/employee-finance-contracts.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/lib/employee-finance-report.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/lib/expense-categories.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/lib/hr-navigation.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/lib/internal-finance-navigation.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/lib/navigation-location.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/lib/people-contracts.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/lib/rate-policy.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/server/cloud/business/accounting/employee-reads.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/server/cloud/business/accounting/ui-reads.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/server/cloud/business/employee-finance.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/server/cloud/business/people.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/server/cloud/business/personnel-reporting.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/server/cloud/workspace-bootstrap.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/server/cloud/workspace-metadata.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/server/db/people-local.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/server/documents/dto.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/server/documents/pdf.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/server/documents/personnel-pdf.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/server/documents/personnel-xlsx.ts"
+    },
+    {
+      "status": "??",
+      "path": "src/server/documents/read.ts"
+    },
+    {
+      "status": "??",
+      "path": "tests/activation-diagnostic-journal.test.ts"
+    },
+    {
+      "status": "??",
+      "path": "tests/activation-flexible-v4.test.ts"
+    },
+    {
+      "status": "??",
+      "path": "tests/activation-window-reliability.test.ts"
+    },
+    {
+      "status": "??",
+      "path": "tests/appearance.test.tsx"
+    },
+    {
+      "status": "??",
+      "path": "tests/backup-login-closure.test.ts"
+    },
+    {
+      "status": "??",
+      "path": "tests/backup-role-client-lifecycle.test.ts"
+    },
+    {
+      "status": "??",
+      "path": "tests/backup-role-final-rehearsal.test.ts"
+    },
+    {
+      "status": "??",
+      "path": "tests/backup-role-maintenance-evidence.test.ts"
+    },
+    {
+      "status": "??",
+      "path": "tests/backup-role-real-apply.test.ts"
+    },
+    {
+      "status": "??",
+      "path": "tests/backup-role-review.test.ts"
+    },
+    {
+      "status": "??",
+      "path": "tests/closer-diagnostic-executor.test.ts"
+    },
+    {
+      "status": "??",
+      "path": "tests/closer-preflight-v2.test.ts"
+    },
+    {
+      "status": "??",
+      "path": "tests/cloud-desk-performance.test.tsx"
+    },
+    {
+      "status": "??",
+      "path": "tests/document-authorization.test.ts"
+    },
+    {
+      "status": "??",
+      "path": "tests/document-system.test.ts"
+    },
+    {
+      "status": "??",
+      "path": "tests/effect-prisma-compatibility.test.ts"
+    },
+    {
+      "status": "??",
+      "path": "tests/employee-finance-contracts.test.ts"
+    },
+    {
+      "status": "??",
+      "path": "tests/employee-finance-panel.test.tsx"
+    },
+    {
+      "status": "??",
+      "path": "tests/finance-c-fx.test.tsx"
+    },
+    {
+      "status": "??",
+      "path": "tests/finance-ui-reads.test.ts"
+    },
+    {
+      "status": "??",
+      "path": "tests/finance-workspace.test.tsx"
+    },
+    {
+      "status": "??",
+      "path": "tests/fixtures/closer-preflight-github.cjs"
+    },
+    {
+      "status": "??",
+      "path": "tests/fixtures/closer-preflight-neon.template.ts"
+    },
+    {
+      "status": "??",
+      "path": "tests/fixtures/closer-preflight-reviewer.cjs"
+    },
+    {
+      "status": "??",
+      "path": "tests/fixtures/local-proof.ts"
+    },
+    {
+      "status": "??",
+      "path": "tests/framework-ssr-guard.test.tsx"
+    },
+    {
+      "status": "??",
+      "path": "tests/fx-refresh.test.ts"
+    },
+    {
+      "status": "??",
+      "path": "tests/helpers/cloud-performance.ts"
+    },
+    {
+      "status": "??",
+      "path": "tests/helpers/pdf-text.ts"
+    },
+    {
+      "status": "??",
+      "path": "tests/helpers/personnel-report.ts"
+    },
+    {
+      "status": "??",
+      "path": "tests/helpers/test-document.ts"
+    },
+    {
+      "status": "??",
+      "path": "tests/helpers/workspace-server.ts"
+    },
+    {
+      "status": "??",
+      "path": "tests/hr-workspace.test.tsx"
+    },
+    {
+      "status": "??",
+      "path": "tests/off-host-closer.test.ts"
+    },
+    {
+      "status": "??",
+      "path": "tests/password-compatibility.test.ts"
+    },
+    {
+      "status": "??",
+      "path": "tests/people-contracts.test.ts"
+    },
+    {
+      "status": "??",
+      "path": "tests/people-panel.test.tsx"
+    },
+    {
+      "status": "??",
+      "path": "tests/people-target.test.ts"
+    },
+    {
+      "status": "??",
+      "path": "tests/personnel-report-calculations.test.ts"
+    },
+    {
+      "status": "??",
+      "path": "tests/personnel-report-exports.test.ts"
+    },
+    {
+      "status": "??",
+      "path": "tests/personnel-report-pdf.test.ts"
+    },
+    {
+      "status": "??",
+      "path": "tests/personnel-reporting-panel.test.tsx"
+    },
+    {
+      "status": "??",
+      "path": "tests/phase1-calculation-regression.test.ts"
+    },
+    {
+      "status": "??",
+      "path": "tests/phase2-performance.test.tsx"
+    },
+    {
+      "status": "??",
+      "path": "tests/scoped-fetch.test.tsx"
+    },
+    {
+      "status": "??",
+      "path": "tests/workspace-bootstrap.test.ts"
+    }
+  ],
+  "staged": "",
+  "excluded": [
+    "docs/operations/closer-credential-arm/",
+    ".env*",
+    ".data/",
+    "node_modules/",
+    ".next/",
+    "*.log"
+  ],
+  "productionOperations": false
+}

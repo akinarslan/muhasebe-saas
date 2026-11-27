@@ -1,0 +1,20 @@
+{
+  "version": "3.22.1",
+  "prisma": "7.10.1",
+  "changedLockEntries": [
+    "node_modules/effect"
+  ],
+  "runnerEffectFilesMatched": 2715,
+  "newFullDependencyCopies": 0,
+  "generate": "PASS",
+  "productionAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "advisory": "https://github.com/Effect-TS/effect/security/advisories/GHSA-7589-6fvf-x4pw",
+  "lockSha256": "68e87da8001146393ba3a916e3dfb132faaad50f6f47386c5e9b3640858b58e3"
+}

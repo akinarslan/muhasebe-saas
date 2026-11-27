@@ -8,3 +8,9 @@ scripts/accounting/k2-local-schema.sql -text
 scripts/accounting/k3-local-schema.sql -text
 scripts/accounting/k4-local-schema.sql -text
 scripts/accounting/migration-candidate/history/* -text
+# Preserve the existing main workflow's byte pins on Windows and Linux.
+.github/workflows/pusula-close-only.yml text eol=lf
+docs/operations/off-host-closer/closer-workflow.yml.example text eol=lf
+# Evidence hashes must survive checkout without line-ending conversion.
+reports/**/*.md text eol=lf
+reports/**/*.json text eol=lf

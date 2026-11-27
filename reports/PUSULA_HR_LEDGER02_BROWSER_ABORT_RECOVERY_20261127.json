@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-27T18:49:34.287Z",
+  "status": "ABORT_RECOVERED",
+  "cause": "unhandled Playwright response-wait timeout; Promise.all handling added",
+  "fixture": "D:\\PUSULA-Local-Tests\\HR_LEDGER01_20261127_8f43e0b2\\.data\\r2-fixtures\\c469b286-8ac9-43ae-8045-757ad96c586c",
+  "historyMatched": 20,
+  "stopped": true,
+  "dataDeleted": false,
+  "liveOperations": false
+}

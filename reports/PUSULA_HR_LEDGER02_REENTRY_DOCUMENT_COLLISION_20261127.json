@@ -1,0 +1,9 @@
+{
+  "status": "FAIL",
+  "stopped": true,
+  "checks": [
+    "accepted-canonical-20-history-matches-current-source"
+  ],
+  "directory": "D:\\PUSULA-Local-Tests\\HR_LEDGER01_20261127_8f43e0b2\\.data\\r2-fixtures\\3ebb6e56-b6a1-4825-8515-054858a0f639",
+  "error": "PROFILE_409_FINANCE_COMMAND_REJECTED\n\n409 !== 200\n"
+}

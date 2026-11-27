@@ -1,8 +1,10 @@
-# Pusula — Muhasebe SaaS ve Maliyet Atölyesi v0.2.2
+# Pusula — Muhasebe SaaS ve Maliyet Atölyesi
 
-Türkçe Next.js uygulaması. Yerel müşteri/satış/malzeme demosu korunur; v0.3 geliştirme ortamında Neon PostgreSQL, Better Auth + TOTP ve tenant kapsamlı kullanıcı/izin yönetimi vardır. Gerçek ödeme ve resmî muhasebe entegrasyonu yoktur.
+Pusula is an open-source accounting and business management project for small and medium-sized businesses. It includes a protected development workspace with PostgreSQL, Better Auth/TOTP, scoped authorization, procurement and financial ledgers. Personnel finance and reporting have local acceptance against disposable PostgreSQL fixtures; production rollout and live migrations remain separately gated. Planned capabilities and acceptance limits are tracked in ROADMAP.md and LAST_REPORT.md.
 
-v0.3 Sprint B/C: [Neon ve kurulum](docs/architecture/NEON_CLOUD.md), [kimlik ve yetkiler](docs/security/AUTHORIZATION.md), [Master kurulumu](docs/security/MASTER_ADMIN_SETUP.md), [son rapor](LAST_REPORT.md). İşletme ekranlarının buluta taşınması Sprint D kapsamındadır.
+Türkçe Next.js uygulaması. Ayrı yerel demo korunur; geliştirme çalışma alanında PostgreSQL, gerçek oturum/TOTP ve tenant/firma/faaliyet kapsamlı izinler vardır. Finans ve personel kabulünün kapsamı [son raporda](LAST_REPORT.md), kalan işler [yol haritasında](ROADMAP.md) açıklanır. Banka/ödeme sağlayıcısı ve yasal bordro entegrasyonu yoktur. Yerel kabul canlı kullanım onayı değildir.
+
+[Neon ve kurulum](docs/architecture/NEON_CLOUD.md), [kimlik ve yetkiler](docs/security/AUTHORIZATION.md), [Master kurulumu](docs/security/MASTER_ADMIN_SETUP.md). Aşağıdaki demo notları tarihsel yerel prototipin davranışlarını da içerir.
 
 ## Kurulum
 

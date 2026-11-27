@@ -331,3 +331,385 @@ Bu bolum onceki v0.4 tasarimlarini **somut teslim sirasi** haline getirir; eski 
 - Backup hattı ilk günden paraleldir. R2 rol/izin/35–21 kapsam/restore engeli ve ROLE_DELTA_UNRESOLVED açıktır; gerçek kaynak son kanıt40/26, finansla kapsam değişecektir. R2 yetişmezse mevcut şifreleme + bağımsız operatör yedeği/topoloji ancak aynı tam restore ve güvenlik kabulüyle değerlendirilebilir; bugün kabul edilmiş gerçek-kaynak alternatif yoktur. Yedek veya migration kapısı yetişmezse 29 Ekim çıktısı sentetik MVP gösterimi olur, gerçek işletme pilotu ertelenir.
 
 Bu dokümantasyon ilk teslimdir; yeni muhasebe kodu/migration/DB/R2/commit/push işlemi yapılmadı. Zorunlu günlük işlerde çoklu döviz veya çek/senet gerekiyorsa kapsam ve takvim ayrıca onaylanır; desteklenmeyen finans hareketleri gizlenmez.
+
+## ROAD01 — Güncel kontrol kaydı (26.11.2026)
+
+Bu ek, önceki metni, görevleri, kodları ve sürüm numaralarını değiştirmez. **Ana kontrol belgesi ROADMAP.md'dir.** İlk faz başlıklarıyla çelişen zamanlamada yukarıdaki “REVIZE SURUM KAPISI / Yeni kesin sira” geçerlidir: v0.3 bulut/kimlik/finans temeli → v0.4 tedarik/stok → v0.5 üretim → v0.6 tam operasyonel finans/rapor → v0.7 kendi işletmemizde canlı kabul → v0.8 SaaS → v0.9 dış pilot/entegrasyon → v1.0 ticari yayın. v0.2.1/.2/.3 geçmişi korunur. Yeni sürüm açılmadı.
+
+22–29 Ekim MVP planı tarihsel hızlandırılmış v0.6 alt kapsamıdır; takvim taahhüdü ve canlı kabul sonucu değildir. K1–K5 uygulama/yerel test raporları, planın eski “eksik” tespitlerini dar kapsamda günceller; K/ V4 görev numaraları yeniden kullanılmaz. Finans017 kaynakta ve yerel fixture'da vardır; 26 Kasım önceki salt okunur denetiminde development DB'de Finance ve GoodsReceipt tabloları görülmemiştir. Bugün DB sorgusu veya migration yapılmadı. Yerel PASS, ticari kabul değildir.
+
+İlişkili belgeler:
+
+- [ROAD01 kaynak denetimi ve ayrıntılı kabul matrisi](reports/PUSULA_PRODUCT_ROADMAP_AUDIT_20261126.md): bu ekin kanıt ve kapsam kaydı.
+- [7 günlük muhasebe MVP](docs/planning/PUSULA_7_DAY_ACCOUNTING_MVP.md) ve [kabul sözleşmesi](docs/validation/PUSULA_ACCOUNTING_MVP_ACCEPTANCE.md): K/B paketlerinin tarihsel planı; K1–K5 ve 017 sonuçları kendi verification belgelerinde.
+- [Performans planı](reports/PUSULA_PERFORMANCE_PHASE1_PLAN_20261126.md): P00–P12 teknik kartları. Eski “P03–P11 uygulanmadı” cümlesi P04/P05'in sonraki teslimi için güncel değildir; [Faz 2 raporu](reports/PUSULA_PERFORMANCE_PHASE2_IMPLEMENTATION_20261126.md) esas alınır.
+- [UI01 sonuçları](reports/PUSULA_UI01_APPEARANCE_IMPLEMENTATION_20261126.md): UI01_PARTIAL; görsel kabul açık.
+- `research/PUSULA_ACCOUNTING_K1_REPORT.md` … `K5_REPORT.md`, `docs/validation/PUSULA_ACCOUNTING_017_VERIFICATION.md`: yerel finans kanıtı. Git teslim raporları dağıtım/işletme kabulü değildir.
+- Mimari draft'lar ve operasyon planları alt belgedir; eski plan tarihleri veya backup/closer uygulama talimatları bu ROAD01 ile operasyon yetkisi vermez.
+
+### Durum sözlüğü ve ortak kabul kapısı
+
+PLANLANDI: henüz uygulanmamış kapsam. KISMEN TAMAMLANDI: alt kapsam mevcut, açık kabul var. GELİŞTİRİLDİ: kaynak hazır, yeterli doğrulama yok. TEST EDİLDİ: belirtilen ortam/kapsam testli, canlı kabul yok. TAMAMLANDI: görevin kendi bütün kabul koşulları ve gerekiyorsa işletme kabulü belgeli. ENGELLENDİ: bağımlılık mevcut teslimi durduruyor. ERTELENDİ: kullanıcı kararıyla yürütme bekliyor. Bir görevin yerel alt paketi TEST EDİLDİ iken ürünün tüm kapsamı KISMEN TAMAMLANDI olabilir.
+
+Her aşağıdaki kartın ortak koşulu: Decimal, immutable tarihsel kur/maliyet, tek ledger, transaction+idempotency, RLS+tenant/firma/faaliyet, explicit DENY, MFA/step-up korunur; yetki iptali test edilir. Yerel test → development dağıtım kanıtı → ayrı işletme kabulü ayrıdır. Yeni finans/raporlar ihtiyaca göre yüklenir; başlangıç bootstrap GET=1 ve basit müşteri yenileme GET=1 bütçesi korunur. Migration, canlı ölçüm, dış servis ve yedek operasyonları ayrıca yetkilendirilir.
+
+### Görev kaydı — yeni kodlar mevcut kapsamın izleme anahtarıdır
+
+Aşağıdaki kodlar eski görevlerle çakışmaz; aynı özelliğin ikinci implementasyonu değildir. Her satırdaki testler gelecekteki kabul gereğidir; sonuç kanıtı ayrıca belirtilmiştir. Tüm canlı kabul açık; BCK01 yürütmesi ertelenmiş olsa da v0.7/ticari kullanım kapısından çıkarılamaz.
+
+| Kod / özellik ve açıklama | Hedef sürüm / eski kapsam | Öncelik | Durum | Bağımlılıklar | Kabul koşulları | İlgili testler | Kanıt / sonuç |
+|---|---|---|---|---|---|---|---|
+| UI01 — Okunabilirlik, bağımsız font/ölçek, yoğunluk ve tema | Mevcut v0.2.2/.3 UI genişlemesi; v0.7 öncesi kabul | Yüksek | KISMEN TAMAMLANDI | Ortak görünüm altyapısı | 3 px mobil taşma sıfır; bulut/modal/dar menü/kontrast/klavye/hydration kabulü | appearance, responsive Chrome, tüm ekran matrisi, API bütçeleri | UI01 raporu; 283 test, gerçek görsel matris eksik |
+| SEC01 — Next.js güvenlik patch güncellemesi | Mevcut v0.3 tabanı; v0.7 öncesi zorunlu | Çok yüksek | TEST EDİLDİ; SEC01_STABLE | Framework bağımlılığı kapandı; kalan payroll/DB/restore ayrı | Next16.4.1→16.4.6; exact config16.4.6; auth/MFA/RLS/finans aynı; GET1/1 | 36 dosya289 test; TS/ESLint/build; Chrome28 görünüm kombinasyonu;10 tekrar bütçe | [SEC01 raporu](reports/PUSULA_SEC01_SECURITY_UPDATE_20261126.md); production deploy yok; dev cold ilk istek110,6s sınırlaması |
+| FX01 — Otomatik TCMB USD/EUR, cache, hata ve manuel akış | v0.2.3 kur doğrulaması + v0.3 bulut + v0.6 snapshot | Çok yüksek | KISMEN TAMAMLANDI | Kamu HTTP doğrulaması, depolama topolojisi, yetkili manuel akış | Tetikleyiciler tutarlı; 5 dk cache ve kaynak tarihi ayrı; eski kur reddi/snapshot korunur; kullanıcı hatayı görür | TCMB/parser, rate-route, supplier/purchase pricing, editor seçim/fallback | ROAD01 §9; kamu GET timeout, sentetik parser başarılı; kesin production neden belirsiz |
+| USR01 — Kullanıcı adları/profil, davet ve izin yönetimi | v0.3 Sprint C ve Master Admin matrisi; v0.7 kabul | Yüksek | KISMEN TAMAMLANDI | Better Auth/MFA, mevcut memberships/permissions/audit | name ile giriş username'i ayrılır; login yöntemi değişmez; isim düzenleme/işlem drilldown; revoke ve son master korunur | auth/security-ux/authorization; users API/UI, izin iptali | users.ts, user-administration; ROAD01 §8; canlı tam kabul yok |
+| FIN01 — Alacak, açılış, satış/fatura bağları, kısmi/taksit, ekstre/yaşlandırma, TRY/USD/EUR | v0.3 temel → v0.6; mevcut K1/K2/K3 | Çok yüksek | KISMEN TAMAMLANDI | Ledger ve FIN04; 017 sağlayıcı kabulü | Müşteri toplam/ödenen/kalan mutabık; taksit kaynakları tek; dövizler ayrı; aging ve fatura bağları | accounting-ledger/sale-source/tracked-sale/treasury; F01–F10/S/T | K1–K5 yerel; cloud guard kapalı; ROAD01 §5 |
+| FIN02 — Tedarikçi/diğer cari borç, alış/gider, kısmi ödeme ve yaşlandırma | v0.4 alış bağı → v0.6; mevcut K3/K4 | Çok yüksek | KISMEN TAMAMLANDI | FIN03, ledger; onaylı borç kaynağı | PO/receipt ödeme sayılmaz; AP ve gider tek; diğer alacaklı/taksit/aging; döviz ayrımı | treasury/expenses; AP/concurrency/reversal | K3/K4 yerel; diğer alacaklı ve otomatik alış bağı eksik |
+| FIN03 — İzlenebilir ödeme geçmişi | v0.6; mevcut K3/K4 fon hareketi | Çok yüksek | KISMEN TAMAMLANDI | FIN02/FIN09, tek operation/allocation | ROAD01 alan matrisi; actor/tarih/kur/belge/son bakiye/ters kayıt; sayfalama; tek ekonomik olay | accounting-treasury/expenses; replay/lost response/limit | Finans operation mevcut; birleşik zengin UI ve çoklu tahsis eksik |
+| FIN04 — İzlenebilir tahsilat geçmişi | v0.6; mevcut K2/K3 | Çok yüksek | KISMEN TAMAMLANDI | FIN01/FIN09 | FIN03 izlenebilirliği; çek/senet nakit sayılmaz; allocation ve kaynak kalan eşit | treasury, sale-source, pending recovery ve concurrency | K2–K5 yerel; çek/senet/mail order ve zengin geçmiş eksik |
+| FIN05 — Günlük beklenen/gerçekleşen ödeme-tahsilat ve gün sonu paneli | v0.6 rapor; mevcut K4 summary | Çok yüksek | KISMEN TAMAMLANDI | FIN01–04/09, RPT01 | Bugün/dün/hafta/ay/yıl/özel; giriş/çıkış/net ve hesaplar; plan/beklenen/geciken/gerçek ayrı | Gün sınırı/İstanbul, journal mutabakatı, R01/R02, API bütçe | summary + ExpenseDesk tarih aralığı mevcut; tam günlük panel yok |
+| FIN06 — Gün/hafta/ay vade ve ödeme takvimi | v0.6 ödeme planı kapsamı | Çok yüksek | PLANLANDI | FIN01/02/08 vade kaynakları | Tek kaynak vadeler; tamamlanan geçmiş; çek/senet/taksit; yetkili lazy aralık | Tarih/saat dilimi, taksit/reversal, scoped calendar | dueOn ve CloudPaymentPlan var; takvim motoru/UI yok |
+| FIN07 — Gecikme ve uygulama içi hatırlatmalar | v0.6 vade kapsamı | Yüksek | KISMEN TAMAMLANDI | FIN06, yetkili bildirim tasarımı | AP/AR gecikme, tamamlanma/iptal; hatırlatma yeni finans kaydı üretmez | Tekrar bildirim, yetki iptali, tatil/gün sınırı, journal sayısı sabit | AR overdue summary var; reminder/scheduler modeli ve kanıt yok |
+| FIN08 — Çek/senet portföyü ve taksit yaşam döngüsü | v0.6 çek/senet/ödeme planı | Yüksek | KISMEN TAMAMLANDI | Ledger, FIN01–04/09 | Alınan/verilen/banka/vade/tahsil/ödeme/karşılıksız/iade/iptal; teslim nakit değildir | Durum geçişleri, kısmi/tam, ters kayıt, duplicate | CloudPaymentPlan yalnız plan; çek/senet domain modeli yok |
+| FIN09 — Çoklu kasa/banka, hareket, transfer ve mutabakat | v0.6; mevcut K3 | Çok yüksek | KISMEN TAMAMLANDI | Ledger, fund access, 017 | Hesap açılış/kapanış, aktör, currency bakiye; transfer iki bacak tek transaction ve gelir/gider değil; mutabakat | Fon erişimi, settlement, transfer atomicity/replay, gün sonu | CASH/BANK/POS ve settlement yerelde var; genel transfer/çoklu döviz/mutabakat eksik |
+| FIN10 — Gerçek/beklenen nakit akışı ve 7/30/90 tahmin | v0.6 nakit akış kapsamı | Yüksek | KISMEN TAMAMLANDI | FIN05/06/09 ve açık kaynaklar | Gerçekleşmiş/tahmini ayrı; tahmini açık ve yükümlülükler açıklanabilir; currency ayrı | Deterministik tarih, finans mutabakatı, senaryo ve scope | cashMovement summary var; forecast/horizon yok |
+| RPT01 — Finans ve işletme raporları, filtre/çıktı | v0.6; v0.4/5 veri kaynakları korunur | Çok yüksek | KISMEN TAMAMLANDI | FIN01–10; stok/üretim kabulü; export izinleri | ROAD01 §7 bütün rapor satırları, journal mutabakatı; gerçek kâr/ciro/tahsilat ayrımı; PDF/Excel güvenli | R01/R02, currency/cost redaction, export, pagination/aggregation | K4 summary + demo dashboard var; birleşik bulut rapor modülü yok |
+| RPT02 — Yönetici günlük finans ve işletme kontrol paneli | Mevcut dashboard → v0.6 yönetim | Yüksek | KISMEN TAMAMLANDI | FIN05/10, RPT01 | Satış/kârlılık/AR/AP/nakit tek ekran; yetkiye göre; tüm veriyi açılışta çekmez | Tenant/MFA/redaction, özet eşitliği, başlangıç GET=1 | Demo dashboard ve dar finans özeti; gerçek bulut yönetici dashboard'u eksik |
+| PERF02 — Ücretsiz Neon gerçek performans ölçümü | Mevcut performans planı; v0.7 öncesi | Yüksek | PLANLANDI | Ayrı güvenli ölçüm kapsamı, gerçek backend konumu/telemetri | Yük testi olmadan izinli 10 tekrar, ölçülen/tahmin ayrı, auth/SQL/pool/region; 1/1 korunur | Önce/sonra fixture ve izinli gerçek ölçüm | İlk cloud audit var; Faz 2 sonrası üretim uçtan uca ölçümü yok |
+| BCK01 — Bağımsız şifreli R2 backup/restore kabulü | v0.3 Sprint E → v0.7 zorunlu kapı | Ertelendi; canlı öncesi zorunlu | ERTELENDİ | Son gerçek şema, ayrı kaynak/rol/anahtar/offsite/restore onayı | Güncel kapsam, scheduler/freshness, ayrı hedef gerçek restore, finans/RLS/ACL mutabakatı, ölçülü RPO/RTO | Mevcut B01–B04; ayrıca yetkili gerçek kabul | P12 ve backup raporları; yerel prova canlı kabul değildir; operasyon başlatılmaz |
+
+### Korunan performans ve stabilizasyon görevleri
+
+Bu tablo kodları değiştirmez. Ortak hedef mevcut uygulama ve v0.7 öncesi kabul; ayrıntılı dosya/test/rollback kartları performans planında kalır.
+
+| Kod / açıklama | Hedef / öncelik | Durum | Bağımlılık | Kabul / test / sonuç kanıtı |
+|---|---|---|---|---|
+| P00 — Güvenli ölçüm tabanı | Mevcut; yüksek | TEST EDİLDİ | Salt okunur/izole ölçüm | Ölçülen-tahmini ayrımı, 10 tekrar; Faz 1 raporu; canlı kapsam eksikliği saklanmaz |
+| P01 — Görünen ekrana göre veri | Mevcut; yüksek | TEST EDİLDİ | P00 | Eski 8→3, P04 sonrası 1; cloud-desk-performance; Faz 1/2 |
+| P02 — Dar yenileme ve eski GET iptali | Mevcut; yüksek | TEST EDİLDİ | P01 | Müşteri 7→1, firma verisi temizliği; scoped-fetch ve Faz 1/2 |
+| P03 — Request-scoped oturum dedup | Mevcut; orta | PLANLANDI | P04 sonrası yeni tekrar kanıtı | Revoke/step-up/tenant eşdeğerliği, hassas ortak cache yok; eski plan kartı korunur |
+| P04 A/B — Dar bootstrap | Mevcut; yüksek | TEST EDİLDİ | P05 | Başlangıç 1; context/RLS negatifleri; Faz 2 raporu |
+| P05 — Metadata faaliyet lazy yükleme | Mevcut; yüksek | TEST EDİLDİ | P00/P01 | Seçili firma okuma, izin iptali, metadata testleri; Faz 2 |
+| P06 — Materials/supplier batch N+1 | Mevcut; orta | PLANLANDI | Güncel kullanılan yol ölçümü | Aynı DTO/field redaction/SQL sayısı ve scope; plan P06 |
+| P07 — Receipt/lot batch | v0.4 dağıtımına bağlı; yüksek risk | ENGELLENDİ | İlgili dağıtım kanıtı ve P00 | Transaction/quantity/cost/RLS eşdeğerliği; plan P07 |
+| P08 — Cursor/sunucu arama/liste-detay | Mevcut/v0.6; yüksek | PLANLANDI | Tutarlı sıralama + filtre sözleşmesi | Sayfa/toplam/arama, izinli DTO, tarihsel hesap; plan P08 |
+| P09 — Pool ayarı | Mevcut; orta | PLANLANDI | PERF02 | Ölçülmüş queue/churn ve mevcut kapasite; rol/parola değişmez; plan P09 |
+| P10 — İndeks adayları | Mevcut; orta, yüksek operasyon riski | PLANLANDI | PERF02 ve gerçek sorgu planı | RLS altında plan/constraint/yazma maliyeti; ayrı migration onayı; plan P10 |
+| P11 — SSR DTO / transaction-JOIN | Mevcut; düşük, yüksek risk | ERTELENDİ | PERF02 ve P04 sonrası ihtiyaç | SSR guard/session/alan gizleme ve hydration eşdeğerliği; plan P11 |
+| P12 — Neon/R2 salt okunur performans araştırması | Mevcut; yüksek | TEST EDİLDİ | Mevcut kod/yapılandırma kanıtı | P12 raporu; yedek çalıştırılmaz; aktiflik/telemetri belirsizlikleri korunur |
+| P13 — Genel stabilizasyon | Mevcut; yüksek | TEST EDİLDİ | P00/01/02/12 | P13 raporu PHASE1_STABLE; yerel TS/lint/test/build, ticari kabul değil |
+
+### Eski görevlerin kimliği ve sıralaması
+
+- v0.2.1 tüm maddeler ve v0.2.3 1–6 aynen korunur; UI01/FX01 bunların görünüm/kur kapsamını genişletir, tamamlandı etiketiyle kapatmaz.
+- v0.3 Sprint C, Sprint D ve Sprint E; Master Admin ve yetkilendirme 1–7 değişmez. USR01 bu matrise bağlıdır; SEC01 mevcut altyapının güvenlik bakım işidir.
+- V4.1–V4.6, makine/UV/lazer/ürün/malzeme/lot/fire ve rapor boyutları aynen kalır. FIN02/09 ve RPT01 entegrasyonları bunların yerine geçmez. Fiziksel sarf v0.5 kapısındadır.
+- K1 ledger, K2 satış→AR, K3 treasury, K4 gider/özet, K5 entegre kabul, K6 Git teslim adları korunur. İlk MVP planındaki gün/paket kapsamı ile son uygulama raporları farklı ayrıntı düzeyindedir; uygulama kanıtında ilgili K raporu esas alınır. B0–B2 ve F/S/T/R/Q/B kabul kodları korunur.
+- Üretim analitiği, stok/satın alma analitiği, fire, makine ve çift döviz snapshot maddeleri RPT01'in veri bağımlılıklarıdır. v0.8 onboarding/paket/abonelik, v0.9 entegrasyon/pilot ve v1.0 yayın kapsamı silinmedi veya öne alınmadı.
+- Kod verilmemiş tarihsel maddeler kendi mevcut bölüm başlığı ve madde sırasıyla kimliklenir; yeniden numara verilmez. Hedef sürüm üst başlıktan, açıklama/kabul mevcut maddeden gelir; ROAD01'in ortak test/güvenlik/canlı kanıt kapıları tümüne uygulanır. Kanıt atanmamış tarihsel madde PLANLANDI, canlı kabulü doğrulanmadı; öncelik kaynak bölümün bağımlılık sırasıdır. Bu, kodu okunmamış her eski özelliğe tamamlandı sonucu vermez.
+
+### Uygulama sırası ve güncel karar
+
+Önce ayrı onayla SEC01 güvenlik bakımı ve FX01 doğrulanan akış/erişim sorunu; ardından UI01 görsel kabulü ve USR01 profil boşlukları. PERF02 salt okunur ölçüm kapsamı belirlenir. Mevcut K ledger otoritesi üzerinden FIN01/02/03/04/09 eksikleri, sonra FIN05+RPT01 günlük özet, FIN06/07 takvim/hatırlatma, FIN08 çek/senet-taksit, FIN10+RPT02 tahmin/yönetim geliştirilir. P03/P06–P11 yalnız ölçüm ve ayrı yetkilendirmeyle; v0.4/v0.5 kapsam ve sıralaması korunur. BCK01/R2/scheduler/restore/closer/V4 operasyonları kullanıcı kararıyla son kabul aşamasına ertelenmiştir; bağımsız geri kurtarma kabulünden önce gerçek ticari kullanım yoktur. Bu sıra aynı sürüm içi iş önceliğidir, sürüm numarası değişikliği değildir.
+
+ROAD01 yalnız belge güncellemesidir; hiçbir uygulama, migration, güvenlik yaması veya sonraki geliştirme başlatmaz.
+## FINANCE01 — Kurum içi gider ve hızlı finans tasarımı (26.11.2026)
+
+[FINANCE01 tasarım, bağımlılık ve doğrulama raporu](reports/PUSULA_FINANCE01_INTERNAL_EXPENSES_20261126.md). Önceki ROAD01 ve bütün eski görevler/baytlar korunur. Sürüm sırası değişmez; aşağıdaki sekiz kart mevcut v0.6 kapsamının ayrıntısıdır. FIN11, FIN02/FIN03 ve K4 gerçek gider; RPT03, RPT01; FIN12, FIN03/FIN04/FIN05 akışlarıyla eşleştirilir. Yeni ledger veya mükerrer ödeme servisi oluşturulmaz.
+
+**Aşama A tasarımı tamamlandı. Aşama B ENGELLENDİ / BAŞLATILMADI:** SEC01 güvenlik değerlendirmesi açık; kurulu Next16.4.1 ve resmî güvenlik yaması bağımlılığı bu finans genişlemesinden önce ayrı görevde kapatılmalıdır. Bu, üretimde saldırı doğrulandığı iddiası değildir. Ayrıca STAFF giderinde maaşa özel satır/alan/rapor yetki ayrımı yoktur. Bu ayrım olmadan personel maaş ekranı açılmaz. Kullanıcının Aşama B güvenlik koşulu uygulanır; bu görev Next sürümünü veya RLS/permission kataloğunu değiştirmez. Aşama C yalnız tasarımdır.
+
+| Kod / özellik ve açıklama | Hedef | Öncelik | Durum | Bağımlılıklar | Kabul koşulları | İlgili testler | Sonuç / kanıt |
+|---|---|---|---|---|---|---|---|
+| FIN11 — Kurum içi gider, tahakkuk ve ödeme ayrımı | v0.6 | Çok yüksek | KISMEN TAMAMLANDI (K4 temel); yeni UI ENGELLENDİ | SEC01; K4/017; FIN02/03/09 | Tek ledger; peşin tek intent/atomik işlem; vadeli AP ve sonraki ödeme ayrı; kalan/vade/reversal doğru | expense/treasury sözleşmeleri + ileride gerçek yerel transaction/dedup/RLS | FINANCE01 raporu; bu görev uygulama yok |
+| FIN11.1 — Büro giderleri | v0.6 | Çok yüksek | KISMEN TAMAMLANDI | FIN11; SEC01 | Kira/elektrik mevcut; su/ısınma/telefon/internet/kırtasiye/temizlik/ekipman/bakım/diğer sınıflaması kanıtlı; ekipman yatırımı otomatik gider olmaz | Kategori kabul/red, tahakkuk/nakit ve toplam mutabakatı | Mevcut RENT/ELECTRICITY; tam alt kategori modeli yok |
+| FIN11.2 — Mutfak giderleri | v0.6 | Çok yüksek | PLANLANDI; UI uygulaması ENGELLENDİ | FIN11; kategori tasarımı | Çay/kahve/şeker/içme suyu/yemek/market/içecek/malzeme/diğer ayrı filtrelenebilir; OTHER altında gizli serbest metin tam kategori sayılmaz | Kategori persistence/filtre/sunucu aggregate/RLS | Mutfak kategorisi kaynakta yok; schema CHECK ayrı onay ister |
+| FIN11.3 — Personel giderleri | v0.6 | Çok yüksek | KISMEN TAMAMLANDI (genel STAFF); yeni kapsam ENGELLENDİ | SEC01; özel personel yetkisi; FIN11.5 | Maaş/SGK/fazla mesai/prim/ikramiye/yol/harcırah ayrı; avans gider değil; kullanıcı olmayan personel; hassas API/rapor/audit gizliliği | Yetkisiz doğrudan API/export/aggregate maaş reddi; scope/revoke | STAFF var; Employee/period/maaş özel izni yok |
+| FIN11.4 — Özelleştirilebilir gider kategorileri | v0.6 | Yüksek | PLANLANDI | FIN11; ayrı schema/RLS onayı | Tenant/firma ana-alt kategori; rename/version/audit; kullanılan kategori silinmez; pasife alma, geçmiş snapshot rapor politikası | Cross-tenant FK, rename/history, deactivate/race, field redaction | 8 sabit enum+SQL CHECK var; kategori CRUD modeli yok |
+| FIN11.5 — Maaş, avans ve mahsuplaşma | v0.6 | Çok yüksek | ENGELLENDİ | Personel/payroll özel yetki ve ayrı ledger operasyonu/onay; FIN11 | 40.000 tahakkuk/10.000 avans/30.000 kalan; gider40.000; ayrı avans varlığı ve mahsup; kullanıcı bağı opsiyonel; tam bordro dışı | Dönem duplicate/concurrency, avans-aşım/ters sıra/reversal ve maaş gizliliği | Aşama C tasarımı; operasyon/migration yok |
+| RPT03 — Kategori ve personel gider raporları | v0.6 | Yüksek | KISMEN TAMAMLANDI (K4 dönem toplamı); genişleme ENGELLENDİ | SEC01; FIN11/11.4/11.5; RPT01/FIN05 | Ledger tam dataset özet; ana/alt/personel/dönem/paid/unpaid/account/method/company/activity; PDF/Excel kapsamı korunur; payroll yetkisiz aggregate sızmaz | Bağımsız posting eşitliği, ters kayıt/tarih/limit/denominator/export redaksiyonu | Mevcut summary kategori/personel aggregate sunmuyor |
+| FIN12 — Tahsilat Al / Ödeme Yap / Gider Ekle hızlı paneli | v0.6 | Çok yüksek | KISMEN TAMAMLANDI (FinanceDesk akışı); yeni panel ENGELLENDİ | SEC01; FIN01–05/09/11, ortak scoped servis | Ana/müşteri/tedarikçi/finans aynı intent/source/outcome; ön/son bakiye sunucu otoritesi; sadece ilgili refresh; GET1/1; UI01 tokenları | Çok giriş noktası aynı olay dedup, pending recovery, revoke/firma switch, gerçek tarayıcı | Mevcut form var; yeni buton/panel geliştirilmedi |
+
+### Hedef finans menüsü — tasarım, çalışan özellik beyanı değil
+
+Finansal Genel Bakış; Alacaklar; Borçlar; Tahsilatlar; **Ödemeler → Tedarikçi ödemeleri / Kurum içi giderler (Büro / Mutfak / Personel) / Diğer ödemeler**; Kasa Yönetimi; Banka Hesapları; Çek ve Senetler; Ödeme ve Vade Takvimi; Cari Hesap Ekstreleri; Nakit Akışı. Çalışmayan backend'e aktif işlem düğmesi konmaz; planlanan ve engelli durum açık gösterilir. Mevcut bulut Cari ve Finans, FinanceDesk ve ExpenseDesk yeniden kullanılacak; demo localStorage muhasebe otoritesi olmaz.
+
+FIN05 genişlemesi: bugün gerçekleşen tahsilat/ödeme/kurum gideri ve büro/mutfak/personel/tedarikçi kırılımları; tahakkuk, açık borç, beklenen vade ve plan ayrı; giriş/çıkış/net ve kasa/banka mutabık. Giderin tahakkuk tarihi, ödeme tarihi ve gider dönemi ayrı kavramdır. RPT03 mevcut RPT01 PDF/Excel/filtre/sunucu aggregate kabulünü genişletir; limitli client listesinden işletme toplamı hesaplanmaz. Personel toplamı da hassas veridir.
+
+### Korunan işler ve ayrı onay sınırı
+
+SEC01, FX01, USR01, UI01, FIN01–FIN10, RPT01–02, PERF02, P03/P06–P11 ve BCK01 kapanmadı/silinmedi. FX01 bu görevde düzeltilmez. ACCOUNTING_CLOUD_REVIEW_REQUIRED aynen kalır. Next sürümü, gerçek M016/M017 apply, yeni modeller/migration, personel avans ledger operasyonu, çoklu döviz, çok borca tahsis, çek/senet ve kalıcı belge deposu bu görevin uygulama yetkisi dışında; yalnız tasarım/kabul planıdır. BCK01/R2/backup/restore/closer/V4 ertelenmiştir; canlı kabulde bağımsız geri kurtarma kapısı korunur.
+
+Not: K3 fund komutu mevcut scope'ta aynı CASH/BANK/POS türünü yeniden oluşturmak yerine mevcut hesabı döndürür; şemada çoklu hesap yapısına alan olması tam çoklu kasa/banka ürününün uygulanmış olduğu anlamına gelmez. FIN09 bu nedenle açık kalır.
+### SEC01 kapanış kaydı — 26.11.2026
+
+SEC01_STABLE: Next16.4.1→16.4.6 ve eşleşen ESLint config/plugin/env/SWC patch ailesi; React19.3.1, Node24.14.1 ve mevcut iş bağımlılıkları korundu. Resmî npm/GitHub/React advisory ve 16.4 Active LTS kaynakları [SEC01 raporunda](reports/PUSULA_SEC01_SECURITY_UPDATE_20261126.md). 36 dosya/289 güvenli test, tam TS/ESLint ve secretsiz Webpack production build PASS; API bütçeleri10 tekrarda1/1/1, context1,metadata2; görünümAPI0. Kaynak auth/finans/RLS/guard hash'leri korundu; gerçek Neon/PostgreSQL/canlı auth/deploy testi yapılmadı. Turbopack hazır519ms, ilk HTTP110,6s; warm restart2,67s. Workspace uyarıları ve mevcut UI01_PARTIAL açık; performans yüzdesi/üretim kabulü iddiası yok.
+
+FINANCE01_BLOCKED önceki görev sonucu olarak aynen kalır; yalnız framework bağımlılığı SEC01'in bu yerel kabulüyle kapandı. Maaş özel yetkisi, Employee/personel modeli, avans/mahsup, hiyerarşik kategori, finans cloud016/017 kabulü ve bağımsız backup/restore açık. FX01 veya başka görev tamamlanmadı; FINANCE01-B/C otomatik başlamaz. Geri dönüş yalnız güvenli yerel checkpoint'ten gözden geçirilmiş SEC01 manifest/test değişiklikleriyle; git reset/clean ve DB rollback yok. Eski patch'e dönüş güvenli kalıcı durum sayılmaz.
+## FINANCE01-B uygulama kabulü — 2026-11-26
+
+Durum: **FINANCE01_B_PARTIAL**. SEC01_STABLE ve Next.js 16.4.6 korunur. A aşamasındaki yeni UI engeli bu onaylı B kapsamı için aşılmıştır; önceki tablolar tarihsel tasarım durumudur. Sürüm sıralaması değişmez. Kanıt: [uygulama raporu](reports/PUSULA_FINANCE01_B_IMPLEMENTATION_20261126.md), 38 dosya/313 test, TypeScript/ESLint/build PASS.
+
+Aşağıdaki bütün satırlarda canlı kabul **YOK**: ACCOUNTING_CLOUD_REVIEW_REQUIRED korunur; M016/M017 dağıtımı ve gerçek PostgreSQL transaction/RLS kabulü yapılmadı. Yeni migration yok. Mevcut K altyapısının sağlayıcı kabulü ortak bağımlılıktır. Yetkiler mevcut finance.accounts/receivables/payables/collect/pay/expenses/treasury ve step-up üzerinden uygulanır; yeni payroll yetkisi eklenmez.
+
+| Görev | Uygulanan / test edilen kapsam | Eksik kapsam | Migration / yetki bağımlılığı | Canlı kabul / kanıt |
+|---|---|---|---|---|
+| FIN01 | Kaynak açık alacak, kısmi/tam COLLECT formu ve sunucudan yeniden okuma; fixture sözleşme testi | Yaşlandırma, taksit/döviz/fatura genişlemesi | Mevcut K; receivables+collect | Yok; B §4/11 |
+| FIN02 | Kaynak borç, kısmi/tam PAY; fixture sözleşmesi | Diğer alacaklı, çoklu tahsis/aging | Mevcut K; payables+pay; STAFF kapsamı kapanır | Yok; B §5/11 |
+| FIN03 | Ödeme geçmişi, tarih/ters kayıt/ref; 200+1 sınır testi | Cursor sayfalama, aktör/döviz/son bakiye genişlemesi | Yeni şema yok; payables; personel C | Yok; B §7 |
+| FIN04 | Tahsilat geçmişi ve aynı sınırlı filtreler; fixture testi | Çek/senet/mail order ve kapsamlı izlenebilirlik | Yeni şema yok; accounts | Yok; B §7 |
+| FIN05 | Günlük özet, nakit giriş/çıkış, eksik/engelli/sıfır ayrımı; fixture testi | Planlanan/beklenen veri; gerçek SQL mutabakatı | Yeni şema yok; tüm mevcut özet izinleri; STAFF fence | Yok; B §8 |
+| FIN06 | Bu görevde uygulanmadı | Vade takvimi | Ayrı tasarım/kabul ve scoped yetki | Yok; eski ROAD01 korunur |
+| FIN07 | Büro listesinde gecikme durumu; deterministik test | Hatırlatma/scheduler | Ayrı onay; scheduler başlatılmadı | Yok; B §2 |
+| FIN08 | Bu görevde uygulanmadı | Çek/senet ve taksit yaşam döngüsü | Domain/migration ve yetki tasarımı | Yok; eski ROAD01 korunur |
+| FIN09 | Mevcut fon, açılış, settlement akışları korunur; dar fon DTO testi | Çoklu hesap ürün kabulü, transfer/döviz/mutabakat | Mevcut K; treasury izinleri | Yok; B §9 |
+| FIN10 | Gerçekleşen nakit hareketi görünümü | 7/30/90 tahmin ve beklenen nakit | Kaynak/takvim tasarımı | Yok; B §8 |
+| FIN11 | Kurum içi gider navigasyonu; peşin/vadeli mevcut komutlara bağlı UI; fixture testi | Tam alt kategori sistemi ve gerçek DB atomiklik kabulü | Yeni migration yok; expenses; C kategorileri | Yok; B §2/3 |
+| FIN11.1 | RENT/ELECTRICITY kayıt/liste/ters kayıt; net/KDV/brüt | Diğer büro türleri açıklamalı pasif | C hiyerarşik kategori; expenses | Yok; B §2/3 |
+| FIN11.2 | Görünür fakat açıkça pasif mutfak ekranı; veri çekmez | Tüm mutfak kategorileri | C kalıcı kategori/RLS/izin | Yok; B §3/16 |
+| FIN11.3 | Personel ekranı pasif; yeni karma AP/özet/ekstre STAFF varsa kapanır; mock ret testi | Özel maaş yetkisi, legacy endpoint redaksiyonu | C personel ve hassas alan izinleri | Yok; B §10/16 |
+| FIN11.4 | Bu görevde kategori modeli oluşturulmadı | Tenant/firma ana-alt kategori yaşam döngüsü | C migration/RLS/version tasarımı | Yok; B §16 |
+| FIN11.5 | Avans normal gider gibi sunulmaz; ekran kapalı | Maaş tahakkuk/avans/mahsup | C ayrı operasyon ve payroll yetkisi | Yok; B §16 |
+| FIN12 | Ana/finans/müşteri/tedarikçi ortak form girişleri; lazy yükleme, pending/outcome testi | Gerçek korumalı uçtan uca tarayıcı kabulü | Yeni migration yok; mevcut eylem yetkileri | Yok; B §6/11 |
+| RPT01 | Sınırlı günlük finans görünümü; eksik değer sıfır yapılmaz | Birleşik rapor, PDF/Excel/analitik | Önceki rapor/export izin bağımlılıkları | Yok; B §8 |
+| RPT02 | Dar günlük panel; açılış GET1 korunur | Tam yönetici işletme paneli | Yetkili veri kaynakları; RPT01 | Yok; B §12 |
+| RPT03 | Büro listesinin tarih/durum alanları; dönem özeti | Kategori/personel aggregate, export/period | C modelleri, payroll redaksiyonu ve RPT01 | Yok; B §16 |
+
+FINANCE01-C açık kalır. FX01, USR01, UI01_PARTIAL, PERF02, P03/P06–P11 ve BCK01 silinmedi veya bu görevde uygulanmadı. R2/backup/restore/scheduler/closer/V4 ertelenmesi korunur. Sonraki göreve otomatik geçilmez.
+
+## FINANCE01-C / FIX01-FIX03 / FX01 — 2026-11-26 uygulama güncellemesi
+
+Önceki sürüm sırası ve görevler korunur. Kullanıcı görünüm ayarlarını bulduğunu ve yazı büyütme/küçültmenin çalıştığını doğruladı; UI01'in önceki mobil, klavye ve kapsamlı görsel kabul eksikleri kapanmadı.
+
+| Görev | Son durum / uygulanan kapsam | Açık kabul ve bağımlılık |
+|---|---|---|
+| FIX01 / FIX03 | PARTIAL: `/` Workspace demo menüsüne Finans eklendi; `/app` CloudDesk aynı kategori keşfine bağlandı. Gerçek demo rota testi ayrı kanıtlanır. | Yetkili gerçek bulut oturumu ve kullanıcı kendi çalışan instance'ı kabulü yok; eski build olasılığı kesin kök neden ilan edilmez. |
+| FINANCE01-C | PARTIAL: 8 grup ve alt seçenekler, kategori tasarım önizlemesi; bağımsız model/migration inceleme taslakları. | Kalıcı kategori CRUD, invoice ve payroll command/RLS/policy uygulaması tamamlanmadı. Guard kapalı. |
+| FIN11.6 | PARTIAL: Faturalar grubu ve elektrik/su/doğalgaz seçenekleri görünür, dönem metadata modeli taslağı var. | Gerçek kalıcı fatura formu, service period backfill ve ledger bağının DB kabulü yok. |
+| FIN11.7 | PARTIAL: Yıl/mod seçilen 12 aylık takip kabuğu; veri yok açıkça belirtilir. | Sunucu aggregate, drill-down ve önceki yıl gerçek karşılaştırması yok. |
+| FIN11.8 | PARTIAL (tasarım): Düzenli gider model/hatırlatma kabulü hazırlandı. | Kalıcı template CRUD ve reminder üretimi yok; scheduler başlatılmadı. |
+| FIN11.9 → FIN11.4 | PARTIAL: aynı kartta birleştirildi; kategori adı önizlemesi ve model taslağı. | Kaydetme, rename/reorder/deactivate/reactivate, audit/snapshot/RLS ve negatif DB testleri açık. Mükerrer bağımsız görev yok. |
+| FIN11.3 / FIN11.5 | BLOCKED (çalışan payroll kapsamı): özel yetki ve avans modeli/negatif test planı hazır. | Employee/payroll/advance tahakkuk-mahsup komutları ve gerçek izin/RLS kabulü olmadan ekran kapalı. |
+| RPT03 / RPT03.1 | PARTIAL: aylık görünüm kabuğu; sınırlı listeden toplam üretilmez. | Yetkili dönem aggregate, grafik/drill-down ve aylık karşılaştırma açık. |
+| RPT03.2 | PLANLANDI: yıllık kategori analizi | Yeni kalıcı kategori/snapshot ve server aggregate gerekir. |
+| RPT03.3 | PLANLANDI: fatura ödeme/kalan raporu | Invoice metadata + journal/allocation as-of mutabakatı gerekir. PDF/Excel görevleri korunur. |
+| FX01 / FX01.1 | PARTIAL: non-blocking açılış, görünürken 15 dk/focus kontrolü; tek in-flight; cache/yayın saati/backoff. | Resmî tatil takvimiyle kapsamlı tarih kabulü ve gerçek bulut oturumu testi açık. Finansal stale kontrolü gevşetilmedi. |
+| FX01.2 | UYGULANDI: cache bypass, eşzamanlı paylaşım, kontrollü başarısızlık backoff; demo yetkisiz manuel POST formu kaldırıldı. | Gerçek manuel TCMB yenileme sonucu uygulama raporunda. Yetkili manuel kur otomatik ezilmez. |
+| FX01.3 | UYGULANDI: USD/EUR, kaynak/yayın/başarılı çekim/son deneme/otomatik durum/yükleme ve hata göstergeleri. | Tam yayın/tatil takvimi doğrulaması açık; TCMB gösterge kuru canlı piyasa değildir. |
+| FX01.4 | PLANLANDI | Uygulama kapalıyken sunucu scheduler'ı bu görevde devreye alınmadı. |
+
+Kanıt: [C/FX/UI uygulama raporu](reports/PUSULA_FINANCE01_C_FX01_UI_IMPLEMENTATION_20261126.md), [tasarım ve negatif kabul planı](docs/design/finance01c/ACCEPTANCE.md). Model/migration taslakları canonical migration dizini dışındadır; uygulanmadı. M016/M017 ve ACCOUNTING_CLOUD_REVIEW_REQUIRED korunur. SEC01_STABLE, FINANCE01_B_PARTIAL, FX01 kalan işleri, USR01, UI01_PARTIAL, PERF02, P03/P06–P11 ve BCK01 korunur. Yeni canlı kabul veya sonraki görev otomatik başlamaz.
+
+## UI02 + DOC01–DOC10 — 2026-11-26 uygulama teslimi
+
+Sürüm sırası korunur. Bu kartlar mevcut v0.6 FIN/RPT kapsamıyla ilişkilidir; UI/PDF ara teslimleri mevcut v0.2.x geliştirme ağacında yapılmıştır. Yeni sipariş/üretim domain'i v0.5 bağımlılığını atlamaz. Kalıcı finans C modelleri arayüz teslimiyle tamamlanmış sayılmaz.
+
+| Kod / hedef | Öncelik | Durum | Bağımlılıklar | Uygulanan kapsam | Kabul koşulları | Test / kanıt | Kalan eksikler |
+|---|---|---|---|---|---|---|---|
+| UI02 · v0.6 arayüz ara teslimi | Çok yüksek | PARTIAL | UI01, mevcut finans servisleri | Premium finans çalışma alanları | Gerçek demo ve yetkili bulut; görünüm/responsive; gerçek veri durumu ayrımı | UI02_CHECKPOINT, uygulama raporu; 4 viewport Chrome | Yetkili gerçek bulut görsel kabulü yok |
+| UI02.1 · aynı hedef | Çok yüksek | UYGULANDI | Workspace/CloudDesk | Bağımsız açılır Kurum İçi Finans; eski Finans alt menüsü kaldırıldı | Grup aç/kapat; alt sayfa ve yetki/draft güvenliği | Gerçek demo + cloud bileşen regresyonu | Bulut oturumuyla manuel kabul |
+| UI02.2 · aynı hedef | Çok yüksek | UYGULANDI | FIN11 C sınırları | 8 ikonlu kart, ayrı detay | 1–4 sütun, gerçek olmayan toplam yok | 1366/1920/2560/390 görseller | Kalıcı kategoriler FIN11.4/11.9 |
+| UI02.3 · aynı hedef | Çok yüksek | UYGULANDI | Tek mevcut FinanceDesk motoru | Ayrı sayfalar; ekstre/çek-senet erişimi korunur | Yeni ledger yok; yetkisiz veri yok | Mevcut322 + yeni nav testleri | Planlı takvim/nakit alanları kapalı |
+| UI02.4 · aynı hedef | Yüksek | UYGULANDI | FX01 | Kompakt üst menü kur göstergesi ve açılır ayrıntı | Tek timer; yerel tarih; TLS/cache/backoff korunur | Kontrol noktası:39px; FX testleri | FX01 tatil/çok-process eksikleri korunur |
+| UI02.5 · aynı hedef | Çok yüksek | PARTIAL | premium/appearance tokenları | Renk, kart, ikon, gölge, rem ve responsive tasarım | Tema/font/ölçek/klavye görsel matrisi | Gerçek tarayıcı + appearance testleri | Bütün kombinasyonların tam klavye ve bulut kabulü yok |
+| DOC01 · v0.6, maliyet ara teslimi | Çok yüksek | PARTIAL | Mevcut quote/sale/snapshot | Müşteri formu, auto-fill, preview, kayıtlı belge okuma | Tek fiyatlandırma motoru; güvenli gerçek kayıt; A4 | Yeni belge testleri ve gerçek demo | Tam sipariş modeli ve kalıcı şablon açık |
+| DOC02 · v0.6 | Çok yüksek | BLOCKED | Scoped counter/issue migration | UUID referans ve açık TASLAK etiketi | Eşzamanlı tekil server sıra; print GET numara üretmez | Tasarım:docs/design/doc01 | Sıra modeli/DDL ve gerçek concurrency kabulü |
+| DOC03 · v0.6, PDF ara teslimi | Çok yüksek | PARTIAL | MIT PDF/fontkit, OFL Geist | İstenen anda gerçek PDF indirme; A4 iframe yazdırma | Türkçe seçilebilir metin, multi-page, header, gizlilik, fiziksel baskı | PDF metin çıkarma/A4/100 satır; demo indirme görselleri | Fiziksel yazıcı ve yetkili bulut uçtan uca yok |
+| DOC04 · v0.6 | Çok yüksek | PARTIAL | Mevcut quote/sale store | Demo mevcut arşiv başlığı, arama/kopya/reprint; bulut yetkili salt-okunur belge yolu | Eski fiyat ve müşteri başlığı sessiz değişmez; yeniden açma yeni satış üretmez | Snapshot ve negatif route testleri; demo yeniden açma | Sınırsız bulut arşivi, tam kalıcı template/snapshot numarası |
+| DOC05 · v0.6 | Çok yüksek | PARTIAL | materials.costView ve bütün costScopes | Ayrı iç maliyet DTO/HTML/PDF; tahmini kâr etiketi | Genel müşteri PDF'sine iç maliyet yok; DENY/tenant ret | Gerçek PDF negatif içerik + mock yetki testleri | Gerçek DB/korumalı oturum ve çok kalemli demo maliyet birleşimi |
+| DOC06 · v0.6 | Yüksek | PARTIAL | Mevcut quote groupId/revision lock | Bulut revizyon motoru korunur; snapshot'tan reprint | Yeni hesap eski revizyonu değiştirmez | Mevcut sözleşme ve yeni snapshot testleri | Tam belge issue/template revizyon geçmişi |
+| DOC07 · v0.6 | Yüksek | PARTIAL | DOC03; kullanıcı e-posta/WhatsApp istemcisi | PDF indir, güvenli mesaj/e-posta taslağı aç | Gönderim onaysız olmaz; public belge URL'si yok | UI/HTML paylaşım sınırı | Dosyanın istemciye otomatik eklenmesi/gerçek gönderim yok |
+| DOC08 · v0.6; üretim v0.5 bağımlı | Çok yüksek | BLOCKED | Unique quote→sale source + mevcut intent/outcome | Mevcut satış oluşturma korunur; yeni güvensiz dönüşüm açılmaz | Aynı teklif farklı idempotency key ile ikinci satış üretemez | Tasarım/kabul planı | Model/migration ve gerçek concurrency kabulü |
+| DOC09 · v0.6 | Yüksek | PARTIAL | Firma profili + template/storage modeli | Ayarlarda bölüm, mevcut firma adı, açık kapalı kalıcı düzenleme | SaaS firmaları ayrı; R2 backup kullanılmaz | Gerçek demo/sunucu allowlist | Logo yükleme/kalıcı iletişim/şablon CRUD ve yetkiler |
+| DOC10 · v0.6; üretim v0.5 | Yüksek | PARTIAL | Order/delivery domain | PDF/HTML'de teslim alan/eden ad ve boş imza alanları | Teslimat olayı ve gerçek imza kaydı ayrı kabul | Örnek belgeler | Kalıcı teslimat statüsü ve e-imza yok |
+
+Kanıt: [UI02 kontrol noktası](reports/PUSULA_UI02_CHECKPOINT_20261126.json), [UI02/DOC01 uygulama raporu](reports/PUSULA_UI02_DOC01_IMPLEMENTATION_20261126.md), [DOC ayrı onay tasarımı](docs/design/doc01/DEPENDENCIES.md). Nihai test/görsel sonuçları uygulama raporunda belirtilir; tasarım tabloları canlı kabul değildir.
+
+FIN01–FIN12, FIN11 alt görevleri, RPT01–RPT03, FX01 (özellikle FX01.4 PLANLANDI), USR01, UI01_PARTIAL, PERF02, P03/P06–P11 ve BCK01 korunur. SEC01_STABLE/Next16.4.6 korunur. M016/M017, RLS/Neon bağlantı ve roller değişmez; migration/deploy/backup/closer/V4 çalıştırılmaz. Sonraki görev otomatik başlamaz.
+
+## HR01–HR12 / UI02.6–02.8 / SEC02 — 2026-11-26
+
+Mevcut sürüm sıralaması ve FIN11.3/11.5, FIN05, FIN09, RPT03 bağlantıları korunur. Tüm HR kayıt/finans işlemleri ayrı migration, özel yetki ve gerçek disposable PostgreSQL kabulüne bağlıdır; yalnız arayüz ve taslaklar çalışır. Kanıt: [HR/UI/SEC raporu](reports/PUSULA_HR01_UI02_SEC02_IMPLEMENTATION_20261126.md), [tasarım/kabul](docs/design/hr01/ACCEPTANCE.md), [SEC02](reports/PUSULA_SEC02_DEPENDENCY_AUDIT_20261126.md). Hedef sürüm HR/finans v0.6; iş/sipariş entegrasyonu mevcut v0.5 ve DOC08 sonrasıdır.
+
+| Kod | Durum | Hedef / bağımlılık | Uygulanan / kabul kriteri | Test / kanıt ve eksik |
+|---|---|---|---|---|
+| HR01 | PARTIAL | v0.6, özel yetki | Ayrı açılır grup, ekranlar; veri servisi kapalı | Demo tarayıcı/izole test; bulut yetkili kabul açık |
+| HR02 | BLOCKED kayıt / PARTIAL UI | employee modeli, HR12 | Alan önizlemesi; userId nullable tasarım | Form pasif; gerçek kaydetme/numara/maaş geçmişi yok |
+| HR03 | PARTIAL | HR02/HR12 | Kart sekmeleri; veri yok | Fixture UI; gerçek employee detail ve ayrılış geçmişi yok |
+| HR04 | BLOCKED | FIN11.3, FIN05, payroll ledger | Dönem/ödeme alan tasarımı | Gerçek transaction/RLS NOT_RUN |
+| HR05 | BLOCKED | FIN11.5, HR12 | Avans varlık/mahsup tasarımı | 40000/10000/30000 gerçek ledger NOT_RUN |
+| HR06 | BLOCKED | FIN09, emanet ledger | İş parası ayrı tasarlandı | Fund çıkışı/intent/atomicity NOT_RUN |
+| HR07 | BLOCKED | HR06/RPT03/stok | Harcama/iade, asset/gider ayrımı tasarımı | 2000/1650/350 gerçek ledger NOT_RUN |
+| HR08 | BLOCKED | HR12, scope history | Ayrı ekran ve tür açıklamaları | Gerçek filtre, paging, redaksiyon ve audit yok |
+| HR09 | BLOCKED | HR04/HR12 | Prim/fazla mesai dönem tasarımı | Yasal bordro dışı; gerçek işlem yok |
+| HR10 | BLOCKED | RPT03, HR12 | Rapor alanı ve hassas aggregate gereksinimi | Sunucu toplam/export ve gerçek DB yok |
+| HR11 | BLOCKED | v0.5, DOC08, HR06 | Kaynak iş/sipariş referansı tasarımı | Gerçek maliyet ve sipariş modeli yok |
+| HR12 | BLOCKED | merkezi policy, FORCE RLS | Yetki/negatif test planı | Catalog/grant değiştirilmedi; eski STAFF yüzeyleri açık sorun |
+| UI02.6 | PARTIAL | UI01, sidebar ölçümü | Menü genişlik ve satır kırma düzeni | Gerçek sidebar scrollWidth/clientWidth ve font/ölçek matrisi raporda |
+| UI02.7 | PARTIAL | UI02.6 | Tek dikey nav alanı, ince tema uyumlu scrollbar | Gerçek tarayıcı/klavye kabulü raporda; platform farkları açık |
+| UI02.8 | PARTIAL | UI01, FX01 | Responsive sidebar/topbar | Ölçek/tema/viewport ve tarayıcı zoom kapsamı raporda |
+| SEC02 | PARTIAL | npm audit, resmî GHSA | Bağımlılık/saldırı şartları ve ayrı patch planı | Paket değişmedi, uygulama onayı ve build/PG kabulü ayrı |
+
+FINANCE01-C, FIN11.4/6–8, FIN05/09, DOC01–10/DOC02/DOC08/DOC09, FX01, USR01, RPT01–03, UI01, PERF02, P03/P06–P11 ve BCK01 açık kalan kapsamları silinmedi. ACCOUNTING_CLOUD_REVIEW_REQUIRED/SEC01 ve Next16.4.6 korunur. Ayrı onay aşamasına geçilmedi.
+
+## UI03 / SEC02-A / DB01 — 2026-11-26
+
+UI03, UI01 görünüm tercihleri ve UI02 gezinme/taşma çalışmalarını izler. Önceki sürüm sıralaması ve HR, FIN, DOC, RPT bağımlılıkları değişmez. Yerel kod, yerel veritabanı, canlı dağıtım ve kullanıcı kabulü ayrı aşamalardır; canlı dağıtım onayı yoktur.
+
+| Kod | Öncelik | Durum | Kanıt / kalan bağımlılık |
+|---|---|---|---|
+| UI03 | Çok yüksek | PARTIAL | Ortak navigasyon tokenları; tüm gerçek görsel/erişilebilirlik kabulü açık. |
+| UI03.1 | Çok yüksek | PARTIAL | Başlık ağırlığı, ikon, girinti; bulut menüsünün tüm grup hiyerarşisi açık. |
+| UI03.2 | Yüksek | PARTIAL | Amber/turkuaz tokenları ve kontrast hesabı; görsel kabul açık. |
+| UI03.3 | Çok yüksek | PARTIAL | Açık/kapalı, aktif grup ve ekran; kapsamlı klavye kabulü açık. |
+| UI03.4 | Yüksek | PARTIAL | Her iki uygulama temasında koyu sidebar tokenları; tam tema matrisi açık. |
+| UI03.5 | Çok yüksek | PARTIAL | Hesaplanan metin kontrastları; ekran okuyucu ve WCAG kabulü yapılmadı. |
+| UI03.6 | Yüksek | PARTIAL | Kart tutarı satır kırma düzeltmesi; tüm görsel kombinasyonların kabulü açık. |
+| SEC02-A | Acil | PARTIAL | fast-uri patch izole denendi, projeye aktarılmadı; Effect sabit sürüm ve yeni minimatch bulgusu açık. |
+| DB01 | Çok yüksek | BLOCKED | HR02/HR12, FIN11.4 ve gerçek güvenlik kabulü; kalıcı servisler açılmadı. |
+| DB01.1 | Zorunlu | PARTIAL | Yeni loopback PostgreSQL 18.6; tam migration ve uygulama kabulü açık. |
+| DB01.2 | Çok yüksek | BLOCKED | Canonical employee/departman, kapsam FK, güvenli CRUD ve audit gerekli. |
+| DB01.3 | Çok yüksek | BLOCKED | Maaş dönemi çakışması, özel izin ve redaksiyon kabulü gerekli. |
+| DB01.4 | Çok yüksek | BLOCKED | Hiyerarşi, döngü/snapshot ve STAFF hassasiyet kabulü gerekli. |
+| DB01.5 | Çok yüksek | BLOCKED | Mevcut ledger ile dönem/ödeme bağlantısının gerçek kabulü gerekli. |
+| DB01.6 | Zorunlu | BLOCKED | Merkezi izin kataloğu, açık DENY ve maaş izolasyonu gerekli. |
+| DB01.7 | Zorunlu | PARTIAL | M001/M002 tenant RLS ve transaction-local scope gerçek PG'de geçti; yeni tablolar ve diğer negatifler yok. |
+| DB01.8 | Zorunlu | BLOCKED | M001–M015 yerelde doğrudan SQL; M016 başlangıç rol verisi eksikliğinde geri döndü, Prisma geçmişi/M017/yükseltme kabulü eksik. |
+
+HR-LEDGER01; HR04–HR07 maaş/avans ve iş parası senaryolarının mevcut ledger üzerinde ayrı ekonomik operasyon kabulüdür; DB01 tamamlanması bu işlemlerin tamamlandığı anlamına gelmez. FIN01–FIN12, FIN11.6–11.8, DOC02/08/09, RPT01–03, FX01, USR01, UI01/UI02, PERF02, P03/P06–P11 ve BCK01 açık kalır.
+
+## DB01-R / UI03.7–UI03.8 — 2026-11-26
+
+| Kod | Durum | Yerel uygulama / ayrı kabul |
+|---|---|---|
+| UI03.7 | PARTIAL | Demo sidebar'daki yinelenen firma kutusu ve çalışma alanı etiketi kaldırıldı; üst bardaki seçim korundu. Görsel kabul raporda. |
+| UI03.8 | PARTIAL | CloudDesk mevcut modülleri demo ile aynı beş ana grup altında; yetkili gerçek bulut oturumunda görsel kabul ayrıca gereklidir. |
+| DB01-R | PARTIAL | Gerçek Prisma M001–M017 geçmişi, sentetik seed sırası ve yerel RLS/DENY denemesi; üretim kurulum otomasyonu ve kapsamlı yükseltme/kullanıcı kabulü ayrı. |
+
+M016 öncesi rol şablonları M011 öncesinde eklenir; eksik `MASTER`, M016 RolePermission FK hatasına neden olur. Tam izin kataloğunun M016 öncesinde seed edilmesi ise M016 Permission benzersizliğini bozar; bu görevde izole testte tam katalog M016 sonrasında idempotent biçimde yeniden dolduruldu. Bu adım canlıya uygulanmış veya genel kurulum otomasyonuna entegre edilmiş değildir. SEC02-A altında Effect, Prisma/@prisma/config, fast-uri ve minimatch açık tutulur. HR, FIN, DOC, RPT, FX, UI01/02 ve diğer bağımlılıklar ve sürüm sıralaması korunur.
+
+## SEC02-A / DB01-R2 / UI03.9 / DEV01 / REP01 — 26–27 Kasım 2026
+
+Bu bölüm güncel yerel kabulü gösterir; önceki bölümler tarihsel kanıt olarak korunur. Canlı Neon ve kullanıcı kabulü ayrı ve tamamlanmamış aşamalardır.
+
+| Kod | Güncel durum | Uygulama ve kanıt |
+|---|---|---|
+| UI03.9 | STABLE — yerel | Beş grup ilk açılış/yenilemede kapalı; grup durumu saklanmaz. Allowlist ekran kimliği URL'de korunur. Gerçek Chrome ve 347 regresyon testi. |
+| SEC02-A | PARTIAL | fast-uri ve minimatch yamaları ana lockfile'a aktarıldı; Effect engeli sürer. |
+| SEC02-A.1 | BLOCKED | Prisma/@prisma/config 7.10.1 exact Effect 3.20.0 ister; doğrulanmış upstream çözüm veya override kabulü yok. |
+| SEC02-A.2 | STABLE — yerel | fast-uri 3.1.9; kurulum, audit, regresyon ve entegrasyon kabulü. |
+| SEC02-A.3 | STABLE — yerel | Next16.4.6 semver aralığında typescript-eslint8.74.0 → minimatch11.0.9; override yok. |
+| SEC02-A.4 | PARTIAL | Yerel test/CLI/generate/build; tek Effect advisory ve önce de bulunan altı optional WASM extraneous bildirimi açıkça raporlanır. |
+| DB01-R2.1 | STABLE — yerel | `db:local:acceptance` ve marker ile `db:local:setup`; gerçek history, doğru seed sırası, idempotent tekrar ve fail-closed doğrulama. |
+| DB01-R2.2 | STABLE — yerel | Ayrı cluster admin/migration/runtime; migration NOSUPERUSER/NOBYPASSRLS/NOCREATEDB, canonical executor oluşturma için CREATEROLE. |
+| DB01-R2.3 | STABLE — yerel | Dört bağımsız disposable kümede boş/M015/M016/M017 başlangıçları; sentetik veri ve tutar bütünlüğü. |
+| DB01-R2.4 | STABLE — yerel | Gerçek RLS, DENY, revocation, scope FK, pool, rollback ve ledger bütünlüğü; kanıt raporda. |
+| DB01-R2.5 | STABLE — yerel | Generated Prisma Client ile gerçek runtime rolü, okuma/yazma redleri, Decimal, pool ve rollback. |
+| DEV01 | PARTIAL | EPERM/unlink olayı kayıtlı; yeni izole dizinde tekrar geçti. Avast karantina nedeni doğrulanmadı; koruma ayarı değiştirilmedi. |
+| REP01 | STABLE | AGENTS.md raporlama standardı; ayrıntılı reports raporu ve konsolide LAST_REPORT.md. |
+
+DB01.2–DB01.8 kalıcı personel/departman/maaş/kategori/dönem modellerinin kabulü tamamlanmış sayılmaz. Canonical M001–M017 yerel kabulünün düzelmesi bu ürün görevlerini, HR04–HR12 ekonomik işlemlerini veya canlı migration'ı açmaz. FIN01–FIN12, FIN11 alt görevleri, RPT01–RPT03, DOC02/DOC08/DOC09, FX01, USR01, UI01/UI02, PERF02, P03/P06–P11 ve BCK01 korunur. Kanıt: `reports/PUSULA_SEC02_A_DB01_R2_UI03_9_IMPLEMENTATION_20261126.md`.
+
+## DB02 / HR02 / FIN11 — 27 Kasım 2026
+
+Bu bölüm güncel yerel kabulü gösterir. Önceki DB01 BLOCKED satırları tarihsel durumdur; aşağıdaki eşlemeler aynı teslimi ikinci kez saymaz. **Genel PARTIAL; DB02 STABLE — yerel.** Gerçek yerel PostgreSQL/uygulama kabulü tamamlandı; canlı dağıtım ve iş kullanıcısı onayı yapılmadı.
+
+| Kod | Durum | Güncel kanıt / sınır |
+|---|---|---|
+| DB02.1 | STABLE — yerel | Canonical personel/departman, composite scope FK ve gerçek CRUD. |
+| DB02.2 | STABLE — yerel | Firma sayacı, sekiz eşzamanlı kayıt ve idempotency. |
+| DB02.3 | STABLE — yerel | Maaş geçmişi, çakışma, rollback; bordro/ödeme değildir. |
+| DB02.4 | STABLE — yerel | Hiyerarşik kategori, döngü/snapshot ve hassas sınıflama. |
+| DB02.5 | STABLE — yerel | Metadata, hizmet dönemi, mevcut ledger ödeme bağlantısı. |
+| DB02.6 | STABLE — yerel | Personel/maaş/özel bilgi izinleri; DTO redaksiyonu ve DENY. |
+| DB02.7 | STABLE — yerel | M018, FORCE RLS, gerçek kısıtlı runtime ve güvenlik negatifleri. |
+| DB02.8 | STABLE — yerel | Gerçek servis/Chrome, Next restart, PG kalıcılığı ve CLI tekrar. |
+| HR02 | STABLE — yerel | Ekle/düzenle/listele, arama, sayfalama ve departman. |
+| HR03 | STABLE — yerel | Gerçek detay ve yetkili maaş geçmişi; ekonomik sekmeler bekler. |
+| FIN11.4 | STABLE — yerel | Kalıcı kullanıcı kategorileri ve idempotent varsayılanlar. |
+| FIN11.6 | STABLE — yerel altyapı | Fatura metadata ve ledger bağlantısı; canlı/ürün kabulü açık. |
+| FIN11.7 | STABLE — yerel altyapı | Hizmet ayı filtreleri; ödeme toplamı tüm kayıtlı allocation'lar, as-of kapanış değil. |
+| UI03.9 | STABLE — yerel | 16 gerçek Chrome durumunda reload sonrası beş grup kapalı. |
+| SEC02-A | PARTIAL | Effect bulgusu sürer; bu görev bağımlılık değiştirmedi. |
+| SEC02-A.1 | BLOCKED | @prisma/config7.10.1 exact Effect3.20.0; upstream çözüm kabulü yok. |
+| DEV01 | PARTIAL | Build/test geçti; görev fixture temizliği sonrası disk sınırlı; Avast nedeni kanıtlanmadı. |
+| REP01 | STABLE | Arşiv, teknik rapor ve tam konsolide LAST_REPORT. |
+
+| Eski kapsam | Yeni takip |
+|---|---|
+| DB01.2 | DB02.1/DB02.2, HR02/HR03 |
+| DB01.3 | DB02.3; ekonomik maaş/avans HR-LEDGER01'de açık |
+| DB01.4 | DB02.4, FIN11.4 |
+| DB01.5 | DB02.5, FIN11.6/FIN11.7 yerel altyapı |
+| DB01.6 | DB02.6 |
+| DB01.7 | DB02.7 |
+| DB01.8 | Önceki DB01-R2 zinciri + DB02.8/M018 kabulü |
+
+Kanıt: `reports/PUSULA_DB02_HR02_FIN11_IMPLEMENTATION_20261127.md`. 46 dosya/363 test, eski 108 gerçek PG kontrolü, yeni 122 PG/servis + 14 Chrome kontrolü ve CLI tekrar kabulü geçti; TypeScript/ESLint/secretsiz production build PASS. Bütçeler 1/1/1. Dev StrictMode açılışında iki başlangıç/bir iptal/bir tamamlanan GET ayrıca kaydedildi. Canlı gate'ler kaldırılmadı.
+
+HR04–HR12, HR-LEDGER01, FIN01–FIN12 kalan kapsamları, FIN11.6–FIN11.8 canlı/ürün kabulü, DOC02 kalıcı belge numarası, DOC08 tekliften satışa dönüşüm, DOC09 logo/belge ayarları, FX01 kalan kabul, USR01, RPT01–RPT03, UI01/UI02/UI03 kullanıcı kabulü, PERF02, P03/P06–P11, BCK01, Neon canlı dağıtım ve R2 backup/restore açık kalır. Rapor/export izin kaydı çalışan rapor/export özelliği değildir. Maaş/avans/iş parası mahsup-iade ekonomik operasyonları uygulanmadı. Sonraki geliştirme otomatik başlatılmadı.
+
+## Ortak rapor — 27 Kasım 2026
+
+Tüm raporlar için ortak okuma noktası `reports/PUSULA_MASTER_REPORT_20261127.md` ve aynı içerikteki `LAST_REPORT.md` dosyasıdır. 72 Markdown + 59 JSON = 131 kaynak, `reports/PUSULA_MASTER_REPORT_SOURCES_20261127.json` içinde yol/bayt/SHA-256 ile envantere alındı. Tarihsel kaynaklar korunmuştur. Bu belge birleştirmesi yeni test, kod teslimi, canlı kabul, güvenlik taraması veya operasyon onayı değildir; yukarıdaki görev durumlarını genişletmez. Genel durum PARTIAL, DB02 STABLE — yerel, SEC02-A.1 BLOCKED ve mevcut açık görevler korunur.
+
+## 27.11.2026 — HR-LEDGER01 yerel ekonomik kabul
+
+Genel: **PARTIAL**. Ayrıntılı ve güncel konsolide sonuç LAST_REPORT.md; teknik kanıt reports/PUSULA_HR_LEDGER01_IMPLEMENTATION_20261127.md. Tarihsel üstteki BLOCKED/NOT_RUN satırları geçmiş durumu anlatır; aşağıdaki yerel kapsam bunları yalnız belirtilen işlevler için günceller.
+
+| Görev | Sonuç | Kapsam / kalan |
+|---|---|---|
+| HR-LEDGER01.1 | STABLE — yerel | Tek canonical ledger, iki domain modeli. |
+| HR-LEDGER01.2 | PARTIAL | Tahakkuk/kısmi ödeme/düzeltme çalışır; dönem kartında toplam ödenen ve mahsup edilen tutarların ayrı dökümü eksik. |
+| HR-LEDGER01.3 | STABLE — yerel temel kabul | Avans, mahsup, iade; bağımsız hesap ve çift mahsup koruması. |
+| HR-LEDGER01.4 | STABLE — yerel | İş parası verme; gider oluşturmaz. |
+| HR-LEDGER01.5 | STABLE — yerel | Harcama, iade, açık onayla aşan kısmın personel alacağına ayrılması. |
+| HR-LEDGER01.6 | STABLE — yerel | Kendi cebinden masraf ve geri ödeme; ikinci gider yok. |
+| HR-LEDGER01.7 | STABLE — yerel temel kabul | Prim/fazla mesai; onaylı ek kazanç komutu. Yasal bordro yok. |
+| HR-LEDGER01.8 | STABLE — yerel | Mevcut CASH/BANK, günlük finans ve gider entegrasyonu. |
+| HR-LEDGER01.9 | PARTIAL | Sayfalı geçmiş, filtreler, açılış/kapanış ve kategori toplamları, özet CSV; HR PDF/XLSX yok. |
+| HR-LEDGER01.10 | PARTIAL | Yeni domain RLS/DENY/MFA kabulü geçti; tüm OWN ve legacy STAFF/export yüzeyi matrisi tamamlanmadı. |
+| HR-LEDGER01.11 | STABLE — yerel | İki temiz M019 yükseltmesi ve gerçek ekonomik kabul. |
+| HR-LEDGER01.12 | STABLE — otomatik yerel | Gerçek Chrome, MFA, restart, 16 görünüm; insan kullanıcı kabulü NOT_RUN. |
+
+| Ürün görevi | Sonuç | Eşleme |
+|---|---|---|
+| HR04 | PARTIAL | HR-LEDGER01.2; dönem özeti kalan iş. |
+| HR05 | STABLE — yerel temel kabul | HR-LEDGER01.3; avans/mahsup/iade. |
+| HR06 | STABLE — yerel | HR-LEDGER01.4; iş parası. |
+| HR07 | STABLE — yerel | HR-LEDGER01.5–6; harcama/iade/alacak. |
+| HR08 | STABLE — yerel temel kabul | Tarih/tür/dönem/durum/fon/satış filtresi, paging, aktör/ref; WorkOrder ayrı engel. |
+| HR09 | STABLE — yerel temel kabul | HR-LEDGER01.7; manuel onaylı tutarlar. |
+| HR10 | PARTIAL | HR-LEDGER01.9; ayrıntılı dışa aktarım eksik. |
+| HR11 | BLOCKED — güvenli kapalı | WorkOrder/stok/demirbaş maliyet modeli/aktarım kabulü yok. CloudSale bağlantısı yalnız referans. |
+| HR12 | PARTIAL | HR-LEDGER01.10; geniş güvenlik matrisi açık. |
+
+M001–M018 18/18 aynı; M019 iki temiz yerel yolda kabul edildi. 48/377 regresyon, önceki 108 PG, 124+101 güncel PG/kapsanan Chrome, 14 DB02 Chrome, 9 HR Chrome ve 46 tekrar giriş kontrolü PASS; sayılar örtüşen kabul zincirleridir, bağımsız toplam yapılmaz. TSC/lint PASS; secretsiz build PASS. GET bütçeleri 1/1/1. İnsan ve canlı kabul NOT_RUN.
+
+SEC02-A.1 BLOCKED, legacy STAFF/OWN matrisi, HR dönem özeti ve ayrıntılı export, HR11 WorkOrder/stok/demirbaş, FIN01–12 kalanları, FIN11 canlı kabulü, DOC02/08/09, RPT01–03, FX01, USR01, UI kullanıcı kabulü, PERF02, P03/P06–P11, BCK01 ve Neon/R2 canlı işleri açık kalır. Sonraki iş otomatik başlamaz.
+
+
+## 27.11.2026 — HR-LEDGER02 tamamlama ve güvenlik kabulü
+
+Durum: STABLE — yerel. Son kaynak 53 dosya/397 test, TypeScript, ESLint, generate ve secretsiz build ile kabul edildi. İki temiz PostgreSQL yolu 191/166 kontrol kaydı (153/128 farklı etiket), aynı fixture tekrar girişi 62 kontrol ve gerçek HR02 Chrome 25 kontrol/16 görünüm PASS. Canlı ve insan kabulü değildir.
+
+| Kod | Görev | Eşleme | Durum |
+|---|---|---|---|
+| HR-LEDGER02.1 | Ayrıntılı maaş dönem özeti | HR04 | STABLE — yerel |
+| HR-LEDGER02.2 | Dönem iş akışı ve hazırlık | HR04 | STABLE — yerel |
+| HR-LEDGER02.3 | Tarihsel bakiye ve hesap ekstresi | HR04/HR10 | STABLE — yerel |
+| HR-LEDGER02.4 | Aylık/yıllık raporlar | HR10 | STABLE — yerel |
+| HR-LEDGER02.5 | Gerçek PDF | HR10 | STABLE — yerel |
+| HR-LEDGER02.6 | Gerçek XLSX | HR10 | STABLE — yerel |
+| HR-LEDGER02.7 | OWN ve özel yetki matrisi | HR12 | STABLE — yerel |
+| HR-LEDGER02.8 | Legacy STAFF güvenliği | HR12 | STABLE — yerel |
+| HR-LEDGER02.9 | Dolaylı sızıntı kontrolü | HR12 | STABLE — yerel |
+| HR-LEDGER02.10 | PG/Chrome/regresyon kabulü | HR04/HR10/HR12 | STABLE — yerel |
+
+HR11, genel FIN/RPT/DOC/USR/FX/PERF/UI/backup ve canlı kabul açıkları korunur. Bu görev mevcut canonical ledger üzerinde ilerler; M001–M019 değiştirilmez. Yeni M020 yalnız yerel inceleme adayıdır. Canlı migration, gerçek veriler, deploy, R2/closer/V4 ve otomatik ödeme bu görevde yoktur. Kaynak commit/push teslimatı GIT01 koşullarına tabidir.
+
+Güncel SEC02-A.1 sonucu: STABLE — kontrollü yerel override kabulü. Prisma 7.10.1 korunarak Effect 3.22.1 sabitlendi; saldırı girdisi regresyonu, generate/build ve gerçek migration yolları PASS; production ve tam audit 0 bulgu. Önceki tarihli BLOCKED kayıtları tarihsel sonuçlardır. Upstream override onayı ve canlı uyum iddiası yoktur. Ayrıntı: reports/PUSULA_HR_LEDGER02_IMPLEMENTATION_20261127.md. HR04/HR10 ve HR12'nin bu görevdeki yerel kapsamı kabul edildi; yasal bordro/otomatik kıst/HR11/canlı kapsamlar açılmadı.
+
+## 27.11.2026 — GIT01 — GitHub Sürümleme ve Teslimat Standardı
+
+Durum: IN_PROGRESS. Kalıcı kural AGENTS.md içine eklendi. Depo `akinarslan/muhasebe-saas`, remote `origin`, hedef `main`. Doğrulanmış kaynak teslimatları ek onay beklemeden açık dosya listesiyle commit/push edilir; TypeScript, ESLint, build, ilgili regresyon, güvenlik/veri sızıntısı, deployment tetikleyicileri ve uzak SHA kontrolü zorunludur. Başarısız kabul veya güvenli olmayan aktarımda push yapılmaz. Force push ve kontrolsüz merge/rebase yasaktır. Önce HR-LEDGER02 kurtarma/kabulü, ardından birikmiş çalışmaların incelemesi ve uygun commit ayrımı tamamlanır. Sonraki geliştirme kendiliğinden başlatılmaz.

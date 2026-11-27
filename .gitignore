@@ -12,3 +12,11 @@ next-env.d.ts
 .neon
 src/generated/prisma/
 .next-auth-e2e/
+
+# Local credential/activation packets must never enter source deliveries.
+docs/operations/closer-credential-arm/
+*.log
+*.pem
+*.key
+*.p12
+*.pfx

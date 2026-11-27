@@ -1,0 +1,3867 @@
+{
+  "localOnly": true,
+  "evidence": [
+    {
+      "scenario": "db02",
+      "economicChecks": [
+        "real-period-A-45000-accrual-10000-offset-20000-pay-15000-canonical",
+        "real-period-B-Nov-close-25000-Dec-close-zero-expense-and-cash-separated",
+        "real-period-C-work-2000-spend1650-return350",
+        "real-period-D-partial-offset-open-advance4000",
+        "real-period-E-own-expense750-payment300-due450",
+        "real-period-F-four-independent-reversals-do-not-rewrite-November",
+        "real-period-G-paged-statement-opening-running-closing-before-display-filter",
+        "actual-pdf-server-export-matches-period-and-canonical-ledger",
+        "actual-xlsx-server-export-matches-period-and-canonical-ledger",
+        "actual-csv-server-export-matches-period-and-canonical-ledger",
+        "fresh-export-DENY-preserves-view-but-blocks-pdf-xlsx-csv"
+      ],
+      "operationMatrix": {
+        "status": "PASS",
+        "rows": [
+          {
+            "operation": "person-edit",
+            "permission": "employees.edit",
+            "allow": "HTTP 200",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "read does not require fresh step-up; profile uses real MFA"
+          },
+          {
+            "operation": "ACCRUE",
+            "permission": "payroll.accrue",
+            "allow": "canonical successful command observed",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "PASS"
+          },
+          {
+            "operation": "PAY",
+            "permission": "payroll.pay",
+            "allow": "canonical successful command observed",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "PASS"
+          },
+          {
+            "operation": "ADJUST_DOWN",
+            "permission": "payroll.adjust",
+            "allow": "canonical successful command observed",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "PASS"
+          },
+          {
+            "operation": "ADVANCE",
+            "permission": "employeeAdvance.issue",
+            "allow": "canonical successful command observed",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "PASS"
+          },
+          {
+            "operation": "OFFSET",
+            "permission": "employeeAdvance.offset",
+            "allow": "canonical successful command observed",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "PASS"
+          },
+          {
+            "operation": "ADVANCE_RETURN",
+            "permission": "employeeAdvance.return",
+            "allow": "canonical successful command observed",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "PASS"
+          },
+          {
+            "operation": "WORK",
+            "permission": "employeeWorkFund.issue",
+            "allow": "canonical successful command observed",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "PASS"
+          },
+          {
+            "operation": "SPEND",
+            "permission": "employeeWorkFund.expense",
+            "allow": "canonical successful command observed",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "PASS"
+          },
+          {
+            "operation": "WORK_RETURN",
+            "permission": "employeeWorkFund.return",
+            "allow": "canonical successful command observed",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "PASS"
+          },
+          {
+            "operation": "REIMBURSE",
+            "permission": "employeeReimbursement.create",
+            "allow": "canonical successful command observed",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "PASS"
+          },
+          {
+            "operation": "REIMBURSE_PAY",
+            "permission": "employeeReimbursement.pay",
+            "allow": "canonical successful command observed",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "PASS"
+          },
+          {
+            "operation": "BONUS",
+            "permission": "payroll.adjust",
+            "allow": "canonical successful command observed",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "PASS"
+          },
+          {
+            "operation": "OVERTIME",
+            "permission": "payroll.adjust",
+            "allow": "canonical successful command observed",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "PASS"
+          },
+          {
+            "operation": "REVERSE",
+            "permission": "payroll.reverse",
+            "allow": "canonical successful command observed",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "PASS"
+          },
+          {
+            "operation": "person-view",
+            "permission": "employees.view",
+            "allow": "HTTP 200",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "read does not require fresh step-up; profile uses real MFA"
+          },
+          {
+            "operation": "salary-history",
+            "permission": "employees.salary.view",
+            "allow": "HTTP 200",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "read does not require fresh step-up; profile uses real MFA"
+          },
+          {
+            "operation": "statement",
+            "permission": "employeeFinance.history.view",
+            "allow": "HTTP 200",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "read does not require fresh step-up; profile uses real MFA"
+          },
+          {
+            "operation": "report",
+            "permission": "employeeFinance.reports.view",
+            "allow": "HTTP 200",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "read does not require fresh step-up; profile uses real MFA"
+          },
+          {
+            "operation": "csv",
+            "permission": "employeeFinance.reports.export",
+            "allow": "HTTP 200",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "PASS"
+          },
+          {
+            "operation": "pdf",
+            "permission": "employeeFinance.reports.export",
+            "allow": "HTTP 200",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "PASS"
+          },
+          {
+            "operation": "xlsx",
+            "permission": "employeeFinance.reports.export",
+            "allow": "HTTP 200",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "PASS"
+          }
+        ],
+        "sqlBoundary": "PostgreSQL permission/RLS checked separately; HTTP session and MFA are server responsibilities. No SQL MFA claim."
+      },
+      "securityChecks": [
+        "ten-real-auth-TOTP-profiles-with-OWN-ALLOW-DENY-scope-and-redacted-DTO",
+        "real-master-explicit-DENY-wins-over-ALLOW-in-API-and-RLS",
+        "combined-preparation-requires-advance-view-salary-only-statement-omits-unknown-classes",
+        "real-OWN-payment-on-fully-authorized-isolated-fund-remains-available",
+        "global-ALLOW-cannot-bypass-OWN-DENY-in-shared-fund-completeness",
+        "operation-matrix-ALLOW-DENY-scope-revoke-and-required-step-up",
+        "real-password-TOTP-renewal-after-rate-limited-profile-matrix",
+        "private-fund-write-oracle-denied-and-full-canonical-cash-overdraft-atomic",
+        "real-legacy-STAFF-credit-payment-allocation-and-party-statement-sensitive-chain",
+        "legacy-STAFF-preserved-but-hidden-from-expense-journal-posting-operation-fund-and-filter-differences",
+        "real-revoke-and-signout-reject-previous-report-session"
+      ],
+      "securityMatrix": [
+        {
+          "profile": "Master Admin",
+          "test": "salary-period-read",
+          "status": 200
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "salary-period-read",
+          "status": 404
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "physical-salary-event-RLS",
+          "status": 0
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "salary-period-read",
+          "status": 403
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "physical-salary-event-RLS",
+          "status": 0
+        },
+        {
+          "profile": "Satış",
+          "test": "salary-period-read",
+          "status": 403
+        },
+        {
+          "profile": "Satış",
+          "test": "physical-salary-event-RLS",
+          "status": 0
+        },
+        {
+          "profile": "Üretim",
+          "test": "salary-period-read",
+          "status": 403
+        },
+        {
+          "profile": "Üretim",
+          "test": "physical-salary-event-RLS",
+          "status": 0
+        },
+        {
+          "profile": "Açık DENY",
+          "test": "salary-period-read",
+          "status": 403
+        },
+        {
+          "profile": "Açık DENY",
+          "test": "physical-salary-event-RLS",
+          "status": 0
+        },
+        {
+          "profile": "Pasif üyelik",
+          "test": "salary-period-read",
+          "status": 403
+        },
+        {
+          "profile": "Pasif üyelik",
+          "test": "physical-salary-event-RLS",
+          "status": 0
+        },
+        {
+          "profile": "Başka firma",
+          "test": "salary-period-read",
+          "status": 403
+        },
+        {
+          "profile": "Başka firma",
+          "test": "physical-salary-event-RLS",
+          "status": 0
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "employee-DTO-no-salary-no-IBAN",
+          "status": 200
+        },
+        {
+          "profile": "Export yok",
+          "test": "pdf-deny-with-view-allow",
+          "status": 403
+        },
+        {
+          "profile": "Export yok",
+          "test": "xlsx-deny-with-view-allow",
+          "status": 403
+        },
+        {
+          "profile": "Export yok",
+          "test": "csv-deny-with-view-allow",
+          "status": 403
+        },
+        {
+          "profile": "OWN",
+          "test": "OWN-created-records-not-authuser-personnel-identity",
+          "status": 200
+        },
+        {
+          "profile": "OWN",
+          "test": "OWN-pdf-own-allow-other-deny",
+          "status": "PASS"
+        },
+        {
+          "profile": "OWN",
+          "test": "OWN-xlsx-own-allow-other-deny",
+          "status": "PASS"
+        },
+        {
+          "profile": "OWN",
+          "test": "OWN-csv-own-allow-other-deny",
+          "status": "PASS"
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "hidden-fund-write-1",
+          "status": 409
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "hidden-fund-write-999999",
+          "status": 409
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-physical-FinanceJournal",
+          "status": 0
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-physical-FinanceOperation",
+          "status": 0
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-physical-FinanceAllocation",
+          "status": 0
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-physical-FinanceFundMovement",
+          "status": 0
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-bootstrap-no-private-data",
+          "status": 200
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-people/employees-no-private-data",
+          "status": 403
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-summary-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-summary-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-daily-summary-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-daily-summary-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-funds-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-funds-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-cash-activity-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-cash-activity-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-history-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-history-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-expenses-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-expenses-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-office-expenses-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-office-expenses-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-physical-FinanceJournal",
+          "status": 0
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-physical-FinanceOperation",
+          "status": 0
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-physical-FinanceAllocation",
+          "status": 0
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-physical-FinanceFundMovement",
+          "status": 0
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-bootstrap-no-private-data",
+          "status": 200
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-people/employees-no-private-data",
+          "status": 200
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-summary-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-summary-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-daily-summary-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-daily-summary-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-funds-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-funds-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-cash-activity-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-cash-activity-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-history-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-history-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-expenses-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-expenses-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-office-expenses-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-office-expenses-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-physical-FinanceJournal",
+          "status": 0
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-physical-FinanceOperation",
+          "status": 0
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-physical-FinanceAllocation",
+          "status": 0
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-physical-FinanceFundMovement",
+          "status": 0
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-bootstrap-no-private-data",
+          "status": 200
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-people/employees-no-private-data",
+          "status": 403
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-summary-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-summary-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-daily-summary-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-daily-summary-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-funds-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-funds-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-cash-activity-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-cash-activity-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-history-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-history-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-expenses-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-expenses-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-office-expenses-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-office-expenses-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-physical-FinanceJournal",
+          "status": 0
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-physical-FinanceOperation",
+          "status": 0
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-physical-FinanceAllocation",
+          "status": 0
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-physical-FinanceFundMovement",
+          "status": 0
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-bootstrap-no-private-data",
+          "status": 200
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-people/employees-no-private-data",
+          "status": 403
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-summary-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-summary-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-daily-summary-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-daily-summary-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-funds-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-funds-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-cash-activity-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-cash-activity-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-history-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-history-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-expenses-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-expenses-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-office-expenses-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-office-expenses-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-physical-FinanceJournal",
+          "status": 0
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-physical-FinanceOperation",
+          "status": 0
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-physical-FinanceAllocation",
+          "status": 0
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-physical-FinanceFundMovement",
+          "status": 0
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-bootstrap-no-private-data",
+          "status": 200
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-people/employees-no-private-data",
+          "status": 200
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-summary-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-summary-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-daily-summary-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-daily-summary-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-funds-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-funds-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-cash-activity-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-cash-activity-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-history-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-history-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-expenses-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-expenses-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-office-expenses-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-office-expenses-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Export yok",
+          "test": "legacy-physical-FinanceJournal",
+          "status": 1
+        },
+        {
+          "profile": "Export yok",
+          "test": "legacy-physical-FinanceOperation",
+          "status": 1
+        },
+        {
+          "profile": "Export yok",
+          "test": "legacy-physical-FinanceAllocation",
+          "status": 0
+        },
+        {
+          "profile": "Export yok",
+          "test": "legacy-physical-FinanceFundMovement",
+          "status": 1
+        }
+      ],
+      "roleCatalog": {
+        "role": {
+          "rolcanlogin": false,
+          "rolsuper": false,
+          "rolbypassrls": false,
+          "rolcreatedb": false,
+          "rolcreaterole": false
+        },
+        "membership": {
+          "runtime_member": false,
+          "migration_member": false
+        },
+        "grants": [
+          {
+            "table_name": "RolePermission",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "Membership",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "FinancePosting",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "RoleAssignment",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "PermissionScope",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "UserPermissionOverride",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "FinanceJournal",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "FinanceFundMovement",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "FinanceAccountAccess",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "FinanceAccount",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "FinanceOperation",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "FinanceAllocation",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "EmployeeSalaryHistory",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "EmployeeDepartment",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "Employee",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "ExpenseCategory",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "ExpenseInvoice",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "FinanceExpense",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "EmployeeFinanceEvent",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "EmployeeFinanceAccount",
+            "privilege_type": "SELECT"
+          }
+        ]
+      },
+      "performance": {
+        "status": "PASS",
+        "results": [
+          {
+            "report": "periods",
+            "format": "json",
+            "samples": [
+              {
+                "durationMs": 176.6317000000272,
+                "driverQueries": 25,
+                "responseBytes": 5405,
+                "heapDeltaBytes": 1951344,
+                "rssDeltaBytes": -1011712
+              },
+              {
+                "durationMs": 188.06829999998445,
+                "driverQueries": 25,
+                "responseBytes": 5405,
+                "heapDeltaBytes": 1906688,
+                "rssDeltaBytes": 98304
+              },
+              {
+                "durationMs": 144.7788999999757,
+                "driverQueries": 25,
+                "responseBytes": 5405,
+                "heapDeltaBytes": 1916384,
+                "rssDeltaBytes": 524288
+              },
+              {
+                "durationMs": 134.09369999996852,
+                "driverQueries": 25,
+                "responseBytes": 5405,
+                "heapDeltaBytes": 1908840,
+                "rssDeltaBytes": 32768
+              },
+              {
+                "durationMs": 131.92780000000494,
+                "driverQueries": 25,
+                "responseBytes": 5405,
+                "heapDeltaBytes": 1909512,
+                "rssDeltaBytes": 114688
+              },
+              {
+                "durationMs": 148.41949999995995,
+                "driverQueries": 25,
+                "responseBytes": 5405,
+                "heapDeltaBytes": 1913512,
+                "rssDeltaBytes": 40960
+              },
+              {
+                "durationMs": 142.5613000000012,
+                "driverQueries": 25,
+                "responseBytes": 5405,
+                "heapDeltaBytes": 1913248,
+                "rssDeltaBytes": 94208
+              },
+              {
+                "durationMs": 172.96330000000307,
+                "driverQueries": 25,
+                "responseBytes": 5405,
+                "heapDeltaBytes": 1909552,
+                "rssDeltaBytes": 45056
+              },
+              {
+                "durationMs": 154.05550000001676,
+                "driverQueries": 25,
+                "responseBytes": 5405,
+                "heapDeltaBytes": 1919464,
+                "rssDeltaBytes": 32768
+              },
+              {
+                "durationMs": 154.97000000003027,
+                "driverQueries": 25,
+                "responseBytes": 5405,
+                "heapDeltaBytes": 1910736,
+                "rssDeltaBytes": 118784
+              }
+            ],
+            "durationMs": {
+              "n": 10,
+              "mean": 154.8469999999972,
+              "median": 151.23749999998836,
+              "min": 131.92780000000494,
+              "max": 188.06829999998445,
+              "p95": 188.06829999998445
+            },
+            "driverQueries": {
+              "n": 10,
+              "mean": 25,
+              "median": 25,
+              "min": 25,
+              "max": 25,
+              "p95": 25
+            },
+            "responseBytes": {
+              "n": 10,
+              "mean": 5405,
+              "median": 5405,
+              "min": 5405,
+              "max": 5405,
+              "p95": 5405
+            }
+          },
+          {
+            "report": "periods",
+            "format": "pdf",
+            "samples": [
+              {
+                "durationMs": 1343.2842999999993,
+                "driverQueries": 30,
+                "responseBytes": 16631,
+                "heapDeltaBytes": -11837472,
+                "rssDeltaBytes": 2338816
+              },
+              {
+                "durationMs": 1520.0911999999662,
+                "driverQueries": 30,
+                "responseBytes": 16635,
+                "heapDeltaBytes": 47996648,
+                "rssDeltaBytes": 1101824
+              },
+              {
+                "durationMs": 1221.6491999999853,
+                "driverQueries": 30,
+                "responseBytes": 16626,
+                "heapDeltaBytes": -5927728,
+                "rssDeltaBytes": 704512
+              },
+              {
+                "durationMs": 1411.7943000000087,
+                "driverQueries": 30,
+                "responseBytes": 16618,
+                "heapDeltaBytes": -19394408,
+                "rssDeltaBytes": -98304
+              },
+              {
+                "durationMs": 1599.2185000000172,
+                "driverQueries": 30,
+                "responseBytes": 16627,
+                "heapDeltaBytes": -18820904,
+                "rssDeltaBytes": 872448
+              },
+              {
+                "durationMs": 1365.5970000000088,
+                "driverQueries": 30,
+                "responseBytes": 16636,
+                "heapDeltaBytes": 47389888,
+                "rssDeltaBytes": -425984
+              },
+              {
+                "durationMs": 1223.9954999999609,
+                "driverQueries": 30,
+                "responseBytes": 16629,
+                "heapDeltaBytes": -19841160,
+                "rssDeltaBytes": 757760
+              },
+              {
+                "durationMs": 1649.7644999999902,
+                "driverQueries": 30,
+                "responseBytes": 16622,
+                "heapDeltaBytes": -19277032,
+                "rssDeltaBytes": 442368
+              },
+              {
+                "durationMs": 1472.8744000000297,
+                "driverQueries": 30,
+                "responseBytes": 16631,
+                "heapDeltaBytes": 47003232,
+                "rssDeltaBytes": 1007616
+              },
+              {
+                "durationMs": 1368.7098000000115,
+                "driverQueries": 30,
+                "responseBytes": 16635,
+                "heapDeltaBytes": -19635528,
+                "rssDeltaBytes": 2826240
+              }
+            ],
+            "durationMs": {
+              "n": 10,
+              "mean": 1417.6978699999977,
+              "median": 1390.25205000001,
+              "min": 1221.6491999999853,
+              "max": 1649.7644999999902,
+              "p95": 1649.7644999999902
+            },
+            "driverQueries": {
+              "n": 10,
+              "mean": 30,
+              "median": 30,
+              "min": 30,
+              "max": 30,
+              "p95": 30
+            },
+            "responseBytes": {
+              "n": 10,
+              "mean": 16629,
+              "median": 16630,
+              "min": 16618,
+              "max": 16636,
+              "p95": 16636
+            }
+          },
+          {
+            "report": "periods",
+            "format": "xlsx",
+            "samples": [
+              {
+                "durationMs": 149.4601000000257,
+                "driverQueries": 30,
+                "responseBytes": 4389,
+                "heapDeltaBytes": 2396272,
+                "rssDeltaBytes": 155648
+              },
+              {
+                "durationMs": 157.91399999998976,
+                "driverQueries": 30,
+                "responseBytes": 4389,
+                "heapDeltaBytes": 2391200,
+                "rssDeltaBytes": 36864
+              },
+              {
+                "durationMs": 161.14459999999963,
+                "driverQueries": 30,
+                "responseBytes": 4389,
+                "heapDeltaBytes": 2377120,
+                "rssDeltaBytes": 16384
+              },
+              {
+                "durationMs": 199.89519999996992,
+                "driverQueries": 30,
+                "responseBytes": 4389,
+                "heapDeltaBytes": 2423192,
+                "rssDeltaBytes": 405504
+              },
+              {
+                "durationMs": 201.92420000000857,
+                "driverQueries": 30,
+                "responseBytes": 4389,
+                "heapDeltaBytes": 2382176,
+                "rssDeltaBytes": 212992
+              },
+              {
+                "durationMs": 198.9316000000108,
+                "driverQueries": 30,
+                "responseBytes": 4389,
+                "heapDeltaBytes": 2383864,
+                "rssDeltaBytes": 487424
+              },
+              {
+                "durationMs": 176.21809999999823,
+                "driverQueries": 30,
+                "responseBytes": 4389,
+                "heapDeltaBytes": 2411912,
+                "rssDeltaBytes": 172032
+              },
+              {
+                "durationMs": 141.9326000000001,
+                "driverQueries": 30,
+                "responseBytes": 4390,
+                "heapDeltaBytes": 2388112,
+                "rssDeltaBytes": 143360
+              },
+              {
+                "durationMs": 202.42310000001453,
+                "driverQueries": 30,
+                "responseBytes": 4390,
+                "heapDeltaBytes": 2371648,
+                "rssDeltaBytes": 77824
+              },
+              {
+                "durationMs": 189.61489999998594,
+                "driverQueries": 30,
+                "responseBytes": 4389,
+                "heapDeltaBytes": 2371736,
+                "rssDeltaBytes": 86016
+              }
+            ],
+            "durationMs": {
+              "n": 10,
+              "mean": 177.94584000000032,
+              "median": 182.91649999999208,
+              "min": 141.9326000000001,
+              "max": 202.42310000001453,
+              "p95": 202.42310000001453
+            },
+            "driverQueries": {
+              "n": 10,
+              "mean": 30,
+              "median": 30,
+              "min": 30,
+              "max": 30,
+              "p95": 30
+            },
+            "responseBytes": {
+              "n": 10,
+              "mean": 4389.2,
+              "median": 4389,
+              "min": 4389,
+              "max": 4390,
+              "p95": 4390
+            }
+          },
+          {
+            "report": "statement",
+            "format": "json",
+            "samples": [
+              {
+                "durationMs": 154.31339999998454,
+                "driverQueries": 25,
+                "responseBytes": 15266,
+                "heapDeltaBytes": 1953392,
+                "rssDeltaBytes": 90112
+              },
+              {
+                "durationMs": 128.45089999999618,
+                "driverQueries": 25,
+                "responseBytes": 15266,
+                "heapDeltaBytes": 1944992,
+                "rssDeltaBytes": 114688
+              },
+              {
+                "durationMs": 141.7216999999946,
+                "driverQueries": 25,
+                "responseBytes": 15266,
+                "heapDeltaBytes": -47938512,
+                "rssDeltaBytes": -2785280
+              },
+              {
+                "durationMs": 163.39459999999963,
+                "driverQueries": 25,
+                "responseBytes": 15266,
+                "heapDeltaBytes": 1942472,
+                "rssDeltaBytes": 45056
+              },
+              {
+                "durationMs": 165.98320000001695,
+                "driverQueries": 25,
+                "responseBytes": 15266,
+                "heapDeltaBytes": 1943160,
+                "rssDeltaBytes": 36864
+              },
+              {
+                "durationMs": 162.69079999998212,
+                "driverQueries": 25,
+                "responseBytes": 15266,
+                "heapDeltaBytes": 1938720,
+                "rssDeltaBytes": 0
+              },
+              {
+                "durationMs": 176.79039999999804,
+                "driverQueries": 25,
+                "responseBytes": 15266,
+                "heapDeltaBytes": 1940240,
+                "rssDeltaBytes": 131072
+              },
+              {
+                "durationMs": 172.59970000002068,
+                "driverQueries": 25,
+                "responseBytes": 15266,
+                "heapDeltaBytes": 1940408,
+                "rssDeltaBytes": 20480
+              },
+              {
+                "durationMs": 175.0353999999934,
+                "driverQueries": 25,
+                "responseBytes": 15266,
+                "heapDeltaBytes": 1936928,
+                "rssDeltaBytes": 40960
+              },
+              {
+                "durationMs": 150.58580000000075,
+                "driverQueries": 25,
+                "responseBytes": 15266,
+                "heapDeltaBytes": 1936920,
+                "rssDeltaBytes": 45056
+              }
+            ],
+            "durationMs": {
+              "n": 10,
+              "mean": 159.1565899999987,
+              "median": 163.04269999999087,
+              "min": 128.45089999999618,
+              "max": 176.79039999999804,
+              "p95": 176.79039999999804
+            },
+            "driverQueries": {
+              "n": 10,
+              "mean": 25,
+              "median": 25,
+              "min": 25,
+              "max": 25,
+              "p95": 25
+            },
+            "responseBytes": {
+              "n": 10,
+              "mean": 15266,
+              "median": 15266,
+              "min": 15266,
+              "max": 15266,
+              "p95": 15266
+            }
+          },
+          {
+            "report": "statement",
+            "format": "pdf",
+            "samples": [
+              {
+                "durationMs": 1205.5599999999977,
+                "driverQueries": 30,
+                "responseBytes": 18099,
+                "heapDeltaBytes": -8646520,
+                "rssDeltaBytes": 9216000
+              },
+              {
+                "durationMs": 1588.8037999999942,
+                "driverQueries": 30,
+                "responseBytes": 18085,
+                "heapDeltaBytes": 51006104,
+                "rssDeltaBytes": 2990080
+              },
+              {
+                "durationMs": 1437.7625000000116,
+                "driverQueries": 30,
+                "responseBytes": 18095,
+                "heapDeltaBytes": -16272144,
+                "rssDeltaBytes": 2732032
+              },
+              {
+                "durationMs": 1239.479400000011,
+                "driverQueries": 30,
+                "responseBytes": 18105,
+                "heapDeltaBytes": -16347344,
+                "rssDeltaBytes": 3514368
+              },
+              {
+                "durationMs": 1145.4107000000076,
+                "driverQueries": 30,
+                "responseBytes": 18096,
+                "heapDeltaBytes": -9413736,
+                "rssDeltaBytes": 4915200
+              },
+              {
+                "durationMs": 1137.3334000000032,
+                "driverQueries": 30,
+                "responseBytes": 18094,
+                "heapDeltaBytes": 50397688,
+                "rssDeltaBytes": 921600
+              },
+              {
+                "durationMs": 1431.637000000046,
+                "driverQueries": 30,
+                "responseBytes": 18095,
+                "heapDeltaBytes": -16148616,
+                "rssDeltaBytes": 3006464
+              },
+              {
+                "durationMs": 1313.814000000013,
+                "driverQueries": 30,
+                "responseBytes": 18100,
+                "heapDeltaBytes": -16177920,
+                "rssDeltaBytes": 2949120
+              },
+              {
+                "durationMs": 1130.041900000011,
+                "driverQueries": 30,
+                "responseBytes": 18089,
+                "heapDeltaBytes": -8115416,
+                "rssDeltaBytes": 2772992
+              },
+              {
+                "durationMs": 1281.8176000000094,
+                "driverQueries": 30,
+                "responseBytes": 18091,
+                "heapDeltaBytes": 50275464,
+                "rssDeltaBytes": 2691072
+              }
+            ],
+            "durationMs": {
+              "n": 10,
+              "mean": 1291.1660300000106,
+              "median": 1260.6485000000102,
+              "min": 1130.041900000011,
+              "max": 1588.8037999999942,
+              "p95": 1588.8037999999942
+            },
+            "driverQueries": {
+              "n": 10,
+              "mean": 30,
+              "median": 30,
+              "min": 30,
+              "max": 30,
+              "p95": 30
+            },
+            "responseBytes": {
+              "n": 10,
+              "mean": 18094.9,
+              "median": 18095,
+              "min": 18085,
+              "max": 18105,
+              "p95": 18105
+            }
+          },
+          {
+            "report": "statement",
+            "format": "xlsx",
+            "samples": [
+              {
+                "durationMs": 202.56770000001416,
+                "driverQueries": 30,
+                "responseBytes": 4824,
+                "heapDeltaBytes": -104405264,
+                "rssDeltaBytes": -9289728
+              },
+              {
+                "durationMs": 195.30669999995735,
+                "driverQueries": 30,
+                "responseBytes": 4823,
+                "heapDeltaBytes": 2475208,
+                "rssDeltaBytes": 245760
+              },
+              {
+                "durationMs": 140.44569999998203,
+                "driverQueries": 30,
+                "responseBytes": 4824,
+                "heapDeltaBytes": 2475352,
+                "rssDeltaBytes": 372736
+              },
+              {
+                "durationMs": 189.91149999998743,
+                "driverQueries": 30,
+                "responseBytes": 4823,
+                "heapDeltaBytes": 2466776,
+                "rssDeltaBytes": 20480
+              },
+              {
+                "durationMs": 202.25150000001304,
+                "driverQueries": 30,
+                "responseBytes": 4823,
+                "heapDeltaBytes": 2461504,
+                "rssDeltaBytes": 90112
+              },
+              {
+                "durationMs": 216.2378000000026,
+                "driverQueries": 30,
+                "responseBytes": 4824,
+                "heapDeltaBytes": 2479976,
+                "rssDeltaBytes": 94208
+              },
+              {
+                "durationMs": 217.01939999999013,
+                "driverQueries": 30,
+                "responseBytes": 4823,
+                "heapDeltaBytes": 2488728,
+                "rssDeltaBytes": 397312
+              },
+              {
+                "durationMs": 204.8637999999919,
+                "driverQueries": 30,
+                "responseBytes": 4824,
+                "heapDeltaBytes": 2478816,
+                "rssDeltaBytes": 98304
+              },
+              {
+                "durationMs": 205.14490000001388,
+                "driverQueries": 30,
+                "responseBytes": 4823,
+                "heapDeltaBytes": 2451592,
+                "rssDeltaBytes": 106496
+              },
+              {
+                "durationMs": 188.63629999995464,
+                "driverQueries": 30,
+                "responseBytes": 4823,
+                "heapDeltaBytes": 2468944,
+                "rssDeltaBytes": 24576
+              }
+            ],
+            "durationMs": {
+              "n": 10,
+              "mean": 196.2385299999907,
+              "median": 202.4096000000136,
+              "min": 140.44569999998203,
+              "max": 217.01939999999013,
+              "p95": 217.01939999999013
+            },
+            "driverQueries": {
+              "n": 10,
+              "mean": 30,
+              "median": 30,
+              "min": 30,
+              "max": 30,
+              "p95": 30
+            },
+            "responseBytes": {
+              "n": 10,
+              "mean": 4823.4,
+              "median": 4823,
+              "min": 4823,
+              "max": 4824,
+              "p95": 4824
+            }
+          },
+          {
+            "report": "annual",
+            "format": "json",
+            "samples": [
+              {
+                "durationMs": 184.7222999999649,
+                "driverQueries": 25,
+                "responseBytes": 11554,
+                "heapDeltaBytes": 1958992,
+                "rssDeltaBytes": 172032
+              },
+              {
+                "durationMs": 192.7485999999917,
+                "driverQueries": 25,
+                "responseBytes": 11554,
+                "heapDeltaBytes": 1952544,
+                "rssDeltaBytes": 53248
+              },
+              {
+                "durationMs": 184.08640000002924,
+                "driverQueries": 25,
+                "responseBytes": 11554,
+                "heapDeltaBytes": 1978496,
+                "rssDeltaBytes": 1101824
+              },
+              {
+                "durationMs": 191.6469999999972,
+                "driverQueries": 25,
+                "responseBytes": 11554,
+                "heapDeltaBytes": 1961088,
+                "rssDeltaBytes": 49152
+              },
+              {
+                "durationMs": 188.9716999999946,
+                "driverQueries": 25,
+                "responseBytes": 11554,
+                "heapDeltaBytes": 1963960,
+                "rssDeltaBytes": 40960
+              },
+              {
+                "durationMs": 168.20039999997243,
+                "driverQueries": 25,
+                "responseBytes": 11554,
+                "heapDeltaBytes": 1963040,
+                "rssDeltaBytes": 114688
+              },
+              {
+                "durationMs": 147.41869999998016,
+                "driverQueries": 25,
+                "responseBytes": 11554,
+                "heapDeltaBytes": 1961736,
+                "rssDeltaBytes": 57344
+              },
+              {
+                "durationMs": 121.1488000000245,
+                "driverQueries": 25,
+                "responseBytes": 11554,
+                "heapDeltaBytes": 1978808,
+                "rssDeltaBytes": 53248
+              },
+              {
+                "durationMs": 181.03690000000643,
+                "driverQueries": 25,
+                "responseBytes": 11554,
+                "heapDeltaBytes": 1977968,
+                "rssDeltaBytes": 40960
+              },
+              {
+                "durationMs": 232.60060000000522,
+                "driverQueries": 25,
+                "responseBytes": 11554,
+                "heapDeltaBytes": 2006312,
+                "rssDeltaBytes": 57344
+              }
+            ],
+            "durationMs": {
+              "n": 10,
+              "mean": 179.25813999999664,
+              "median": 184.40434999999707,
+              "min": 121.1488000000245,
+              "max": 232.60060000000522,
+              "p95": 232.60060000000522
+            },
+            "driverQueries": {
+              "n": 10,
+              "mean": 25,
+              "median": 25,
+              "min": 25,
+              "max": 25,
+              "p95": 25
+            },
+            "responseBytes": {
+              "n": 10,
+              "mean": 11554,
+              "median": 11554,
+              "min": 11554,
+              "max": 11554,
+              "p95": 11554
+            }
+          },
+          {
+            "report": "annual",
+            "format": "pdf",
+            "samples": [
+              {
+                "durationMs": 1975.8775999999489,
+                "driverQueries": 30,
+                "responseBytes": 24285,
+                "heapDeltaBytes": -30803000,
+                "rssDeltaBytes": -438272
+              },
+              {
+                "durationMs": 2363.691999999981,
+                "driverQueries": 30,
+                "responseBytes": 24294,
+                "heapDeltaBytes": 25955816,
+                "rssDeltaBytes": 651264
+              },
+              {
+                "durationMs": 2778.6118000000133,
+                "driverQueries": 30,
+                "responseBytes": 24271,
+                "heapDeltaBytes": -15293168,
+                "rssDeltaBytes": -1536000
+              },
+              {
+                "durationMs": 2352.4107000000076,
+                "driverQueries": 30,
+                "responseBytes": 24302,
+                "heapDeltaBytes": 25382800,
+                "rssDeltaBytes": 606208
+              },
+              {
+                "durationMs": 2428.565899999987,
+                "driverQueries": 30,
+                "responseBytes": 24283,
+                "heapDeltaBytes": -38382584,
+                "rssDeltaBytes": 376832
+              },
+              {
+                "durationMs": 2358.975600000005,
+                "driverQueries": 30,
+                "responseBytes": 24288,
+                "heapDeltaBytes": 25157040,
+                "rssDeltaBytes": 294912
+              },
+              {
+                "durationMs": 2100.837899999984,
+                "driverQueries": 30,
+                "responseBytes": 24305,
+                "heapDeltaBytes": -12426432,
+                "rssDeltaBytes": -823296
+              },
+              {
+                "durationMs": 2086.648199999996,
+                "driverQueries": 30,
+                "responseBytes": 24280,
+                "heapDeltaBytes": 25342264,
+                "rssDeltaBytes": 307200
+              },
+              {
+                "durationMs": 2279.7605999999796,
+                "driverQueries": 30,
+                "responseBytes": 24277,
+                "heapDeltaBytes": -37944760,
+                "rssDeltaBytes": 184320
+              },
+              {
+                "durationMs": 2098.966000000015,
+                "driverQueries": 30,
+                "responseBytes": 24297,
+                "heapDeltaBytes": 25169872,
+                "rssDeltaBytes": 536576
+              }
+            ],
+            "durationMs": {
+              "n": 10,
+              "mean": 2282.4346299999916,
+              "median": 2316.0856499999936,
+              "min": 1975.8775999999489,
+              "max": 2778.6118000000133,
+              "p95": 2778.6118000000133
+            },
+            "driverQueries": {
+              "n": 10,
+              "mean": 30,
+              "median": 30,
+              "min": 30,
+              "max": 30,
+              "p95": 30
+            },
+            "responseBytes": {
+              "n": 10,
+              "mean": 24288.2,
+              "median": 24286.5,
+              "min": 24271,
+              "max": 24305,
+              "p95": 24305
+            }
+          },
+          {
+            "report": "annual",
+            "format": "xlsx",
+            "samples": [
+              {
+                "durationMs": 195.1547000000137,
+                "driverQueries": 30,
+                "responseBytes": 5953,
+                "heapDeltaBytes": -33804456,
+                "rssDeltaBytes": -4505600
+              },
+              {
+                "durationMs": 194.94069999997737,
+                "driverQueries": 30,
+                "responseBytes": 5953,
+                "heapDeltaBytes": 2768832,
+                "rssDeltaBytes": 98304
+              },
+              {
+                "durationMs": 178.57660000002943,
+                "driverQueries": 30,
+                "responseBytes": 5952,
+                "heapDeltaBytes": 2816160,
+                "rssDeltaBytes": 1122304
+              },
+              {
+                "durationMs": 194.66110000002664,
+                "driverQueries": 30,
+                "responseBytes": 5954,
+                "heapDeltaBytes": 2770336,
+                "rssDeltaBytes": 73728
+              },
+              {
+                "durationMs": 147.96450000000186,
+                "driverQueries": 30,
+                "responseBytes": 5953,
+                "heapDeltaBytes": 2763120,
+                "rssDeltaBytes": 126976
+              },
+              {
+                "durationMs": 189.45270000002347,
+                "driverQueries": 30,
+                "responseBytes": 5953,
+                "heapDeltaBytes": 2743392,
+                "rssDeltaBytes": 20480
+              },
+              {
+                "durationMs": 195.80300000001444,
+                "driverQueries": 30,
+                "responseBytes": 5953,
+                "heapDeltaBytes": 2744032,
+                "rssDeltaBytes": 163840
+              },
+              {
+                "durationMs": 204.34350000001723,
+                "driverQueries": 30,
+                "responseBytes": 5954,
+                "heapDeltaBytes": 2741320,
+                "rssDeltaBytes": 53248
+              },
+              {
+                "durationMs": 230.30369999998948,
+                "driverQueries": 30,
+                "responseBytes": 5955,
+                "heapDeltaBytes": 2763560,
+                "rssDeltaBytes": 176128
+              },
+              {
+                "durationMs": 202.6714000000502,
+                "driverQueries": 30,
+                "responseBytes": 5955,
+                "heapDeltaBytes": 2741224,
+                "rssDeltaBytes": 12288
+              }
+            ],
+            "durationMs": {
+              "n": 10,
+              "mean": 193.38719000001439,
+              "median": 195.04769999999553,
+              "min": 147.96450000000186,
+              "max": 230.30369999998948,
+              "p95": 230.30369999998948
+            },
+            "driverQueries": {
+              "n": 10,
+              "mean": 30,
+              "median": 30,
+              "min": 30,
+              "max": 30,
+              "p95": 30
+            },
+            "responseBytes": {
+              "n": 10,
+              "mean": 5953.5,
+              "median": 5953,
+              "min": 5952,
+              "max": 5955,
+              "p95": 5955
+            }
+          }
+        ],
+        "environment": "loopback synthetic PostgreSQL; handler in process",
+        "httpHop": false,
+        "coldStart": "NOT_MEASURED",
+        "calculationOnly": "NOT_MEASURED",
+        "memory": "process heap/RSS deltas; GC not controlled; not peak allocation",
+        "queryCount": "pg Client.query invocations including session and transaction control; SQL inside stored functions not counted",
+        "production": false
+      }
+    },
+    {
+      "scenario": "db02fresh",
+      "economicChecks": [
+        "real-period-A-45000-accrual-10000-offset-20000-pay-15000-canonical",
+        "real-period-B-Nov-close-25000-Dec-close-zero-expense-and-cash-separated",
+        "real-period-C-work-2000-spend1650-return350",
+        "real-period-D-partial-offset-open-advance4000",
+        "real-period-E-own-expense750-payment300-due450",
+        "real-period-F-four-independent-reversals-do-not-rewrite-November",
+        "real-period-G-paged-statement-opening-running-closing-before-display-filter",
+        "actual-pdf-server-export-matches-period-and-canonical-ledger",
+        "actual-xlsx-server-export-matches-period-and-canonical-ledger",
+        "actual-csv-server-export-matches-period-and-canonical-ledger",
+        "fresh-export-DENY-preserves-view-but-blocks-pdf-xlsx-csv"
+      ],
+      "operationMatrix": {
+        "status": "PASS",
+        "rows": [
+          {
+            "operation": "person-edit",
+            "permission": "employees.edit",
+            "allow": "HTTP 200",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "read does not require fresh step-up; profile uses real MFA"
+          },
+          {
+            "operation": "ACCRUE",
+            "permission": "payroll.accrue",
+            "allow": "canonical successful command observed",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "PASS"
+          },
+          {
+            "operation": "PAY",
+            "permission": "payroll.pay",
+            "allow": "canonical successful command observed",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "PASS"
+          },
+          {
+            "operation": "ADJUST_DOWN",
+            "permission": "payroll.adjust",
+            "allow": "canonical successful command observed",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "PASS"
+          },
+          {
+            "operation": "ADVANCE",
+            "permission": "employeeAdvance.issue",
+            "allow": "canonical successful command observed",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "PASS"
+          },
+          {
+            "operation": "OFFSET",
+            "permission": "employeeAdvance.offset",
+            "allow": "canonical successful command observed",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "PASS"
+          },
+          {
+            "operation": "ADVANCE_RETURN",
+            "permission": "employeeAdvance.return",
+            "allow": "canonical successful command observed",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "PASS"
+          },
+          {
+            "operation": "WORK",
+            "permission": "employeeWorkFund.issue",
+            "allow": "canonical successful command observed",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "PASS"
+          },
+          {
+            "operation": "SPEND",
+            "permission": "employeeWorkFund.expense",
+            "allow": "canonical successful command observed",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "PASS"
+          },
+          {
+            "operation": "WORK_RETURN",
+            "permission": "employeeWorkFund.return",
+            "allow": "canonical successful command observed",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "PASS"
+          },
+          {
+            "operation": "REIMBURSE",
+            "permission": "employeeReimbursement.create",
+            "allow": "canonical successful command observed",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "PASS"
+          },
+          {
+            "operation": "REIMBURSE_PAY",
+            "permission": "employeeReimbursement.pay",
+            "allow": "canonical successful command observed",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "PASS"
+          },
+          {
+            "operation": "BONUS",
+            "permission": "payroll.adjust",
+            "allow": "canonical successful command observed",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "PASS"
+          },
+          {
+            "operation": "OVERTIME",
+            "permission": "payroll.adjust",
+            "allow": "canonical successful command observed",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "PASS"
+          },
+          {
+            "operation": "REVERSE",
+            "permission": "payroll.reverse",
+            "allow": "canonical successful command observed",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "PASS"
+          },
+          {
+            "operation": "person-view",
+            "permission": "employees.view",
+            "allow": "HTTP 200",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "read does not require fresh step-up; profile uses real MFA"
+          },
+          {
+            "operation": "salary-history",
+            "permission": "employees.salary.view",
+            "allow": "HTTP 200",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "read does not require fresh step-up; profile uses real MFA"
+          },
+          {
+            "operation": "statement",
+            "permission": "employeeFinance.history.view",
+            "allow": "HTTP 200",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "read does not require fresh step-up; profile uses real MFA"
+          },
+          {
+            "operation": "report",
+            "permission": "employeeFinance.reports.view",
+            "allow": "HTTP 200",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "read does not require fresh step-up; profile uses real MFA"
+          },
+          {
+            "operation": "csv",
+            "permission": "employeeFinance.reports.export",
+            "allow": "HTTP 200",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "PASS"
+          },
+          {
+            "operation": "pdf",
+            "permission": "employeeFinance.reports.export",
+            "allow": "HTTP 200",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "PASS"
+          },
+          {
+            "operation": "xlsx",
+            "permission": "employeeFinance.reports.export",
+            "allow": "HTTP 200",
+            "deny": "PASS",
+            "postgresPermissionDeny": "PASS",
+            "scope": "PASS",
+            "revoke": "PASS",
+            "masterMfaRequired": "PASS",
+            "stepUp": "PASS"
+          }
+        ],
+        "sqlBoundary": "PostgreSQL permission/RLS checked separately; HTTP session and MFA are server responsibilities. No SQL MFA claim."
+      },
+      "securityChecks": [
+        "ten-real-auth-TOTP-profiles-with-OWN-ALLOW-DENY-scope-and-redacted-DTO",
+        "real-master-explicit-DENY-wins-over-ALLOW-in-API-and-RLS",
+        "combined-preparation-requires-advance-view-salary-only-statement-omits-unknown-classes",
+        "real-OWN-payment-on-fully-authorized-isolated-fund-remains-available",
+        "global-ALLOW-cannot-bypass-OWN-DENY-in-shared-fund-completeness",
+        "operation-matrix-ALLOW-DENY-scope-revoke-and-required-step-up",
+        "real-password-TOTP-renewal-after-rate-limited-profile-matrix",
+        "private-fund-write-oracle-denied-and-full-canonical-cash-overdraft-atomic",
+        "real-legacy-STAFF-credit-payment-allocation-and-party-statement-sensitive-chain",
+        "legacy-STAFF-preserved-but-hidden-from-expense-journal-posting-operation-fund-and-filter-differences",
+        "real-revoke-and-signout-reject-previous-report-session"
+      ],
+      "securityMatrix": [
+        {
+          "profile": "Master Admin",
+          "test": "salary-period-read",
+          "status": 200
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "salary-period-read",
+          "status": 404
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "physical-salary-event-RLS",
+          "status": 0
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "salary-period-read",
+          "status": 403
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "physical-salary-event-RLS",
+          "status": 0
+        },
+        {
+          "profile": "Satış",
+          "test": "salary-period-read",
+          "status": 403
+        },
+        {
+          "profile": "Satış",
+          "test": "physical-salary-event-RLS",
+          "status": 0
+        },
+        {
+          "profile": "Üretim",
+          "test": "salary-period-read",
+          "status": 403
+        },
+        {
+          "profile": "Üretim",
+          "test": "physical-salary-event-RLS",
+          "status": 0
+        },
+        {
+          "profile": "Açık DENY",
+          "test": "salary-period-read",
+          "status": 403
+        },
+        {
+          "profile": "Açık DENY",
+          "test": "physical-salary-event-RLS",
+          "status": 0
+        },
+        {
+          "profile": "Pasif üyelik",
+          "test": "salary-period-read",
+          "status": 403
+        },
+        {
+          "profile": "Pasif üyelik",
+          "test": "physical-salary-event-RLS",
+          "status": 0
+        },
+        {
+          "profile": "Başka firma",
+          "test": "salary-period-read",
+          "status": 403
+        },
+        {
+          "profile": "Başka firma",
+          "test": "physical-salary-event-RLS",
+          "status": 0
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "employee-DTO-no-salary-no-IBAN",
+          "status": 200
+        },
+        {
+          "profile": "Export yok",
+          "test": "pdf-deny-with-view-allow",
+          "status": 403
+        },
+        {
+          "profile": "Export yok",
+          "test": "xlsx-deny-with-view-allow",
+          "status": 403
+        },
+        {
+          "profile": "Export yok",
+          "test": "csv-deny-with-view-allow",
+          "status": 403
+        },
+        {
+          "profile": "OWN",
+          "test": "OWN-created-records-not-authuser-personnel-identity",
+          "status": 200
+        },
+        {
+          "profile": "OWN",
+          "test": "OWN-pdf-own-allow-other-deny",
+          "status": "PASS"
+        },
+        {
+          "profile": "OWN",
+          "test": "OWN-xlsx-own-allow-other-deny",
+          "status": "PASS"
+        },
+        {
+          "profile": "OWN",
+          "test": "OWN-csv-own-allow-other-deny",
+          "status": "PASS"
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "hidden-fund-write-1",
+          "status": 409
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "hidden-fund-write-999999",
+          "status": 409
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-physical-FinanceJournal",
+          "status": 0
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-physical-FinanceOperation",
+          "status": 0
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-physical-FinanceAllocation",
+          "status": 0
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-physical-FinanceFundMovement",
+          "status": 0
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-bootstrap-no-private-data",
+          "status": 200
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-people/employees-no-private-data",
+          "status": 403
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-summary-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-summary-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-daily-summary-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-daily-summary-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-funds-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-funds-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-cash-activity-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-cash-activity-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-history-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-history-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-expenses-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-expenses-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-office-expenses-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Genel muhasebe",
+          "test": "legacy-office-expenses-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-physical-FinanceJournal",
+          "status": 0
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-physical-FinanceOperation",
+          "status": 0
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-physical-FinanceAllocation",
+          "status": 0
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-physical-FinanceFundMovement",
+          "status": 0
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-bootstrap-no-private-data",
+          "status": 200
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-people/employees-no-private-data",
+          "status": 200
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-summary-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-summary-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-daily-summary-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-daily-summary-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-funds-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-funds-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-cash-activity-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-cash-activity-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-history-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-history-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-expenses-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-expenses-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-office-expenses-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Personel yöneticisi",
+          "test": "legacy-office-expenses-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-physical-FinanceJournal",
+          "status": 0
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-physical-FinanceOperation",
+          "status": 0
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-physical-FinanceAllocation",
+          "status": 0
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-physical-FinanceFundMovement",
+          "status": 0
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-bootstrap-no-private-data",
+          "status": 200
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-people/employees-no-private-data",
+          "status": 403
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-summary-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-summary-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-daily-summary-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-daily-summary-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-funds-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-funds-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-cash-activity-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-cash-activity-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-history-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-history-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-expenses-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-expenses-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-office-expenses-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Satış",
+          "test": "legacy-office-expenses-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-physical-FinanceJournal",
+          "status": 0
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-physical-FinanceOperation",
+          "status": 0
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-physical-FinanceAllocation",
+          "status": 0
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-physical-FinanceFundMovement",
+          "status": 0
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-bootstrap-no-private-data",
+          "status": 200
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-people/employees-no-private-data",
+          "status": 403
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-summary-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-summary-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-daily-summary-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-daily-summary-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-funds-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-funds-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-cash-activity-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-cash-activity-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-history-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-history-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-expenses-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-expenses-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-office-expenses-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "Üretim",
+          "test": "legacy-office-expenses-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-physical-FinanceJournal",
+          "status": 0
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-physical-FinanceOperation",
+          "status": 0
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-physical-FinanceAllocation",
+          "status": 0
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-physical-FinanceFundMovement",
+          "status": 0
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-bootstrap-no-private-data",
+          "status": 200
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-people/employees-no-private-data",
+          "status": 200
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-summary-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-summary-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-daily-summary-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-daily-summary-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-funds-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-funds-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-cash-activity-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-cash-activity-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-history-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-history-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-expenses-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-expenses-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-office-expenses-2026-11-24",
+          "status": 403
+        },
+        {
+          "profile": "OWN",
+          "test": "legacy-office-expenses-2026-11-30",
+          "status": 403
+        },
+        {
+          "profile": "Export yok",
+          "test": "legacy-physical-FinanceJournal",
+          "status": 1
+        },
+        {
+          "profile": "Export yok",
+          "test": "legacy-physical-FinanceOperation",
+          "status": 1
+        },
+        {
+          "profile": "Export yok",
+          "test": "legacy-physical-FinanceAllocation",
+          "status": 0
+        },
+        {
+          "profile": "Export yok",
+          "test": "legacy-physical-FinanceFundMovement",
+          "status": 1
+        }
+      ],
+      "roleCatalog": {
+        "role": {
+          "rolcanlogin": false,
+          "rolsuper": false,
+          "rolbypassrls": false,
+          "rolcreatedb": false,
+          "rolcreaterole": false
+        },
+        "membership": {
+          "runtime_member": false,
+          "migration_member": false
+        },
+        "grants": [
+          {
+            "table_name": "RolePermission",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "Membership",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "FinancePosting",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "RoleAssignment",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "PermissionScope",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "UserPermissionOverride",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "FinanceJournal",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "FinanceFundMovement",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "FinanceAccountAccess",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "FinanceAccount",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "FinanceOperation",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "FinanceAllocation",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "EmployeeSalaryHistory",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "EmployeeDepartment",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "Employee",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "ExpenseCategory",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "ExpenseInvoice",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "FinanceExpense",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "EmployeeFinanceEvent",
+            "privilege_type": "SELECT"
+          },
+          {
+            "table_name": "EmployeeFinanceAccount",
+            "privilege_type": "SELECT"
+          }
+        ]
+      },
+      "performance": {
+        "status": "PASS",
+        "results": [
+          {
+            "report": "periods",
+            "format": "json",
+            "samples": [
+              {
+                "durationMs": 200.3003000000026,
+                "driverQueries": 25,
+                "responseBytes": 5405,
+                "heapDeltaBytes": 1890336,
+                "rssDeltaBytes": 4096
+              },
+              {
+                "durationMs": 204.59700000006706,
+                "driverQueries": 25,
+                "responseBytes": 5405,
+                "heapDeltaBytes": 1879912,
+                "rssDeltaBytes": 0
+              },
+              {
+                "durationMs": 191.67149999993853,
+                "driverQueries": 25,
+                "responseBytes": 5405,
+                "heapDeltaBytes": 1882208,
+                "rssDeltaBytes": 4096
+              },
+              {
+                "durationMs": 186.9277000000002,
+                "driverQueries": 25,
+                "responseBytes": 5405,
+                "heapDeltaBytes": 1880720,
+                "rssDeltaBytes": 4096
+              },
+              {
+                "durationMs": 187.18900000001304,
+                "driverQueries": 25,
+                "responseBytes": 5405,
+                "heapDeltaBytes": 1877896,
+                "rssDeltaBytes": 0
+              },
+              {
+                "durationMs": 153.37239999999292,
+                "driverQueries": 25,
+                "responseBytes": 5405,
+                "heapDeltaBytes": 1876328,
+                "rssDeltaBytes": 8192
+              },
+              {
+                "durationMs": 168.2992999999551,
+                "driverQueries": 25,
+                "responseBytes": 5405,
+                "heapDeltaBytes": 1877184,
+                "rssDeltaBytes": 0
+              },
+              {
+                "durationMs": 190.1809999999823,
+                "driverQueries": 25,
+                "responseBytes": 5405,
+                "heapDeltaBytes": 1879872,
+                "rssDeltaBytes": 0
+              },
+              {
+                "durationMs": 186.3570999999065,
+                "driverQueries": 25,
+                "responseBytes": 5405,
+                "heapDeltaBytes": 1886136,
+                "rssDeltaBytes": 4096
+              },
+              {
+                "durationMs": 157.3862000000663,
+                "driverQueries": 25,
+                "responseBytes": 5405,
+                "heapDeltaBytes": 1875760,
+                "rssDeltaBytes": 4096
+              }
+            ],
+            "durationMs": {
+              "n": 10,
+              "mean": 182.62814999999244,
+              "median": 187.0583500000066,
+              "min": 153.37239999999292,
+              "max": 204.59700000006706,
+              "p95": 204.59700000006706
+            },
+            "driverQueries": {
+              "n": 10,
+              "mean": 25,
+              "median": 25,
+              "min": 25,
+              "max": 25,
+              "p95": 25
+            },
+            "responseBytes": {
+              "n": 10,
+              "mean": 5405,
+              "median": 5405,
+              "min": 5405,
+              "max": 5405,
+              "p95": 5405
+            }
+          },
+          {
+            "report": "periods",
+            "format": "pdf",
+            "samples": [
+              {
+                "durationMs": 1215.4945999999763,
+                "driverQueries": 30,
+                "responseBytes": 16967,
+                "heapDeltaBytes": -990168,
+                "rssDeltaBytes": 10997760
+              },
+              {
+                "durationMs": 1120.0707000000402,
+                "driverQueries": 30,
+                "responseBytes": 16980,
+                "heapDeltaBytes": -13039808,
+                "rssDeltaBytes": 3018752
+              },
+              {
+                "durationMs": 1210.7056999999331,
+                "driverQueries": 30,
+                "responseBytes": 16970,
+                "heapDeltaBytes": 53313528,
+                "rssDeltaBytes": 2199552
+              },
+              {
+                "durationMs": 1333.1256000000285,
+                "driverQueries": 30,
+                "responseBytes": 16989,
+                "heapDeltaBytes": -410816,
+                "rssDeltaBytes": 1863680
+              },
+              {
+                "durationMs": 1514.311400000006,
+                "driverQueries": 30,
+                "responseBytes": 16973,
+                "heapDeltaBytes": -12956760,
+                "rssDeltaBytes": 2691072
+              },
+              {
+                "durationMs": 1483.7584000000497,
+                "driverQueries": 30,
+                "responseBytes": 16977,
+                "heapDeltaBytes": -22843824,
+                "rssDeltaBytes": -2027520
+              },
+              {
+                "durationMs": 1609.371999999974,
+                "driverQueries": 30,
+                "responseBytes": 16983,
+                "heapDeltaBytes": -13016768,
+                "rssDeltaBytes": 573440
+              },
+              {
+                "durationMs": 1451.1871000000974,
+                "driverQueries": 30,
+                "responseBytes": 16977,
+                "heapDeltaBytes": -13122832,
+                "rssDeltaBytes": 397312
+              },
+              {
+                "durationMs": 1534.9956999999704,
+                "driverQueries": 30,
+                "responseBytes": 16983,
+                "heapDeltaBytes": -13384416,
+                "rssDeltaBytes": 729088
+              },
+              {
+                "durationMs": 1355.4803000000538,
+                "driverQueries": 30,
+                "responseBytes": 16982,
+                "heapDeltaBytes": 53311992,
+                "rssDeltaBytes": 28672
+              }
+            ],
+            "durationMs": {
+              "n": 10,
+              "mean": 1382.850150000013,
+              "median": 1403.3337000000756,
+              "min": 1120.0707000000402,
+              "max": 1609.371999999974,
+              "p95": 1609.371999999974
+            },
+            "driverQueries": {
+              "n": 10,
+              "mean": 30,
+              "median": 30,
+              "min": 30,
+              "max": 30,
+              "p95": 30
+            },
+            "responseBytes": {
+              "n": 10,
+              "mean": 16978.1,
+              "median": 16978.5,
+              "min": 16967,
+              "max": 16989,
+              "p95": 16989
+            }
+          },
+          {
+            "report": "periods",
+            "format": "xlsx",
+            "samples": [
+              {
+                "durationMs": 195.96810000005644,
+                "driverQueries": 30,
+                "responseBytes": 4393,
+                "heapDeltaBytes": -63815576,
+                "rssDeltaBytes": 53248
+              },
+              {
+                "durationMs": 180.34310000005644,
+                "driverQueries": 30,
+                "responseBytes": 4392,
+                "heapDeltaBytes": 2373472,
+                "rssDeltaBytes": 32768
+              },
+              {
+                "durationMs": 168.6979000000283,
+                "driverQueries": 30,
+                "responseBytes": 4393,
+                "heapDeltaBytes": 2345384,
+                "rssDeltaBytes": 16384
+              },
+              {
+                "durationMs": 176.71329999994487,
+                "driverQueries": 30,
+                "responseBytes": 4392,
+                "heapDeltaBytes": 2338712,
+                "rssDeltaBytes": 12288
+              },
+              {
+                "durationMs": 169.97130000009201,
+                "driverQueries": 30,
+                "responseBytes": 4392,
+                "heapDeltaBytes": 2331840,
+                "rssDeltaBytes": 45056
+              },
+              {
+                "durationMs": 202.38789999997243,
+                "driverQueries": 30,
+                "responseBytes": 4393,
+                "heapDeltaBytes": 2334560,
+                "rssDeltaBytes": 12288
+              },
+              {
+                "durationMs": 187.7583000001032,
+                "driverQueries": 30,
+                "responseBytes": 4392,
+                "heapDeltaBytes": 2343088,
+                "rssDeltaBytes": 77824
+              },
+              {
+                "durationMs": 158.59779999998864,
+                "driverQueries": 30,
+                "responseBytes": 4392,
+                "heapDeltaBytes": 2332400,
+                "rssDeltaBytes": 16384
+              },
+              {
+                "durationMs": 135.5119999999879,
+                "driverQueries": 30,
+                "responseBytes": 4393,
+                "heapDeltaBytes": 2333704,
+                "rssDeltaBytes": 69632
+              },
+              {
+                "durationMs": 134.66320000006817,
+                "driverQueries": 30,
+                "responseBytes": 4392,
+                "heapDeltaBytes": 2331784,
+                "rssDeltaBytes": 24576
+              }
+            ],
+            "durationMs": {
+              "n": 10,
+              "mean": 171.06129000002983,
+              "median": 173.34230000001844,
+              "min": 134.66320000006817,
+              "max": 202.38789999997243,
+              "p95": 202.38789999997243
+            },
+            "driverQueries": {
+              "n": 10,
+              "mean": 30,
+              "median": 30,
+              "min": 30,
+              "max": 30,
+              "p95": 30
+            },
+            "responseBytes": {
+              "n": 10,
+              "mean": 4392.4,
+              "median": 4392,
+              "min": 4392,
+              "max": 4393,
+              "p95": 4393
+            }
+          },
+          {
+            "report": "statement",
+            "format": "json",
+            "samples": [
+              {
+                "durationMs": 130.97560000000522,
+                "driverQueries": 25,
+                "responseBytes": 15274,
+                "heapDeltaBytes": 1918440,
+                "rssDeltaBytes": 110592
+              },
+              {
+                "durationMs": 169.45549999992363,
+                "driverQueries": 25,
+                "responseBytes": 15274,
+                "heapDeltaBytes": 1906472,
+                "rssDeltaBytes": 65536
+              },
+              {
+                "durationMs": 144.1687999999849,
+                "driverQueries": 25,
+                "responseBytes": 15274,
+                "heapDeltaBytes": 1915368,
+                "rssDeltaBytes": 77824
+              },
+              {
+                "durationMs": 160.13829999999143,
+                "driverQueries": 25,
+                "responseBytes": 15274,
+                "heapDeltaBytes": 1906008,
+                "rssDeltaBytes": 86016
+              },
+              {
+                "durationMs": 123.42429999995511,
+                "driverQueries": 25,
+                "responseBytes": 15274,
+                "heapDeltaBytes": 1907456,
+                "rssDeltaBytes": 143360
+              },
+              {
+                "durationMs": 133.2897000000812,
+                "driverQueries": 25,
+                "responseBytes": 15274,
+                "heapDeltaBytes": 1905640,
+                "rssDeltaBytes": 61440
+              },
+              {
+                "durationMs": 138.95860000001267,
+                "driverQueries": 25,
+                "responseBytes": 15274,
+                "heapDeltaBytes": 1913920,
+                "rssDeltaBytes": 73728
+              },
+              {
+                "durationMs": 138.46019999997225,
+                "driverQueries": 25,
+                "responseBytes": 15274,
+                "heapDeltaBytes": 1935224,
+                "rssDeltaBytes": 131072
+              },
+              {
+                "durationMs": 144.96929999999702,
+                "driverQueries": 25,
+                "responseBytes": 15274,
+                "heapDeltaBytes": 1905872,
+                "rssDeltaBytes": 61440
+              },
+              {
+                "durationMs": 168.858499999973,
+                "driverQueries": 25,
+                "responseBytes": 15274,
+                "heapDeltaBytes": 1906432,
+                "rssDeltaBytes": 53248
+              }
+            ],
+            "durationMs": {
+              "n": 10,
+              "mean": 145.26987999998966,
+              "median": 141.5636999999988,
+              "min": 123.42429999995511,
+              "max": 169.45549999992363,
+              "p95": 169.45549999992363
+            },
+            "driverQueries": {
+              "n": 10,
+              "mean": 25,
+              "median": 25,
+              "min": 25,
+              "max": 25,
+              "p95": 25
+            },
+            "responseBytes": {
+              "n": 10,
+              "mean": 15274,
+              "median": 15274,
+              "min": 15274,
+              "max": 15274,
+              "p95": 15274
+            }
+          },
+          {
+            "report": "statement",
+            "format": "pdf",
+            "samples": [
+              {
+                "durationMs": 1326.7839000000386,
+                "driverQueries": 30,
+                "responseBytes": 18452,
+                "heapDeltaBytes": -6206720,
+                "rssDeltaBytes": 28672
+              },
+              {
+                "durationMs": 1216.0884000000078,
+                "driverQueries": 30,
+                "responseBytes": 18453,
+                "heapDeltaBytes": -16512080,
+                "rssDeltaBytes": 172032
+              },
+              {
+                "durationMs": 1379.9407000000356,
+                "driverQueries": 30,
+                "responseBytes": 18457,
+                "heapDeltaBytes": -3565680,
+                "rssDeltaBytes": 122880
+              },
+              {
+                "durationMs": 1341.6754000000656,
+                "driverQueries": 30,
+                "responseBytes": 18470,
+                "heapDeltaBytes": 33197792,
+                "rssDeltaBytes": 24576
+              },
+              {
+                "durationMs": 1137.7027000000235,
+                "driverQueries": 30,
+                "responseBytes": 18439,
+                "heapDeltaBytes": -16560216,
+                "rssDeltaBytes": 356352
+              },
+              {
+                "durationMs": 1184.8133999999845,
+                "driverQueries": 30,
+                "responseBytes": 18463,
+                "heapDeltaBytes": -16664672,
+                "rssDeltaBytes": 540672
+              },
+              {
+                "durationMs": 1103.345399999991,
+                "driverQueries": 30,
+                "responseBytes": 18450,
+                "heapDeltaBytes": -3355752,
+                "rssDeltaBytes": 4096
+              },
+              {
+                "durationMs": 1009.4531000000425,
+                "driverQueries": 30,
+                "responseBytes": 18449,
+                "heapDeltaBytes": 50309328,
+                "rssDeltaBytes": 4096
+              },
+              {
+                "durationMs": 1163.231700000004,
+                "driverQueries": 30,
+                "responseBytes": 18446,
+                "heapDeltaBytes": -13837336,
+                "rssDeltaBytes": -4554752
+              },
+              {
+                "durationMs": 1119.7883999999613,
+                "driverQueries": 30,
+                "responseBytes": 18459,
+                "heapDeltaBytes": -16638040,
+                "rssDeltaBytes": 872448
+              }
+            ],
+            "durationMs": {
+              "n": 10,
+              "mean": 1198.2823100000155,
+              "median": 1174.0225499999942,
+              "min": 1009.4531000000425,
+              "max": 1379.9407000000356,
+              "p95": 1379.9407000000356
+            },
+            "driverQueries": {
+              "n": 10,
+              "mean": 30,
+              "median": 30,
+              "min": 30,
+              "max": 30,
+              "p95": 30
+            },
+            "responseBytes": {
+              "n": 10,
+              "mean": 18453.8,
+              "median": 18452.5,
+              "min": 18439,
+              "max": 18470,
+              "p95": 18470
+            }
+          },
+          {
+            "report": "statement",
+            "format": "xlsx",
+            "samples": [
+              {
+                "durationMs": 206.34699999995064,
+                "driverQueries": 30,
+                "responseBytes": 4824,
+                "heapDeltaBytes": 2456040,
+                "rssDeltaBytes": 221184
+              },
+              {
+                "durationMs": 168.27679999999236,
+                "driverQueries": 30,
+                "responseBytes": 4824,
+                "heapDeltaBytes": 2434192,
+                "rssDeltaBytes": 4096
+              },
+              {
+                "durationMs": 179.0219999999972,
+                "driverQueries": 30,
+                "responseBytes": 4823,
+                "heapDeltaBytes": 2442368,
+                "rssDeltaBytes": 4096
+              },
+              {
+                "durationMs": 174.90000000002328,
+                "driverQueries": 30,
+                "responseBytes": 4824,
+                "heapDeltaBytes": 2434720,
+                "rssDeltaBytes": 73728
+              },
+              {
+                "durationMs": 201.34320000000298,
+                "driverQueries": 30,
+                "responseBytes": 4824,
+                "heapDeltaBytes": 2435928,
+                "rssDeltaBytes": 159744
+              },
+              {
+                "durationMs": 180.22979999997187,
+                "driverQueries": 30,
+                "responseBytes": 4823,
+                "heapDeltaBytes": 2440240,
+                "rssDeltaBytes": 229376
+              },
+              {
+                "durationMs": 182.85409999999683,
+                "driverQueries": 30,
+                "responseBytes": 4824,
+                "heapDeltaBytes": 2434488,
+                "rssDeltaBytes": 8192
+              },
+              {
+                "durationMs": 203.29280000005383,
+                "driverQueries": 30,
+                "responseBytes": 4824,
+                "heapDeltaBytes": 2442608,
+                "rssDeltaBytes": 315392
+              },
+              {
+                "durationMs": 145.752000000095,
+                "driverQueries": 30,
+                "responseBytes": 4824,
+                "heapDeltaBytes": 2442944,
+                "rssDeltaBytes": 28672
+              },
+              {
+                "durationMs": 154.89919999998529,
+                "driverQueries": 30,
+                "responseBytes": 4824,
+                "heapDeltaBytes": 2438552,
+                "rssDeltaBytes": 294912
+              }
+            ],
+            "durationMs": {
+              "n": 10,
+              "mean": 179.69169000000693,
+              "median": 179.62589999998454,
+              "min": 145.752000000095,
+              "max": 206.34699999995064,
+              "p95": 206.34699999995064
+            },
+            "driverQueries": {
+              "n": 10,
+              "mean": 30,
+              "median": 30,
+              "min": 30,
+              "max": 30,
+              "p95": 30
+            },
+            "responseBytes": {
+              "n": 10,
+              "mean": 4823.8,
+              "median": 4824,
+              "min": 4823,
+              "max": 4824,
+              "p95": 4824
+            }
+          },
+          {
+            "report": "annual",
+            "format": "json",
+            "samples": [
+              {
+                "durationMs": 157.16260000003967,
+                "driverQueries": 25,
+                "responseBytes": 11554,
+                "heapDeltaBytes": 1971320,
+                "rssDeltaBytes": 417792
+              },
+              {
+                "durationMs": 136.65810000000056,
+                "driverQueries": 25,
+                "responseBytes": 11554,
+                "heapDeltaBytes": -47904760,
+                "rssDeltaBytes": -4337664
+              },
+              {
+                "durationMs": 158.61679999995977,
+                "driverQueries": 25,
+                "responseBytes": 11554,
+                "heapDeltaBytes": 1929056,
+                "rssDeltaBytes": 114688
+              },
+              {
+                "durationMs": 180.47869999997783,
+                "driverQueries": 25,
+                "responseBytes": 11554,
+                "heapDeltaBytes": 1925744,
+                "rssDeltaBytes": 45056
+              },
+              {
+                "durationMs": 157.01130000001285,
+                "driverQueries": 25,
+                "responseBytes": 11554,
+                "heapDeltaBytes": 1925720,
+                "rssDeltaBytes": 36864
+              },
+              {
+                "durationMs": 175.49990000005346,
+                "driverQueries": 25,
+                "responseBytes": 11554,
+                "heapDeltaBytes": 1924192,
+                "rssDeltaBytes": 40960
+              },
+              {
+                "durationMs": 174.17460000002757,
+                "driverQueries": 25,
+                "responseBytes": 11554,
+                "heapDeltaBytes": 1928368,
+                "rssDeltaBytes": 36864
+              },
+              {
+                "durationMs": 192.5792000000365,
+                "driverQueries": 25,
+                "responseBytes": 11554,
+                "heapDeltaBytes": 1924768,
+                "rssDeltaBytes": 131072
+              },
+              {
+                "durationMs": 165.83980000007432,
+                "driverQueries": 25,
+                "responseBytes": 11554,
+                "heapDeltaBytes": 1930328,
+                "rssDeltaBytes": 245760
+              },
+              {
+                "durationMs": 154.47280000010505,
+                "driverQueries": 25,
+                "responseBytes": 11554,
+                "heapDeltaBytes": 1925256,
+                "rssDeltaBytes": 36864
+              }
+            ],
+            "durationMs": {
+              "n": 10,
+              "mean": 165.24938000002876,
+              "median": 162.22830000001704,
+              "min": 136.65810000000056,
+              "max": 192.5792000000365,
+              "p95": 192.5792000000365
+            },
+            "driverQueries": {
+              "n": 10,
+              "mean": 25,
+              "median": 25,
+              "min": 25,
+              "max": 25,
+              "p95": 25
+            },
+            "responseBytes": {
+              "n": 10,
+              "mean": 11554,
+              "median": 11554,
+              "min": 11554,
+              "max": 11554,
+              "p95": 11554
+            }
+          },
+          {
+            "report": "annual",
+            "format": "pdf",
+            "samples": [
+              {
+                "durationMs": 2208.298700000043,
+                "driverQueries": 30,
+                "responseBytes": 24279,
+                "heapDeltaBytes": 45041784,
+                "rssDeltaBytes": 3506176
+              },
+              {
+                "durationMs": 2271.003500000108,
+                "driverQueries": 30,
+                "responseBytes": 24271,
+                "heapDeltaBytes": -31004008,
+                "rssDeltaBytes": 1744896
+              },
+              {
+                "durationMs": 2438.936999999918,
+                "driverQueries": 30,
+                "responseBytes": 24271,
+                "heapDeltaBytes": -28176608,
+                "rssDeltaBytes": 872448
+              },
+              {
+                "durationMs": 2414.2057000000495,
+                "driverQueries": 30,
+                "responseBytes": 24293,
+                "heapDeltaBytes": 37526752,
+                "rssDeltaBytes": 139264
+              },
+              {
+                "durationMs": 3108.950899999938,
+                "driverQueries": 30,
+                "responseBytes": 24284,
+                "heapDeltaBytes": -29035776,
+                "rssDeltaBytes": 860160
+              },
+              {
+                "durationMs": 2818.357500000042,
+                "driverQueries": 30,
+                "responseBytes": 24266,
+                "heapDeltaBytes": 16187368,
+                "rssDeltaBytes": -5840896
+              },
+              {
+                "durationMs": 2833.1326000000117,
+                "driverQueries": 30,
+                "responseBytes": 24263,
+                "heapDeltaBytes": -28514072,
+                "rssDeltaBytes": 958464
+              },
+              {
+                "durationMs": 2746.6898999999976,
+                "driverQueries": 30,
+                "responseBytes": 24273,
+                "heapDeltaBytes": 37556088,
+                "rssDeltaBytes": 589824
+              },
+              {
+                "durationMs": 2264.562799999956,
+                "driverQueries": 30,
+                "responseBytes": 24287,
+                "heapDeltaBytes": -29316632,
+                "rssDeltaBytes": 143360
+              },
+              {
+                "durationMs": 2207.820799999987,
+                "driverQueries": 30,
+                "responseBytes": 24276,
+                "heapDeltaBytes": 19642808,
+                "rssDeltaBytes": -1720320
+              }
+            ],
+            "durationMs": {
+              "n": 10,
+              "mean": 2531.195940000005,
+              "median": 2426.571349999984,
+              "min": 2207.820799999987,
+              "max": 3108.950899999938,
+              "p95": 3108.950899999938
+            },
+            "driverQueries": {
+              "n": 10,
+              "mean": 30,
+              "median": 30,
+              "min": 30,
+              "max": 30,
+              "p95": 30
+            },
+            "responseBytes": {
+              "n": 10,
+              "mean": 24276.3,
+              "median": 24274.5,
+              "min": 24263,
+              "max": 24293,
+              "p95": 24293
+            }
+          },
+          {
+            "report": "annual",
+            "format": "xlsx",
+            "samples": [
+              {
+                "durationMs": 196.4096000000136,
+                "driverQueries": 30,
+                "responseBytes": 5953,
+                "heapDeltaBytes": 2715080,
+                "rssDeltaBytes": 405504
+              },
+              {
+                "durationMs": 215.87780000001658,
+                "driverQueries": 30,
+                "responseBytes": 5953,
+                "heapDeltaBytes": 2702688,
+                "rssDeltaBytes": 12288
+              },
+              {
+                "durationMs": 232.34860000002664,
+                "driverQueries": 30,
+                "responseBytes": 5952,
+                "heapDeltaBytes": 2695584,
+                "rssDeltaBytes": 77824
+              },
+              {
+                "durationMs": 224.68080000008922,
+                "driverQueries": 30,
+                "responseBytes": 5953,
+                "heapDeltaBytes": 2690256,
+                "rssDeltaBytes": 98304
+              },
+              {
+                "durationMs": 211.72450000001118,
+                "driverQueries": 30,
+                "responseBytes": 5953,
+                "heapDeltaBytes": 2695840,
+                "rssDeltaBytes": 344064
+              },
+              {
+                "durationMs": 225.7770999999484,
+                "driverQueries": 30,
+                "responseBytes": 5952,
+                "heapDeltaBytes": 2690576,
+                "rssDeltaBytes": 180224
+              },
+              {
+                "durationMs": 235.12489999993704,
+                "driverQueries": 30,
+                "responseBytes": 5953,
+                "heapDeltaBytes": 2698984,
+                "rssDeltaBytes": 126976
+              },
+              {
+                "durationMs": 189.9277000000002,
+                "driverQueries": 30,
+                "responseBytes": 5954,
+                "heapDeltaBytes": 2693336,
+                "rssDeltaBytes": 385024
+              },
+              {
+                "durationMs": 193.9772000000812,
+                "driverQueries": 30,
+                "responseBytes": 5952,
+                "heapDeltaBytes": -48315848,
+                "rssDeltaBytes": 4096
+              },
+              {
+                "durationMs": 216.1698000000324,
+                "driverQueries": 30,
+                "responseBytes": 5954,
+                "heapDeltaBytes": 2687464,
+                "rssDeltaBytes": 0
+              }
+            ],
+            "durationMs": {
+              "n": 10,
+              "mean": 214.20180000001565,
+              "median": 216.0238000000245,
+              "min": 189.9277000000002,
+              "max": 235.12489999993704,
+              "p95": 235.12489999993704
+            },
+            "driverQueries": {
+              "n": 10,
+              "mean": 30,
+              "median": 30,
+              "min": 30,
+              "max": 30,
+              "p95": 30
+            },
+            "responseBytes": {
+              "n": 10,
+              "mean": 5952.9,
+              "median": 5953,
+              "min": 5952,
+              "max": 5954,
+              "p95": 5954
+            }
+          }
+        ],
+        "environment": "loopback synthetic PostgreSQL; handler in process",
+        "httpHop": false,
+        "coldStart": "NOT_MEASURED",
+        "calculationOnly": "NOT_MEASURED",
+        "memory": "process heap/RSS deltas; GC not controlled; not peak allocation",
+        "queryCount": "pg Client.query invocations including session and transaction control; SQL inside stored functions not counted",
+        "production": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "date": "2026-11-27T19:22:28.464Z",
+  "status": "PASS_LOCAL_ONLY",
+  "tests": {
+    "files": 53,
+    "total": 397,
+    "passed": 397,
+    "failed": 0
+  },
+  "commands": {
+    "tsc": {
+      "code": 0,
+      "signal": null,
+      "environmentFilesCopied": 0,
+      "remoteEnvironmentVariablesPassed": 0,
+      "externalNetworkBlocked": true
+    },
+    "lint": {
+      "code": 0,
+      "signal": null,
+      "environmentFilesCopied": 0,
+      "remoteEnvironmentVariablesPassed": 0,
+      "externalNetworkBlocked": true
+    },
+    "test": {
+      "code": 0,
+      "signal": null,
+      "environmentFilesCopied": 0,
+      "remoteEnvironmentVariablesPassed": 0,
+      "externalNetworkBlocked": true
+    },
+    "build": {
+      "code": 0,
+      "signal": null,
+      "environmentFilesCopied": 0,
+      "remoteEnvironmentVariablesPassed": 0,
+      "externalNetworkBlocked": true
+    }
+  },
+  "postgres": [
+    {
+      "scenario": "db02",
+      "status": "PASS",
+      "checks": 191,
+      "uniqueChecks": 153,
+      "migrations": 20,
+      "stopped": true
+    },
+    {
+      "scenario": "db02fresh",
+      "status": "PASS",
+      "checks": 166,
+      "uniqueChecks": 128,
+      "migrations": 20,
+      "stopped": true
+    }
+  ],
+  "legacyPostgres": [
+    {
+      "scenario": "fresh",
+      "status": "PASS",
+      "checks": 27,
+      "stopped": true
+    },
+    {
+      "scenario": "from15",
+      "status": "PASS",
+      "checks": 27,
+      "stopped": true
+    },
+    {
+      "scenario": "from16",
+      "status": "PASS",
+      "checks": 27,
+      "stopped": true
+    },
+    {
+      "scenario": "repeat17",
+      "status": "PASS",
+      "checks": 27,
+      "stopped": true
+    }
+  ],
+  "reentry": {
+    "status": "PASS",
+    "checks": 62,
+    "stopped": true
+  },
+  "chrome": {
+    "status": "PASS",
+    "checks": 25,
+    "cases": 16,
+    "pageErrors": []
+  },
+  "migrations": [
+    {
+      "path": "prisma/migrations/202610160001_foundation/migration.sql",
+      "sha256": "8aee85371a154958570ba41ae9a4da7eefc6b54790c74e36af88a4a6a356af23",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202610160002_scope_security/migration.sql",
+      "sha256": "94d2742fdd32026bf430185366795498ad20351ff937566f0c50f08713ee7d86",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202610160003_auth_identity/migration.sql",
+      "sha256": "5280b80d14245e06f42df12d8dad0f5989f3b3e009c32172c617808ac8db7649",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202610160004_auth_mfa/migration.sql",
+      "sha256": "96a7e660105b3ff8f897e0894d6eb8ceea3ee7152a4747c04cd1cbf449020644",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202610160005_authorization/migration.sql",
+      "sha256": "27bfae7c1ba1622774e57d4fe226893f46089b5c68bef3e8779fe2c7c7ed899a",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202610160006_invitation/migration.sql",
+      "sha256": "800cafc67b3b22d52428bbb7081fd709cd52b86c04e50c36b0621b89e5585506",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202610160007_resource_policy/migration.sql",
+      "sha256": "b0154ad979dd5a3ba077dbfa65379fee95eb420283b59166c2c52ca0a986bd86",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202610160008_company_metadata/migration.sql",
+      "sha256": "db552670276d5e5d5b7ed37a78cc618bac9a79d8dc3e5d72cabe239dd4e7d36a",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202610160009_last_login/migration.sql",
+      "sha256": "f068d522fb5f8c7472294fd804c24952b3ab7704cd2c3d689587a2767cd51752",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202610170010_auth_mail/migration.sql",
+      "sha256": "662eb41d02e3b3d6707facb83a7d5c8209e7c7679cce236579278f1f791496a7",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202610170011_cloud_business/migration.sql",
+      "sha256": "d50442a98f4bc6dfce20f9daecced81755bb950bfc702bda60f148d2170c378c",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202610170012_cloud_catalog_controls/migration.sql",
+      "sha256": "ee460b6466adbae8755b64840af36de3eb4d52756947ce6e6153fb2a791e2e2e",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202610170013_sale_line_sealing/migration.sql",
+      "sha256": "91ab80f3b4b879007808377e6a43a477495426685d0f8c364384a2e370711085",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202610190014_supplier_catalog/migration.sql",
+      "sha256": "0950d8de6cc51930492491a91b1756c7cafb65c6ff05c4ee9310fd99cdfde1da",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202610200015_purchase_orders/migration.sql",
+      "sha256": "181a783a6b63b21016e789d4201781829063397d906b19ba7018a15735b1614a",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202610210016_goods_receipts/migration.sql",
+      "sha256": "27b2c82d9a2915ca1c32d516e578662f2b778b4d088cf9cf08f39ecfd886a567",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202610230017_finance/migration.sql",
+      "sha256": "9024e8fda804f7cddf74ae7fc2fd03a670604fd2a90995704738f80b1fb3587c",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202611270018_people_expense_metadata/migration.sql",
+      "sha256": "e2dbf4d51b31daba203ce0b24defd7c3c8ff18e515f51751847ee16351dd53ac",
+      "unchanged": true
+    },
+    {
+      "path": "prisma/migrations/202611270019_employee_finance/migration.sql",
+      "sha256": "21dff7c1f6e550f368f807d20aaaeeda9145b051c46a890e9ba243a683e02117",
+      "unchanged": true
+    }
+  ],
+  "matchedSourceFiles": 229,
+  "sourceTreeSha256": "3156b6c4e62f0d633e8da28e9f1126bb4502e871f14fa7b4cc8457c095a5d220",
+  "packageLockSha256": "9cdcf2471e462af8e1fd9f535f7e4e8490f20e9ded0ba50605e6ea807f13fd4b",
+  "effect": "3.22.1",
+  "prisma": "7.10.1",
+  "auditProduction": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "auditAll": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "resources": {
+    "at": "2026-11-27T19:22:25.345Z",
+    "freeBytes": {
+      "C:/": 21895516160,
+      "D:/": 6704459776
+    },
+    "physicalFree": 2333155328,
+    "physicalTotal": 16911687680
+  },
+  "humanAcceptance": "NOT_RUN",
+  "productionAcceptance": "NOT_RUN",
+  "liveOperations": false
+}

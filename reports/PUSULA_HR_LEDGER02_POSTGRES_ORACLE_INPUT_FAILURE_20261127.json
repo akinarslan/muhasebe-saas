@@ -1,0 +1,442 @@
+{
+  "evidence": [
+    {
+      "scenario": "db02",
+      "status": "FAIL",
+      "checks": [
+        "real-prisma-to-17-minimum-role",
+        "m018-preserves-all-legacy-rows-and-decimals",
+        "nonowner-nonsuper-nobypass-runtime",
+        "employee-create-replay-no-duplicate",
+        "idempotency-payload-conflict",
+        "8-concurrent-server-numbering-no-collision",
+        "employee-edit-optimistic-version",
+        "soft-deactivate-reactivate",
+        "company-department-assignment",
+        "department-fk-rollback",
+        "cross-company-department-composite-fk-rejected",
+        "physical-cross-company-fk-23503",
+        "inactive-department-assignment-denied-and-reactivated",
+        "40000-november-45000-january-history-preserved",
+        "salary-overlap-rejected",
+        "failed-salary-command-rolls-back-period-close",
+        "concurrent-overlapping-salary-one-winner",
+        "salary-economic-history-immutable-even-admin",
+        "runtime-direct-dml-denied",
+        "salary-iban-deny-general-personnel-still-visible",
+        "cross-company-read-empty",
+        "cross-company-insert-denied",
+        "cross-company-update-denied",
+        "cross-tenant-select-insert-update-rejected",
+        "category-cycle-rejected",
+        "category-normalized-duplicate-rejected",
+        "concurrent-category-moves-cannot-create-cycle",
+        "rename-move-cannot-downgrade-sensitivity",
+        "invoice-persistent-metadata-and-replay",
+        "same-company-provider-invoice-duplicate-denied",
+        "decimal-gross-constraint-atomic-reject",
+        "hr-category-invoice-create-no-ledger-posting",
+        "existing-ledger-6100-november-4000-december-2100-remaining",
+        "november-expense-december-cash-no-second-expense",
+        "64-tables-50-forced-rls-real-catalog",
+        "pool-commit-rollback-scope-cleared",
+        "inactive-membership-read-write-revoked",
+        "cross-activity-parent-category-rejected",
+        "activity-grant-department-metadata-and-private-isolation",
+        "real-local-employee-explain-analyze",
+        "three-real-local-explain-plans-persisted",
+        "real-better-auth-provision-signin-three-synthetic-users",
+        "actual-department-service-create-edit-reactivate",
+        "real-http-handler-create-and-idempotent-replay",
+        "real-service-edit-iban-salary-save",
+        "actual-employee-service-deactivate-history-reactivate",
+        "atomic-employee-private-salary-create-and-replay",
+        "invalid-initial-salary-rolls-back-whole-employee",
+        "reader-detail-dto-no-iban-no-salary",
+        "list-no-sensitive-data-even-authorized-editor",
+        "reader-sensitive-write-rejected-before-command",
+        "other-tenant-request-forbidden",
+        "actual-category-service-seed-idempotent",
+        "actual-water-gas-month-year-decimal-and-duplicate-metadata",
+        "actual-category-edit-deactivate-history-reactivate",
+        "current-sensitive-classification-protects-old-invoice-and-seed-keeps-edits",
+        "real-invoice-service-derives-4000-paid-2100-outstanding",
+        "10-real-local-service-list-measurements",
+        "new-prisma-client-persistent-read-after-disconnect",
+        "real-signout-old-session-rejected",
+        "18-prisma-history-idempotent",
+        "m019-preserves-fourteen-existing-domain-ledger-tables",
+        "real-runtime-accrual-40000",
+        "canonical-ledger-salary-liability",
+        "actual-pg-catalog-force-rls-nologin-no-executor-membership-no-runtime-dml",
+        "real-better-auth-enrollment-totp-step-up-no-bypass",
+        "40000-accrual-expense-liability-no-cash",
+        "15000-partial-pay-no-second-expense",
+        "advance10000-offset-pay30000-canonical40000",
+        "work2000-spend1650-return350-no-double-cash",
+        "own750-reimbursement-no-double-expense",
+        "overspend2300-work2000-reimbursement300-nonnegative",
+        "bonus3000-overtime2000-separate-unpaid-accrual",
+        "intent-request-replay-and-conflict-no-duplicate",
+        "overpay-overreturn-cross-employee-overdraw-dependent-reversal-denied",
+        "compensating-reversal-and-dependency-integrity",
+        "concurrent-pay-cannot-overdraw-liability",
+        "runtime-direct-domain-and-ledger-dml-denied",
+        "explicit-deny-hides-salary-api-sql-posting-and-generic-finance",
+        "expired-step-up-denied-real-totp-renewal",
+        "all-journal-posting-fund-movements-reconcile",
+        "actual-daily-finance-expense-and-cash-history-reconcile",
+        "approved-period-reduction-and-reversal-no-cash",
+        "concurrent-same-period-only-one-accrual",
+        "concurrent-same-advance-only-one-offset",
+        "concurrent-work-spending-cannot-overdraw",
+        "concurrent-work-spend-versus-return-cannot-overdraw",
+        "concurrent-reimbursement-only-one-payment",
+        "payment-advance-work-spend-return-reimbursement-positive-reversals",
+        "as-of-opening-closing-and-zero-future-postings-report",
+        "real-history-kind-period-status-and-fund-filters",
+        "salary-bonus-overtime-operating-expense-ledger-breakdown",
+        "nine-write-permission-denials-real-api-and-sql",
+        "independent-domain-read-and-export-denials",
+        "advance-balance-remains-authoritative-without-salary-read",
+        "cross-tenant-company-activity-api-and-sql-isolation",
+        "membership-revocation-immediate-without-shared-cache",
+        "pooled-scope-clean-after-success-and-failure",
+        "ten-real-local-service-samples",
+        "new-prisma-connection-preserves-economic-events",
+        "19-real-prisma-history-and-repeat-setup",
+        "m020-preserves-eleven-domain-ledger-tables"
+      ],
+      "directory": "D:\\PUSULA-Local-Tests\\HR_LEDGER01_20261127_8f43e0b2\\.data\\r2-fixtures\\3ebb6e56-b6a1-4825-8515-054858a0f639",
+      "stopped": true,
+      "error": "FUND_ORACLE_400",
+      "preservation": {
+        "before": {
+          "Tenant": {
+            "count": 2,
+            "hash": "3dce2ad50efe08d8bab3e4626975f45e"
+          },
+          "LegalEntity": {
+            "count": 2,
+            "hash": "0e202554e11dee27f9305722af4f21fc"
+          },
+          "Activity": {
+            "count": 1,
+            "hash": "94587fa6840749eefd8a15b05bfbeb89"
+          },
+          "AuthUser": {
+            "count": 1,
+            "hash": "6943cfc143f3151e6633c46d79c67ce9"
+          },
+          "Membership": {
+            "count": 1,
+            "hash": "e1e79ff68ecaac439edf4d547e93d5e5"
+          },
+          "Customer": {
+            "count": 1,
+            "hash": "a62486ad7dd0849be0d7f7c967cde13b"
+          },
+          "Material": {
+            "count": 1,
+            "hash": "7c3bef02823afcf1050c3a9d5153c6ef"
+          },
+          "MaterialVariant": {
+            "count": 1,
+            "hash": "7ec05cfb62690a908e626c6d31ddbd47"
+          },
+          "Supplier": {
+            "count": 1,
+            "hash": "114738e7745cc77c3688c0b343934a98"
+          },
+          "PurchaseOrder": {
+            "count": 1,
+            "hash": "336b6e8988036cfdcc5cf28c7afb317e"
+          },
+          "RoleAssignment": {
+            "count": 1,
+            "hash": "d1833463a96028fb8775af4965f76128"
+          },
+          "PermissionScope": {
+            "count": 1,
+            "hash": "05896731af91234dac707aaa4effcd49"
+          },
+          "StockLocation": {
+            "count": 1,
+            "hash": "145c3aa17194f6e859efc9d9193b775a"
+          },
+          "FinanceJournal": {
+            "count": 1,
+            "hash": "2e247e831ce546588e9743c46eb542f1"
+          },
+          "FinancePosting": {
+            "count": 2,
+            "hash": "60cdd6e145ece5836d84ff6425de119d"
+          }
+        },
+        "after": {
+          "Tenant": {
+            "count": 2,
+            "hash": "3dce2ad50efe08d8bab3e4626975f45e"
+          },
+          "LegalEntity": {
+            "count": 2,
+            "hash": "0e202554e11dee27f9305722af4f21fc"
+          },
+          "Activity": {
+            "count": 1,
+            "hash": "94587fa6840749eefd8a15b05bfbeb89"
+          },
+          "AuthUser": {
+            "count": 1,
+            "hash": "6943cfc143f3151e6633c46d79c67ce9"
+          },
+          "Membership": {
+            "count": 1,
+            "hash": "e1e79ff68ecaac439edf4d547e93d5e5"
+          },
+          "Customer": {
+            "count": 1,
+            "hash": "a62486ad7dd0849be0d7f7c967cde13b"
+          },
+          "Material": {
+            "count": 1,
+            "hash": "7c3bef02823afcf1050c3a9d5153c6ef"
+          },
+          "MaterialVariant": {
+            "count": 1,
+            "hash": "7ec05cfb62690a908e626c6d31ddbd47"
+          },
+          "Supplier": {
+            "count": 1,
+            "hash": "114738e7745cc77c3688c0b343934a98"
+          },
+          "PurchaseOrder": {
+            "count": 1,
+            "hash": "336b6e8988036cfdcc5cf28c7afb317e"
+          },
+          "RoleAssignment": {
+            "count": 1,
+            "hash": "d1833463a96028fb8775af4965f76128"
+          },
+          "PermissionScope": {
+            "count": 1,
+            "hash": "05896731af91234dac707aaa4effcd49"
+          },
+          "StockLocation": {
+            "count": 1,
+            "hash": "145c3aa17194f6e859efc9d9193b775a"
+          },
+          "FinanceJournal": {
+            "count": 1,
+            "hash": "2e247e831ce546588e9743c46eb542f1"
+          },
+          "FinancePosting": {
+            "count": 2,
+            "hash": "60cdd6e145ece5836d84ff6425de119d"
+          }
+        }
+      },
+      "history": [
+        {
+          "name": "202610160001_foundation",
+          "checksum": "8aee85371a154958570ba41ae9a4da7eefc6b54790c74e36af88a4a6a356af23"
+        },
+        {
+          "name": "202610160002_scope_security",
+          "checksum": "94d2742fdd32026bf430185366795498ad20351ff937566f0c50f08713ee7d86"
+        },
+        {
+          "name": "202610160003_auth_identity",
+          "checksum": "5280b80d14245e06f42df12d8dad0f5989f3b3e009c32172c617808ac8db7649"
+        },
+        {
+          "name": "202610160004_auth_mfa",
+          "checksum": "96a7e660105b3ff8f897e0894d6eb8ceea3ee7152a4747c04cd1cbf449020644"
+        },
+        {
+          "name": "202610160005_authorization",
+          "checksum": "27bfae7c1ba1622774e57d4fe226893f46089b5c68bef3e8779fe2c7c7ed899a"
+        },
+        {
+          "name": "202610160006_invitation",
+          "checksum": "800cafc67b3b22d52428bbb7081fd709cd52b86c04e50c36b0621b89e5585506"
+        },
+        {
+          "name": "202610160007_resource_policy",
+          "checksum": "b0154ad979dd5a3ba077dbfa65379fee95eb420283b59166c2c52ca0a986bd86"
+        },
+        {
+          "name": "202610160008_company_metadata",
+          "checksum": "db552670276d5e5d5b7ed37a78cc618bac9a79d8dc3e5d72cabe239dd4e7d36a"
+        },
+        {
+          "name": "202610160009_last_login",
+          "checksum": "f068d522fb5f8c7472294fd804c24952b3ab7704cd2c3d689587a2767cd51752"
+        },
+        {
+          "name": "202610170010_auth_mail",
+          "checksum": "662eb41d02e3b3d6707facb83a7d5c8209e7c7679cce236579278f1f791496a7"
+        },
+        {
+          "name": "202610170011_cloud_business",
+          "checksum": "d50442a98f4bc6dfce20f9daecced81755bb950bfc702bda60f148d2170c378c"
+        },
+        {
+          "name": "202610170012_cloud_catalog_controls",
+          "checksum": "ee460b6466adbae8755b64840af36de3eb4d52756947ce6e6153fb2a791e2e2e"
+        },
+        {
+          "name": "202610170013_sale_line_sealing",
+          "checksum": "91ab80f3b4b879007808377e6a43a477495426685d0f8c364384a2e370711085"
+        },
+        {
+          "name": "202610190014_supplier_catalog",
+          "checksum": "0950d8de6cc51930492491a91b1756c7cafb65c6ff05c4ee9310fd99cdfde1da"
+        },
+        {
+          "name": "202610200015_purchase_orders",
+          "checksum": "181a783a6b63b21016e789d4201781829063397d906b19ba7018a15735b1614a"
+        },
+        {
+          "name": "202610210016_goods_receipts",
+          "checksum": "27b2c82d9a2915ca1c32d516e578662f2b778b4d088cf9cf08f39ecfd886a567"
+        },
+        {
+          "name": "202610230017_finance",
+          "checksum": "9024e8fda804f7cddf74ae7fc2fd03a670604fd2a90995704738f80b1fb3587c"
+        },
+        {
+          "name": "202611270018_people_expense_metadata",
+          "checksum": "e2dbf4d51b31daba203ce0b24defd7c3c8ff18e515f51751847ee16351dd53ac"
+        },
+        {
+          "name": "202611270019_employee_finance",
+          "checksum": "21dff7c1f6e550f368f807d20aaaeeda9145b051c46a890e9ba243a683e02117"
+        }
+      ],
+      "financialPreservation": {
+        "before": {
+          "Employee": {
+            "count": 12,
+            "hash": "3e6e632a66c3a72a10fa908835f21cbf"
+          },
+          "EmployeeDepartment": {
+            "count": 3,
+            "hash": "7cd9f6ad26c65bea8639d2103a3c812b"
+          },
+          "EmployeePrivate": {
+            "count": 3,
+            "hash": "ce86748442f32a444f4ea81b4dfdaa80"
+          },
+          "EmployeeSalaryHistory": {
+            "count": 5,
+            "hash": "be3a36333e253e2effd47a1664ec4809"
+          },
+          "ExpenseCategory": {
+            "count": 64,
+            "hash": "397654ecbda553e68ef08a5660616dbb"
+          },
+          "ExpenseCategoryRevision": {
+            "count": 71,
+            "hash": "06e7f686d256c163ddd756b0b72cc536"
+          },
+          "ExpenseInvoice": {
+            "count": 4,
+            "hash": "a347662423f63e4f014fcc455f5a49d2"
+          },
+          "FinanceAccount": {
+            "count": 6,
+            "hash": "79d6fe8134436aed7fcd0244919e536f"
+          },
+          "FinanceJournal": {
+            "count": 4,
+            "hash": "aed2943cb71f3a736067a5a85d828db7"
+          },
+          "FinancePosting": {
+            "count": 9,
+            "hash": "bb697522afd5be06581732cd4dcf2b61"
+          },
+          "FinanceOperation": {
+            "count": 3,
+            "hash": "d0c3512670829cad44e0c2dff268b2b5"
+          },
+          "FinanceFundMovement": {
+            "count": 2,
+            "hash": "422088778aacdfd3e457214492a754be"
+          },
+          "FinanceAllocation": {
+            "count": 1,
+            "hash": "51d4c3574811926628b36b9625d86723"
+          },
+          "FinanceExpense": {
+            "count": 1,
+            "hash": "8033e00987584848fc9e294ea0e5903e"
+          }
+        },
+        "after": {
+          "Employee": {
+            "count": 12,
+            "hash": "3e6e632a66c3a72a10fa908835f21cbf"
+          },
+          "EmployeeDepartment": {
+            "count": 3,
+            "hash": "7cd9f6ad26c65bea8639d2103a3c812b"
+          },
+          "EmployeePrivate": {
+            "count": 3,
+            "hash": "ce86748442f32a444f4ea81b4dfdaa80"
+          },
+          "EmployeeSalaryHistory": {
+            "count": 5,
+            "hash": "be3a36333e253e2effd47a1664ec4809"
+          },
+          "ExpenseCategory": {
+            "count": 64,
+            "hash": "397654ecbda553e68ef08a5660616dbb"
+          },
+          "ExpenseCategoryRevision": {
+            "count": 71,
+            "hash": "06e7f686d256c163ddd756b0b72cc536"
+          },
+          "ExpenseInvoice": {
+            "count": 4,
+            "hash": "a347662423f63e4f014fcc455f5a49d2"
+          },
+          "FinanceAccount": {
+            "count": 6,
+            "hash": "79d6fe8134436aed7fcd0244919e536f"
+          },
+          "FinanceJournal": {
+            "count": 4,
+            "hash": "aed2943cb71f3a736067a5a85d828db7"
+          },
+          "FinancePosting": {
+            "count": 9,
+            "hash": "bb697522afd5be06581732cd4dcf2b61"
+          },
+          "FinanceOperation": {
+            "count": 3,
+            "hash": "d0c3512670829cad44e0c2dff268b2b5"
+          },
+          "FinanceFundMovement": {
+            "count": 2,
+            "hash": "422088778aacdfd3e457214492a754be"
+          },
+          "FinanceAllocation": {
+            "count": 1,
+            "hash": "51d4c3574811926628b36b9625d86723"
+          },
+          "FinanceExpense": {
+            "count": 1,
+            "hash": "8033e00987584848fc9e294ea0e5903e"
+          }
+        }
+      }
+    }
+  ],
+  "hashes": {
+    "202610210016_goods_receipts": "27b2c82d9a2915ca1c32d516e578662f2b778b4d088cf9cf08f39ecfd886a567",
+    "202610230017_finance": "9024e8fda804f7cddf74ae7fc2fd03a670604fd2a90995704738f80b1fb3587c"
+  },
+  "remoteConnections": false
+}
