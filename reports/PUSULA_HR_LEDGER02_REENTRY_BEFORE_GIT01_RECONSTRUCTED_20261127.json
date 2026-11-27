@@ -1,0 +1,10 @@
+{
+  "provenance": "Reconstructed from the first read-only tool output in this recovery session. The original reentry output path was overwritten by the runner before a separate byte-preserving archive was made; this is not an original-file checksum claim.",
+  "originalObservedResult": {
+    "status": "FAIL",
+    "stopped": true,
+    "checks": ["accepted-canonical-20-history-matches-current-source"],
+    "directory": "D:\\PUSULA-Local-Tests\\HR_LEDGER01_20261127_8f43e0b2\\.data\\r2-fixtures\\9979fd04-8bd4-4277-a337-696361a5b8b4",
+    "error": "MATRIX_DENY_REVERSE_409"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "status": "FAIL",
+  "stopped": true,
+  "checks": [
+    "accepted-canonical-20-history-matches-current-source"
+  ],
+  "directory": "D:\\PUSULA-Local-Tests\\HR_LEDGER01_20261127_8f43e0b2\\.data\\r2-fixtures\\c469b286-8ac9-43ae-8045-757ad96c586c",
+  "error": "locator.selectOption: Timeout 180000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.personnel-reporting-panel').first().getByLabel('Rapor personeli', { exact: true })\u001b[22m\n"
+}

@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-27",
+  "repository": "https://github.com/akinarslan/muhasebe-saas",
+  "remote": "origin",
+  "targetBranch": "main",
+  "remoteMainObserved": "bee8c0c8464fa18f59d0d5e6f5671a779aa08ee8",
+  "remoteWorkflowCount": 1,
+  "workflowPath": ".github/workflows/pusula-close-only.yml",
+  "workflowTrigger": "workflow_dispatch only",
+  "pushTriggerObserved": false,
+  "manualDispatchPerformed": false,
+  "deploymentsReturned": 0,
+  "combinedStatusChecksReturned": 0,
+  "externalAutomaticDeployment": "User explicitly confirmed none",
+  "hooksAdministrationChecked": false,
+  "limitations": "Public workflow/deployment metadata does not enumerate all private integrations; external automation absence relies additionally on the user's explicit answer.",
+  "liveOperationsPerformed": false
+}

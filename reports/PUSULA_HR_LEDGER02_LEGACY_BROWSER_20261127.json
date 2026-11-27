@@ -1,0 +1,182 @@
+{
+  "status": "PASS",
+  "checks": [
+    "actual-chrome-password-totp-login",
+    "real-chrome-step-up-password-totp",
+    "chrome-accrue-advance-offset-final-salary-payment",
+    "chrome-work-fund-expense-return",
+    "chrome-own-expense-reimbursement-bonus",
+    "chrome-live-ledger-report",
+    "actual-next-process-restart-economic-persistence",
+    "sixteen-real-viewports-themes-scales-no-overflow-or-hydration-error",
+    "no-personnel-finance-in-localstorage"
+  ],
+  "cases": [
+    {
+      "width": 1366,
+      "height": 768,
+      "theme": "light",
+      "fontSize": 16,
+      "scale": 100,
+      "pageOverflow": 0,
+      "sidebarOverflow": 0,
+      "closed": 5
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "theme": "light",
+      "fontSize": 20,
+      "scale": 150,
+      "pageOverflow": 0,
+      "sidebarOverflow": 0,
+      "closed": 5
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "theme": "dark",
+      "fontSize": 16,
+      "scale": 100,
+      "pageOverflow": 0,
+      "sidebarOverflow": 0,
+      "closed": 5
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "theme": "dark",
+      "fontSize": 20,
+      "scale": 150,
+      "pageOverflow": 0,
+      "sidebarOverflow": 0,
+      "closed": 5
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "theme": "light",
+      "fontSize": 16,
+      "scale": 100,
+      "pageOverflow": 0,
+      "sidebarOverflow": 0,
+      "closed": 5
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "theme": "light",
+      "fontSize": 20,
+      "scale": 150,
+      "pageOverflow": 0,
+      "sidebarOverflow": 0,
+      "closed": 5
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "theme": "dark",
+      "fontSize": 16,
+      "scale": 100,
+      "pageOverflow": 0,
+      "sidebarOverflow": 0,
+      "closed": 5
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "theme": "dark",
+      "fontSize": 20,
+      "scale": 150,
+      "pageOverflow": 0,
+      "sidebarOverflow": 0,
+      "closed": 5
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "theme": "light",
+      "fontSize": 16,
+      "scale": 100,
+      "pageOverflow": 0,
+      "sidebarOverflow": 0,
+      "closed": 5
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "theme": "light",
+      "fontSize": 20,
+      "scale": 150,
+      "pageOverflow": 0,
+      "sidebarOverflow": 0,
+      "closed": 5
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "theme": "dark",
+      "fontSize": 16,
+      "scale": 100,
+      "pageOverflow": 0,
+      "sidebarOverflow": 0,
+      "closed": 5
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "theme": "dark",
+      "fontSize": 20,
+      "scale": 150,
+      "pageOverflow": 0,
+      "sidebarOverflow": 0,
+      "closed": 5
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "fontSize": 16,
+      "scale": 100,
+      "pageOverflow": 0,
+      "sidebarOverflow": 0,
+      "closed": 5
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "fontSize": 20,
+      "scale": 150,
+      "pageOverflow": 0,
+      "sidebarOverflow": 0,
+      "closed": 5
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "fontSize": 16,
+      "scale": 100,
+      "pageOverflow": 0,
+      "sidebarOverflow": 0,
+      "closed": 5
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "fontSize": 20,
+      "scale": 150,
+      "pageOverflow": 0,
+      "sidebarOverflow": 0,
+      "closed": 5
+    }
+  ],
+  "pageErrors": [],
+  "actualAuth": true,
+  "actualMfa": true,
+  "actualDatabase": true,
+  "actualProcessRestart": true,
+  "externalNetworkBlocked": true
+}

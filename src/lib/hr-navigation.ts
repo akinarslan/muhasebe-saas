@@ -1,0 +1,4 @@
+﻿import { LayoutDashboard,Users,UserPlus,Wallet,HandCoins,Receipt,Clock,History,ChartNoAxesCombined } from 'lucide-react';
+export const hrNavigation=[{id:'overview',name:'Personel Genel Bakış',icon:LayoutDashboard},{id:'list',name:'Personel Listesi',icon:Users},{id:'new',name:'Yeni Personel Ekle',icon:UserPlus},{id:'salary',name:'Maaş Ödemeleri',icon:Wallet},{id:'advance',name:'Avanslar',icon:HandCoins},{id:'expenses',name:'İş Parası ve Harcamalar',icon:Receipt},{id:'bonus',name:'Prim ve Fazla Mesai',icon:Clock},{id:'history',name:'Ödeme Geçmişi',icon:History},{id:'reports',name:'Personel Raporları',icon:ChartNoAxesCombined}] as const;
+export type HrView=(typeof hrNavigation)[number]['id'];
+export const hrCardTabs=['Genel Bilgiler','Maaş Takibi','Maaş Avansları','İş Parası','Harcamalar ve İadeler','Ödeme Geçmişi','İlgili İşler','Raporlar'] as const;

@@ -1,50 +1,56 @@
-﻿# PUSULA v0.2.3 — Satış, müşteri ve maliyet stabilizasyonu
+**PUSULA — HR-LEDGER02 / GIT01 konsolide sonuç raporu · 27.11.2026**
 
-16.10.2026 · [GitHub](https://github.com/akinarslan/muhasebe-saas)
+HR-LEDGER02'nin istenen kaynak geliştirmeleri ve yerel kabulü tamamlandı. Canlı kullanım kabulü yapılmadı. GIT01 teslimatı commit/push aşamasında; henüz push başarısı iddia edilmiyor.
 
-## Teslim
+| Görev | Sonuç |
+|---|---|
+| HR-LEDGER02.1 — Ayrıntılı dönem özeti | STABLE — yerel |
+| HR-LEDGER02.2 — Dönem iş akışı ve toplu hazırlık | STABLE — yerel |
+| HR-LEDGER02.3 — Tarihsel bakiye ve ekstre | STABLE — yerel |
+| HR-LEDGER02.4 — Aylık/yıllık rapor | STABLE — yerel |
+| HR-LEDGER02.5 — Gerçek PDF | STABLE — yerel |
+| HR-LEDGER02.6 — Gerçek XLSX | STABLE — yerel |
+| HR-LEDGER02.7 — OWN ve özel izin matrisi | STABLE — yerel |
+| HR-LEDGER02.8 — Legacy STAFF güvenliği | STABLE — yerel |
+| HR-LEDGER02.9 — Dolaylı sızıntı kontrolleri | STABLE — yerel |
+| HR-LEDGER02.10 — PostgreSQL/Chrome/regresyon | STABLE — yerel |
 
-Dal: `fix/pusula-v023-customer-sales`. Başlangıç `230030a`; fetch sonrası güncel main `dd96013`. Çalışma ağacı temizdi; yeni dal güncel main üzerinden oluşturuldu. Doğrulanan uygulama commit'i **`09ac7ebfb224da784d11c4a17d5c77ced421d2c8`** hem düzeltme branch'ine hem GitHub main'e push edildi. Main `dd96013` üzerinden fast-forward güncellendi; son fetch sonrası ancestry kontrolü geçti. Bu rapor ayrı dokümantasyon commit'iyle aynı iki ref'e gönderilir. Force-push/reset/veri temizliği yapılmadı; ortam dosyaları, kullanıcı localStorage verileri, `.data` ve test çalışma çıktıları commit edilmedi. Yalnız ayrı test context'inin hayalî verilerini gösteren iki PNG eklendi. [v0.2.2 raporu](docs/history/PUSULA_V022_REPORT.md) arşivlendi.
+Maaş döneminde tahakkuk, prim/fazla mesai/ek kazanç, düzeltme, ödeme ve mahsup ayrı gösterilir. Toplu hazırlık salt okunur; ödeme otomatik değildir. Tarihsel ekstre, aylık/yıllık rapor, gerçek PDF/XLSX/CSV aynı yetkili canonical ledger verisinden üretilir. İkinci bakiye tablosu yoktur. M020 yerel migration adayı iki temiz yolda 20 gerçek Prisma kaydıyla kabul edildi; M001–M019 checksum 19/19 değişmedi.
 
-## Düzeltmeler
-
-- Dolu satışta müşteri veya segment değişimi ortak onaya gider. Vazgeç/Escape taslağı ve localStorage kaydını birebir korur. Onay yalnız aktif taslağın satır, ölçü, malzeme/gider/fiyat/kur snapshot, not, ödeme planı ve peşinatını temizler. Yeni müşteri ve vadesi seçilir; faaliyet, satış tarihi ve para birimi korunur. Geçmiş satışlar ve teklifler değişmez.
-- Yeni müşteri bağımsız kaydedilir; dolu satışta seçim yine onay ister. İptalde müşteri kaydı kalır. Boş formda doğrudan seçilir. CRM kaydından sonra yeni detay açılır.
-- CRM filtrelenmiş tablo verisi memoize edildi. Yeni müşteri tıklamasında başlangıç Chrome denemesinde görülen yanıtsızlık, kararsız tablo verisi/sayfalama sıfırlama döngüsü giderildikten sonra oluşmadı. Elde edilmemiş bir başlangıç exception metni veya tüm tarayıcı hatalarının tek nedeni iddia edilmez.
-- Maliyet paneli USD birim alış, gerçek tüketim ve toplamı ayrı gösterir. USD fiyat motoru, fiyat geçmişi, TCMB servisi ve eski snapshot'lar korunur. Premium pusula/giriş/dashboard/sidebar/motion tasarımı korunur; onay Radix odak kilidi/Escape, kısa geçiş ve mobil düzen kullanır.
-
-[Kök neden, değişen dosyalar ve kanıt](research/PUSULA_V023_BUG_AUDIT.md).
-
-## Doğrulama
+Kesintide yarım kalan test aracı ve UI akışları tamamlandı: geçerli/tekil sentetik belge referansları, fixture audit grant'i, tedarikçi borcu işareti, gerçek step-up yenilemesi, açık erişilebilir alan adları, eski dönemleri kapsayan sayfalı avans seçimi ve seçim korunması, Playwright temizliği ve restart akışı. Bir test abort'unda açık kalan yalnız yerel fixture, gerçek hedef/checksum doğrulamasından sonra veri silmeden durduruldu. Başarısız denemeler arşivlerde korunur; PASS sayılmaz. İlk eski reentry kaydının arşiv öncesi yenilenmesi ayrıca provenance ile açıklandı.
 
 | Kontrol | Sonuç |
-| --- | --- |
-| Başlangıç | Build/lint başarılı; Vitest 54/54 |
-| Son build | Başarılı, strict TypeScript |
-| Son lint | Başarılı, 0 hata/uyarı |
-| Son Vitest | 63/63, 9 dosya; önceki 54 test kapsamı korunur |
-| Son Playwright | **20/20**, desktop Chrome + mobil Chromium; 1.3 dakika |
-| Görsel | Masaüstü/mobil onay PNG'leri incelendi; taşma yok, düğmeler okunur |
+|---|---|
+| TypeScript / ESLint | PASS / PASS |
+| Offline Prisma generate | PASS; Prisma 7.10.1, canlı bağlantı yok |
+| Secretsiz production build | PASS; Next.js 16.4.6, tek worker |
+| Güvenli regresyon | 53 dosya / 397 test PASS; 0 başarısız |
+| Temiz PostgreSQL | db02: 191 kontrol kaydı (153 farklı etiket), 20 migration, PASS, stopped=true; db02fresh: 166 kontrol kaydı (128 farklı etiket), 20 migration, PASS, stopped=true |
+| Önceki M017 regresyonu | 4 fixture / 108 kontrol PASS; tamamı durduruldu |
+| Aynı M020 fixture tekrar girişi | 62 kontrol PASS; migration geçmişi değişmedi, fixture durduruldu |
+| HR02 gerçek Chrome | 25 kontrol / 16 görünüm PASS; pageerror/hydration hatası yok |
+| Önceki DB02 / HR01 Chrome | 14 / 9 kontrol, ayrı ayrı 16 görünüm PASS |
+| Canonical M001–M019 | 19/19 checksum değişmedi |
+| Production / tüm bağımlılık audit | 0 / 0 bulgu |
 
-Testler bağımsız demo context'lerindedir; kullanıcı verisi temizlenmez. Kur fixture'ları canlı kur iddiası değildir. İlk Playwright koşusunda eşzamanlı tanılama aynı çıktı klasörüne yazınca trace ENOENT oluştu. Diğer ilk başarısız adımlar kapalı vergi bölümüne erişim, malzeme eklenmeden fiyat sabitleme, il locator'ı ve arşivden hesaplayıcıya dönme adımıydı. Konsol kontrolünün bulduğu favicon 404, SVG ve metadata tanımıyla giderildi; hata gizlenmedi. Bu koşular başarılı sayılmadı. Son sabit kodla tam koşu 20/20; CRM console error/pageerror/HTTP 5xx listesi boş. Ardından build/lint/Vitest tekrar başarılı tamamlandı.
+Gerçek Chrome'da 45.000 TL tahakkuk, 20.000 TL ödeme ve 10.000 TL mahsup sonrası kalan 15.000 TL doğrulandı. OWN, özel izin/DENY, revoke, legacy STAFF ve dolaylı fon/toplam/audit/export sızıntıları yerel matriste kabul edildi. Tam sunulamayan toplamlar 403 ile kapanır. Auth/MFA/RLS kapıları korunur.
 
-Kanıt görselleri: [masaüstü](docs/design/screenshots/v023-desktop-customer-switch.png), [mobil](docs/design/screenshots/v023-mobile-customer-switch.png). Önceki 12 browser senaryosu korunur; 8 yeni çalıştırma CRM, müşteri değişimi, boş form ve USD katalog/kur/snapshot akışlarını kapsar. Eski otomatik müşteri aktarımı beklentisi yeni onay kararıyla güncellendi. Vitest 63/63, 8.92 s; build 8.64 s; lint 0 hata/uyarı.
+Effect bulgusu gizlenmedi: Prisma 7.10.1 korunarak Effect 3.22.1 exact override, generate/build/migration ve saldırı girdisi regresyonuyla doğrulandı. Production ve tam audit 0 bulgu. Bu yerel uyumluluk kabulüdür; upstream override onayı veya canlı kabul iddiası değildir. [Resmî advisory](https://github.com/Effect-TS/effect/security/advisories/GHSA-7589-6fvf-x4pw).
 
-## Modül durumu ve v0.3
+Yerel rapor performansı her rapor/format başına 10 örnekle ölçüldü; iki fixture'da toplam 180 handler örneği. Driver çağrısı, byte ve heap/RSS farkları ayrıntılı JSON'dadır. Stored function iç SQL sayısı, HTTP/Neon, soğuk başlangıç ve büyük hacim ölçümü değildir; hızlanma yüzdesi verilmez. Sentetik GET bütçeleri 1/1/1 korunur.
 
-Alacaklar, Borçlar ve Tedarikçiler **Yakında** ekranlarıdır; işlem kaydetmez. Dashboard demo kayıtları gösterir. CRM cari/tahsilat gösterimi demo satışlardan türetilir; bağımsız cari defter değildir. Malzeme düzenleyicisindeki tedarikçi adı tanımı satın alma/borç modülü değildir.
+Depo: https://github.com/akinarslan/muhasebe-saas. Remote origin, hedef main. Kaynak kabulü tamamlandı. Yerel commitler: 751d5f04bb9db4cc159a315b17464e3e2f0280c4 — feat(pusula): deliver verified finance and personnel workspace; b4bc4d9b251c3298fb19a1c7aa6a70cee7bac09e — chore(deps): pin secure framework and reporting toolchain. Main birleştirme/push PENDING; uzak eşitlik veya push başarısı iddia edilmez.
 
-v0.4'te çoklu tedarikçi–varyant ilişkisi, SupplierOffer ve Purchase/PurchaseLine ile tarih/miktar/birim/USD fiyat/kur snapshot'ı; v0.6'da alıma bağlı borç, kısmi ödeme, yöntem/vade/geçmiş/kalan borç/cari ekstre planı [denetimde](research/PUSULA_V023_BUG_AUDIT.md) açıklanır. Bu modüller erkenden uygulanmadı.
+GIT01 kalıcı kuralı AGENTS.md ve ROADMAP.md'ye eklendi. İşlem öncesi kaynak branch feat/pusula-v030-neon-cloud idi; main ile 16/60 ayrı commit vardı. Teslimat izole delivery/git01-20261127 worktree'sinde hazırlanır; kullanıcı değişiklikleri silinmez, force push/reset/rebase yapılmaz. Birleştirme/push sonucu henüz PENDING.
 
-v0.3 PostgreSQL, sunucu otoritesi, kimlik/Master Admin/izin enforcement, audit, bulut yedek ve restore henüz uygulanmamıştır. localStorage demo/taslak içindir; gerçek işletme verisi ana kaynağı değildir. Fiyat tarihçesi demo kimliği, `.data` tek sunucu ve gerçek iOS/Safari ölçülmemiş olması sınırları sürer.
+Aktarım kapsamı: doğrulanmış src, Prisma M018–M020/schema, PDF font/lisansı, yerel DB/test araçları, seçili regresyonlar, kabul raporları, iki incelenmiş ekran görüntüsü ve GIT01 kuralları. Açık stage listesi kullanılır; git add . kullanılmaz. Aktarım dışı: env/credential ve yerel arm paketleri, gerçek veriler, PostgreSQL data directory, node_modules, .next, loglar, gereksiz test çıktıları, incelenmemiş eski backup/closer/operasyon dosyaları. Kalan değişikliklerin tam listesi teslimat envanterindedir; bu dosyalar kayıp veya başarı sayılmaz.
 
-## Manuel kabul
+Otomatik deployment kontrolü: uzak tek workflow yalnız manuel workflow_dispatch; push tetikleyicisi/deployment kaydı görülmedi. Kullanıcı harici otomatik deployment olmadığını doğruladı. Manuel dispatch veya canlı operasyon yapılmadı.
 
-1. Satışlar'da müşteri seçin; ürün/ölçü/maliyet/peşinat/ödeme planı/not girin. Başka müşteri seçiminde Vazgeç ve Escape sonrası müşteri/taslak aynı kalmalı; yenilemede korunmalı.
-2. Devam et ve temizle sonrası yeni müşteri/vade seçilmeli; aktif kalem/plan/not/peşinat temizlenmeli. Eski satış ve teklifler değişmemeli.
-3. Dolu satıştan yeni müşteri kaydedip seçimden vazgeçin: yeni kayıt kalmalı, eski taslak korunmalı. Boş satışta doğrudan seçilmeli.
-4. CRM > Yeni müşteri: eksik/mükerrer/geçersiz VKN deneyin. Geçerli kayıt detay/listede görünmeli ve yenilemede kalmalı.
-5. Vinil140 USD fiyatını elle değiştirin; tarihçe ve hesaplayıcı aynı fiyatı göstermeli. TCMB yenileme USD'yi ve eski teklifi değiştirmemeli. Oracal135×200 +2cm paylarda137 reddedilmeli,152 tüketimi3.1008m² olmalı.
-6. 390px mobil, klavye/Escape ve reduced-motion kontrolü yapın.
+Son kaynak kabulü sonrası ölçüm (2026-11-27T19:22:25.345Z): C: 21895516160 bayt, D: 6704459776 bayt boş; RAM 2333155328/16911687680 bayt boş/toplam. Başlangıç C:/D: yaklaşık 22,1/7,6 GB, boş RAM yaklaşık 0,85 GB idi. Hiçbir disk 3 GB eşiğinin altına düşmedi. Test/build sıralı çalıştı; bu kurtarmada yeni tam node_modules kopyası yapılmadı. Yalnız Effect ve mevcut main YAML geliştirme bağımlılıkları D: runner'a eşitlendi. Sistem TEMP/pagefile/Avast ayarları değiştirilmedi.
 
-Komutlar: `npm ci`, `npm run dev`, `npm test`, `npm run test:e2e`, `npm run lint`, `npm run build`.
+İnsan kullanıcı kabulü, tam WCAG denetimi, fiziksel yazdırma, Excel masaüstü uygulaması, büyük hacim/yük, soğuk başlangıç, canlı Neon/üretim trafik kabulü NOT_RUN. PDF byte/metin/çok sayfa ve sunucu mutabakatı doğrulandı; Chrome iframe açılışı sınandı. Headless gömülü PDF içeriğinin piksel okunurluğu insan kabulü yerine geçmez. Departman kırılımı güncel kartı kullanır; tarihsel departman ataması yoktur. Otomatik kıst maaş, otomatik ödeme, yasal bordro ve HR11 maliyet aktarımı bu kapsamda değildir.
+
+HR11 WorkOrder/stok/demirbaş maliyet modeli ve aktarımı; FIN01–FIN12 kalan ürün/canlı kapsamları; RPT01–03; DOC02/08/09; FX01; USR01; UI insan kabulü; PERF02; P03/P06–P11; BCK01 ve canlı dağıtım açık kalır. Bu yerel kabul bunları kapatmaz. Sonraki geliştirme otomatik başlatılmadı.
+
+Ayrıntılar: [teknik rapor](reports/PUSULA_HR_LEDGER02_IMPLEMENTATION_20261127.md), [son doğrulama](reports/PUSULA_GIT01_FINAL_VALIDATION_20261127.json), [kabul ayrıntıları](reports/PUSULA_HR_LEDGER02_ACCEPTANCE_DETAILS_20261127.json). Önceki raporlar korundu. Sonraki öneri, kalan ürün/canlı kabul kapsamını kullanıcıyla seçmektir; yeni görev başlatılmadı.

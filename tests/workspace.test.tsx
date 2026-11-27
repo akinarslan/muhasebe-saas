@@ -7,6 +7,7 @@ vi.mock("../src/components/dashboard", () => ({
 }));
 beforeEach(() => {
   localStorage.clear();
+  window.history.replaceState({}, "", window.location.pathname);
   vi.stubGlobal(
     "fetch",
     vi.fn().mockResolvedValue({
@@ -27,9 +28,43 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 describe("Satış taslağı ve müşteri entegrasyonu", () => {
+  it("restores the active screen from its URL while keeping every group closed", async () => {
+    const user=userEvent.setup();const view=render(<Workspace />);
+    await user.click(screen.getByRole("button",{name:"Personel Yönetimi"}));
+    await user.click(screen.getByRole("button",{name:"Personel Listesi"}));
+    view.unmount();render(<Workspace />);
+    expect(screen.getByRole("heading",{name:"Personel Listesi",level:1})).toBeTruthy();
+    expect(screen.getByRole("button",{name:"Personel Yönetimi"}).getAttribute("aria-expanded")).toBe("false");
+    expect(screen.getByRole("button",{name:"Personel Yönetimi"}).className).toContain("contains-active");
+  });
+  it("starts all groups closed, allows multiple groups and resets them on remount", async () => {
+    const user = userEvent.setup();
+    const view = render(<Workspace />);
+    const groups = ["Finans ve Satış", "Kurum İçi Finans", "Personel Yönetimi", "Üretim ve Operasyon", "Yönetim"];
+    for (const name of groups) expect(screen.getByRole("button", {name}).getAttribute("aria-expanded")).toBe("false");
+    await user.click(screen.getByRole("button", {name:groups[0]}));
+    await user.click(screen.getByRole("button", {name:groups[1]}));
+    expect(screen.getByRole("button", {name:groups[0]}).getAttribute("aria-expanded")).toBe("true");
+    expect(screen.getByRole("button", {name:groups[1]}).getAttribute("aria-expanded")).toBe("true");
+    await user.click(screen.getByRole("button", {name:groups[0]}));
+    expect(screen.getByRole("button", {name:groups[0]}).className).toContain("contains-active");
+    view.unmount();render(<Workspace />);
+    for (const name of groups) expect(screen.getByRole("button", {name}).getAttribute("aria-expanded")).toBe("false");
+  });
+  it("keeps company access in the top bar and removes the duplicated sidebar selector", async () => {
+    const user = userEvent.setup();
+    const {container} = render(<Workspace />);
+    expect(container.querySelector('.sidebar .workspace-selector')).toBeNull();
+    expect(container.querySelector('.sidebar .nav-group-label')).toBeNull();
+    const company = container.querySelector<HTMLButtonElement>('.top-company button');
+    expect(company).not.toBeNull();
+    await user.click(company!);
+    expect(screen.getByText('Bu prototipte tek demo firma bulunur.')).toBeTruthy();
+  });
   it("yeni müşteri kaydında iptal taslağı korur, onay temizler; yeni satış kaydedilir", async () => {
     const user = userEvent.setup();
     const view = render(<Workspace />);
+    await user.click(screen.getByRole("button", { name: "Finans ve Satış" }));
     await user.click(screen.getByRole("button", { name: /Satışlar/ }));
     await user.click(
       screen.getByRole("button", { name: "Dijital baskı folyo" }),
@@ -54,6 +89,7 @@ describe("Satış taslağı ve müşteri entegrasyonu", () => {
     ).toBe("Deneme Vitrin");
     view.unmount();
     render(<Workspace />);
+    await user.click(screen.getByRole("button", { name: "Finans ve Satış" }));
     await user.click(screen.getByRole("button", { name: /Satışlar/ }));
     expect(
       (screen.getByLabelText("Ürün açıklaması") as HTMLInputElement).value,

@@ -1,0 +1,28 @@
+.people-panel .hr-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:1rem; align-items:end; }
+.people-panel label { display:flex; flex-direction:column; gap:.4rem; min-width:0; }
+.people-panel input,.people-panel select,.people-panel textarea { width:100%; min-width:0; padding:.65rem; font:inherit; color:var(--text); background:var(--card); border:1px solid var(--line); border-radius:.5rem; }
+.people-panel input[type=checkbox] { width:auto; align-self:flex-start; }
+.people-panel button { min-height:2.5rem; padding:.5rem .8rem; white-space:normal; overflow-wrap:anywhere; }
+.people-panel button:not(.btn-primary) { border:1px solid var(--line); border-radius:.5rem; background:var(--card); color:var(--text); }
+.people-panel button:not(:disabled):hover { border-color:var(--accent); }
+.people-panel button:disabled { opacity:.55; cursor:not-allowed; }
+.people-panel .hr-tabs [aria-selected=true] { border-color:var(--accent); color:var(--accent); background:var(--accent-soft); }
+.people-panel .hr-panel { margin-block:1rem; padding:1.25rem; }
+.people-table-scroll { max-width:100%; overflow:auto; margin-block:1rem; }
+.people-table-scroll table { width:100%; min-width:42rem; border-collapse:collapse; }
+.people-table-scroll th,.people-table-scroll td { text-align:start; padding:.8rem; border-bottom:1px solid var(--border,#b8c2cc); }
+.people-panel :focus-visible { outline:3px solid #b57b28; outline-offset:3px; }
+.employee-finance-panel { min-width:0; max-width:100%; padding-block:1rem; }
+.employee-finance-panel [role=alertdialog] { padding:1rem; margin-block:1rem; border:2px solid var(--accent); border-radius:.8rem; background:var(--card); overflow-wrap:anywhere; }
+.employee-finance-panel dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap:1rem; }
+.employee-finance-panel dd { margin:0; font-size:1.2rem; overflow-wrap:anywhere; }
+.employee-finance-panel code { overflow-wrap:anywhere; white-space:normal; }
+.employee-finance-panel .people-table-scroll table { min-width:80rem; }
+.employee-finance-panel .people-table-scroll td { vertical-align:top; min-width:8rem; }
+.employee-finance-panel .people-table-scroll td:nth-child(2) { min-width:16rem; }
+.employee-finance-panel .people-table-scroll td:last-child { min-width:20rem; }
+.personnel-reporting-panel { min-width:0; max-width:100%; }
+.personnel-reporting-panel .people-table-scroll table { min-width:65rem; }
+.personnel-reporting-panel td,.personnel-reporting-panel th { vertical-align:top; min-width:10rem; overflow-wrap:anywhere; }
+.personnel-reporting-panel dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:1rem; }
+.personnel-reporting-panel dd { margin:0; font-size:1.2rem; }

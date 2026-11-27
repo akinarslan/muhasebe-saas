@@ -223,7 +223,7 @@ tbody tr {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 35px;
+  font-size: calc(2.1875rem * var(--ui-text-factor, 1));
   font-weight: 700;
   letter-spacing: -1px;
   z-index: 1;
@@ -232,7 +232,7 @@ tbody tr {
   color: #55d9c5;
 }
 .login-brand > span {
-  font-size: 8px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   letter-spacing: 2px;
   margin-left: 16px;
   font-weight: 500;
@@ -255,12 +255,12 @@ tbody tr {
   pointer-events: none;
 }
 .login-pitch > span {
-  font-size: 9px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   letter-spacing: 2.1px;
   color: #6fcaba;
 }
 .login-pitch h1 {
-  font-size: 46px;
+  font-size: calc(2.875rem * var(--ui-text-factor, 1));
   line-height: 1.13;
   letter-spacing: -1.9px;
   margin: 18px 0 20px;
@@ -271,7 +271,7 @@ tbody tr {
   color: #76d9ca;
 }
 .login-pitch p {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   line-height: 1.9;
   color: #8fa5bf;
 }
@@ -281,7 +281,7 @@ tbody tr {
   border-top: 1px solid #ffffff13;
   padding-top: 23px;
   margin-top: 35px;
-  font-size: 8px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   letter-spacing: 1px;
   color: #728aa9;
 }
@@ -308,21 +308,21 @@ tbody tr {
   max-width: 370px;
 }
 .login-form > .badge {
-  font-size: 8px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   letter-spacing: 1.5px;
   background: #eaf1f2;
   color: #56847c;
   border: 1px solid #d5e6e3;
 }
 .login-form h2 {
-  font-size: 34px;
+  font-size: calc(2.125rem * var(--ui-text-factor, 1));
   letter-spacing: -1.2px;
   line-height: 1.25;
   margin: 25px 0 12px;
   font-weight: 600;
 }
 .login-form > p {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   color: #8290a4;
 }
 .prototype-notice {
@@ -330,7 +330,7 @@ tbody tr {
   display: flex;
   align-items: start;
   gap: 10px;
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   line-height: 1.8;
   border: 1px solid #dce9eb;
   padding: 13px 14px;
@@ -343,7 +343,7 @@ tbody tr {
   margin-top: 3px;
 }
 .login-form > label {
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   color: #63768d;
   margin: 18px 0;
 }
@@ -361,7 +361,7 @@ tbody tr {
   border: 0;
   background: transparent;
   min-height: 44px;
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   color: #52657d;
   box-shadow: none;
 }
@@ -369,13 +369,13 @@ tbody tr {
   width: 100%;
   margin: 10px 0 16px;
   min-height: 45px;
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .login-submit svg {
   margin-left: auto;
 }
 .login-form > small {
-  font-size: 9px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   line-height: 1.8;
   display: block;
   text-align: center;
@@ -389,13 +389,13 @@ tbody tr {
   padding-top: 25px;
   margin-top: 35px;
   color: #9aa8b9;
-  font-size: 7px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   letter-spacing: 0.6px;
 }
 .login-form-zone > footer {
   position: absolute;
   bottom: 25px;
-  font-size: 9px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   color: #97a6b7;
 }
 .dashboard-experience {
@@ -410,7 +410,7 @@ tbody tr {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 9px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   letter-spacing: 1.3px;
   color: var(--muted);
   margin-bottom: 19px;
@@ -423,14 +423,14 @@ tbody tr {
   align-items: center;
 }
 .dashboard-masthead .text-button {
-  font-size: 9px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   letter-spacing: 0;
 }
 .dashboard-experience > .page-heading {
   padding: 10px 0 15px;
 }
 .dashboard-experience .page-heading h1 {
-  font-size: 36px;
+  font-size: calc(2.25rem * var(--ui-text-factor, 1));
 }
 .quick-actions {
   display: grid;
@@ -472,12 +472,12 @@ tbody tr {
 }
 .quick-actions b {
   display: block;
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   font-weight: 600;
 }
 .quick-actions small {
   display: block;
-  font-size: 9px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   color: var(--muted);
   margin-top: 3px;
 }
@@ -493,7 +493,7 @@ tbody tr {
   padding: 18px 18px 0;
 }
 .stat-card > strong {
-  font-size: 27px;
+  font-size: calc(1.6875rem * var(--ui-text-factor, 1));
 }
 .stat-icon {
   width: 34px;
@@ -507,16 +507,16 @@ tbody tr {
   padding-right: 18px;
 }
 .stat-top {
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .stat-bottom > svg {
   width: 45px;
 }
 .stat-bottom > span {
-  font-size: 8px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
 }
 .stat-caption {
-  font-size: 9px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   min-height: 27px;
 }
 .sidebar-profile {
@@ -527,12 +527,12 @@ tbody tr {
   color: #bdcce2;
 }
 .sidebar-profile b {
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   display: block;
   font-weight: 500;
 }
 .sidebar-profile small {
-  font-size: 9px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   display: block;
   color: #7992b4;
   margin-top: 3px;
@@ -555,7 +555,7 @@ tbody tr {
   margin: 14px 0;
 }
 .material-editor > summary {
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   color: var(--accent);
   font-weight: 550;
 }
@@ -571,7 +571,7 @@ tbody tr {
 .material-editor .expense-library-row > button:last-child {
   grid-column: 1/-1;
   justify-self: start;
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .new-product {
   margin: 18px 0;
@@ -582,7 +582,7 @@ tbody tr {
 }
 .new-product > summary {
   color: var(--accent);
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   font-weight: 600;
 }
 .new-product form {
@@ -595,7 +595,7 @@ tbody tr {
   margin-bottom: 24px;
 }
 .roll-option small:last-of-type {
-  font-size: 8px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   white-space: nowrap;
 }
 .rate-panel {
@@ -666,10 +666,10 @@ tbody tr {
     padding: 16px 13px 0;
   }
   .stat-card > strong {
-    font-size: 21px;
+    font-size: calc(1.1875rem * var(--ui-text-factor, 1));
   }
   .stat-top {
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .stat-icon {
     width: 29px;
@@ -683,16 +683,16 @@ tbody tr {
     margin-left: -13px;
     margin-right: -13px;
     padding: 9px 13px;
-    font-size: 9px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .stat-caption {
-    font-size: 8px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .stat-bottom > svg {
     width: 33px;
   }
   .stat-bottom > span {
-    font-size: 7px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .quick-actions > button {
     padding: 13px;
@@ -702,7 +702,7 @@ tbody tr {
     padding: 35px 40px;
   }
   .login-pitch h1 {
-    font-size: 40px;
+    font-size: calc(2.5rem * var(--ui-text-factor, 1));
   }
   .login-form-zone {
     padding: 50px 35px;
@@ -737,10 +737,10 @@ tbody tr {
     padding: 45px 28px;
   }
   .login-pitch h1 {
-    font-size: 36px;
+    font-size: calc(2.25rem * var(--ui-text-factor, 1));
   }
   .login-form h2 {
-    font-size: 30px;
+    font-size: calc(1.875rem * var(--ui-text-factor, 1));
   }
   .login-orbit {
     min-height: 300px;
@@ -755,7 +755,7 @@ tbody tr {
     margin-top: 8px;
   }
   .dashboard-experience .page-heading h1 {
-    font-size: 32px;
+    font-size: calc(2rem * var(--ui-text-factor, 1));
   }
 }
 @media (max-width: 760px) {
@@ -768,10 +768,10 @@ tbody tr {
     min-height: 193px;
   }
   .stat-card > strong {
-    font-size: 27px;
+    font-size: calc(1.6875rem * var(--ui-text-factor, 1));
   }
   .stat-top {
-    font-size: 12px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .stat-icon {
     width: 35px;
@@ -785,16 +785,16 @@ tbody tr {
     margin-left: -18px;
     margin-right: -18px;
     padding: 10px 18px;
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .stat-bottom > span {
-    font-size: 8px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .stat-bottom > svg {
     width: 45px;
   }
   .stat-caption {
-    font-size: 9px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .quick-actions {
     gap: 8px;
@@ -804,7 +804,7 @@ tbody tr {
     padding: 12px;
   }
   .quick-actions b {
-    font-size: 11px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .quick-actions small {
     display: none;
@@ -819,7 +819,7 @@ tbody tr {
     border-radius: 8px;
   }
   .dashboard-masthead {
-    font-size: 8px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .compass-background {
     width: 440px;
@@ -843,7 +843,7 @@ tbody tr {
     opacity: 0.9;
   }
   .login-pitch h1 {
-    font-size: 42px;
+    font-size: calc(2.625rem * var(--ui-text-factor, 1));
   }
   .login-signals {
     margin-top: 25px;
@@ -856,7 +856,7 @@ tbody tr {
     max-width: 440px;
   }
   .login-trust {
-    font-size: 8px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .skeleton-cards {
     grid-template-columns: repeat(2, 1fr);
@@ -864,16 +864,16 @@ tbody tr {
 }
 @media (max-width: 540px) {
   .dashboard-masthead {
-    font-size: 7px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
     letter-spacing: 0.8px;
     gap: 10px;
   }
   .dashboard-masthead .text-button {
-    font-size: 8px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
     white-space: nowrap;
   }
   .dashboard-experience .page-heading h1 {
-    font-size: 30px;
+    font-size: calc(1.875rem * var(--ui-text-factor, 1));
   }
   .quick-actions > button {
     padding: 11px 9px;
@@ -881,7 +881,7 @@ tbody tr {
     border-radius: 9px;
   }
   .quick-actions b {
-    font-size: 9px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .quick-actions > button > svg:first-child {
     width: 24px;
@@ -892,11 +892,11 @@ tbody tr {
     padding: 15px 13px 0;
   }
   .stat-card > strong {
-    font-size: 23px;
+    font-size: calc(1.4375rem * var(--ui-text-factor, 1));
     letter-spacing: -0.8px;
   }
   .stat-top {
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .stat-icon {
     height: 29px;
@@ -910,16 +910,16 @@ tbody tr {
     margin-right: -13px;
     width: calc(100% + 26px);
     padding: 10px 13px;
-    font-size: 9px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .stat-bottom > span {
-    font-size: 7px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .stat-bottom > svg {
     width: 28px;
   }
   .stat-caption {
-    font-size: 8px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .material-editor {
     padding: 10px;
@@ -943,7 +943,7 @@ tbody tr {
     padding: 28px;
   }
   .login-brand {
-    font-size: 30px;
+    font-size: calc(1.875rem * var(--ui-text-factor, 1));
   }
   .login-orbit {
     width: 330px;
@@ -953,29 +953,29 @@ tbody tr {
     min-height: 270px;
   }
   .login-pitch h1 {
-    font-size: 39px;
+    font-size: calc(2.4375rem * var(--ui-text-factor, 1));
   }
   .login-pitch p {
-    font-size: 11px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .login-pitch > span {
-    font-size: 8px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .login-signals {
-    font-size: 7px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .login-form-zone {
     padding: 45px 25px 75px;
   }
   .login-form h2 {
-    font-size: 31px;
+    font-size: calc(1.9375rem * var(--ui-text-factor, 1));
   }
   .login-trust {
-    font-size: 6px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
     gap: 10px;
   }
   .login-form-zone > footer {
-    font-size: 8px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .workspace-skeleton {
     padding: 30px 15px;
@@ -988,4 +988,112 @@ tbody tr {
 .compass-background {
   right: 0;
   max-width: 100%;
+}
+
+/* C6.1 server-verified security feedback, shared by account and invite modal. */
+.step-up-success {
+  margin: 1rem 0;
+  padding: 1.25rem;
+  border: 1px solid #9de2c8;
+  border-radius: 16px;
+  background: #eefbf5;
+  color: #12523b;
+}
+.step-up-success > svg {
+  color: #159466;
+}
+.step-up-success h3 {
+  margin-top: 0.6rem;
+}
+.step-up-modal {
+  position: fixed;
+  z-index: 91;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(480px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  background: var(--card, #fff);
+  color: var(--text, #14243a);
+  padding: 24px;
+  border-radius: 20px;
+  box-shadow: 0 24px 70px #071b4150;
+}
+.step-up-modal form {
+  display: grid;
+  gap: 14px;
+}
+.step-up-modal label {
+  display: grid;
+  gap: 7px;
+  font-weight: 600;
+}
+.step-up-modal input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+}
+.cloud-table td > small {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+}
+.drawer-body > [role="alert"] {
+  padding: 12px;
+  border: 1px solid #f3bdc0;
+  border-radius: 10px;
+  background: #fff4f4;
+  color: #991b1b;
+  overflow-wrap: anywhere;
+}
+/* SearchField owns the single frame; inner controls never paint a second ring. */
+.pusula-search {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 360px);
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--muted);
+}
+.pusula-search:focus-within {
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring);
+}
+.pusula-search > input,
+.pusula-search > input:focus,
+.pusula-search > input:focus-visible {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+}
+.search-field input:focus-visible,
+.top-search input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.top-search:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (max-width: 760px) {
+  .cloud-toolbar > .pusula-search {
+    flex: 1 1 100%;
+  }
 }

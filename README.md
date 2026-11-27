@@ -1,12 +1,14 @@
-﻿# Pusula — Muhasebe SaaS ve Maliyet Atölyesi v0.2.2
+# Pusula — Muhasebe SaaS ve Maliyet Atölyesi
 
-Pusula is an open-source accounting and business management project designed for small and medium-sized businesses. Its current local prototype brings together customer and sales management, cost calculations, receivables, payment planning, and financial dashboards. The longer-term roadmap includes inventory workflows, secure cloud storage, AI-assisted voice interactions, and modular SaaS capabilities. These planned features are not yet production-ready.
+Pusula is an open-source accounting and business management project for small and medium-sized businesses. It includes a protected development workspace with PostgreSQL, Better Auth/TOTP, scoped authorization, procurement and financial ledgers. Personnel finance and reporting have local acceptance against disposable PostgreSQL fixtures; production rollout and live migrations remain separately gated. Planned capabilities and acceptance limits are tracked in ROADMAP.md and LAST_REPORT.md.
 
-Türkçe, Next.js App Router tabanlı yerel prototip. Müşteri/satış/malzeme verileri tarayıcıda; TCMB kur hizmeti sunucudadır. Veritabanı, tam kullanıcı kimlik doğrulaması, gerçek ödeme ve resmî muhasebe entegrasyonu içermez.
+Türkçe Next.js uygulaması. Ayrı yerel demo korunur; geliştirme çalışma alanında PostgreSQL, gerçek oturum/TOTP ve tenant/firma/faaliyet kapsamlı izinler vardır. Finans ve personel kabulünün kapsamı [son raporda](LAST_REPORT.md), kalan işler [yol haritasında](ROADMAP.md) açıklanır. Banka/ödeme sağlayıcısı ve yasal bordro entegrasyonu yoktur. Yerel kabul canlı kullanım onayı değildir.
+
+[Neon ve kurulum](docs/architecture/NEON_CLOUD.md), [kimlik ve yetkiler](docs/security/AUTHORIZATION.md), [Master kurulumu](docs/security/MASTER_ADMIN_SETUP.md). Aşağıdaki demo notları tarihsel yerel prototipin davranışlarını da içerir.
 
 ## Kurulum
 
-v0.2.2 giriş tasarımını görmek için `/login` adresini açın. Gerçek kimlik doğrulama yoktur; demo bağlantısı çalışma alanına gider. Dashboard pusulası tercihle kapatılır; işlem ekranlarında büyük pusula bulunmaz.
+`/login` gerçek giriş, `/app` doğrulanmış bulut başlangıcı, `/account/security` MFA, `/admin/users` kullanıcı/izin yönetimidir. `/` ayrı localStorage demosudur; pusula tercihi korunur.
 
 Ham metin sayısal giriş, Decimal aritmetiği, LAN HTTP için ID fallback ve bir defalık `pusula.backup.v020` ham yerel yedeği eklendi. `1000`, `0.50`, `1,25` desteklenir; boş/geçersiz fiyatlar sıfır kabul edilmez. Binlik ayırıcı kullanmadan giriş yapın; gösterimde Türkçe para formatı kullanılır.
 
@@ -62,7 +64,7 @@ Her satış/teklif malzeme, varyant, birim, tüketim, USD birim maliyeti, giderl
 
 `GET /api/exchange-rate` sunucudan [TCMB XML](https://www.tcmb.gov.tr/kurlar/today.xml) alır; USD `ForexSelling / Unit` kullanır. Bu son yayımlanan gösterge kurudur, gerçek zamanlı piyasa kuru değildir. Yayın tarihi ve son başarılı çekilme zamanı gösterilir. Hata halinde `.data/exchange-rates.json` içindeki son başarılı TCMB kuru eski olabileceği uyarısıyla döner. Önbellek yoksa 503 döner; kur uydurulmaz ve fiyat sabitleme/satış kaydı kapalıdır. Hafta sonu/tatilde önceki yayın günü normal olabilir.
 
-Manuel kur için `.env.example` dosyasını `.env.local` olarak kopyalayıp `PUSULA_RATE_ADMIN_TOKEN` (en az 24 karakterlik benzersiz gizli anahtar) ve `PUSULA_RATE_ADMIN_NAME` tanımlayın; sunucuyu yeniden başlatın. Arayüzde **Yetkili manuel kur gir** üzerinden kur, gerekçe ve anahtarı gönderin. `POST /api/exchange-rate` anahtarı sunucuda sabit zamanlı karşılaştırır. Anahtar tarayıcıda/denetim dosyasında saklanmaz, gönderim sonrası formdan temizlenir. Yetkili adı, gerekçe, kur ve tarih denetim dosyasına yazılır. Ortam anahtarı yoksa manuel endpoint kapalıdır. Manuel kayıt TCMB önbelleğini ezmez; **TCMB kurunu yenile** TCMB kaynağına döner.
+Eski shared-token manuel kur POST yolu kapalıdır. TCMB GET/demo hesapları korunur. Gerçek manuel kur yalnız `/api/cloud/exchange-rate` üzerinden session + `exchange.manual` + taze parola/TOTP doğrulamasıyla tenant kapsamına kaydedilir. `.env.local` dosyasını silmeyin veya örnek dosyayla üzerine yazmayın.
 
 `.data/` yazılabilir olmalıdır. Yazımlar tek süreçte sıraya alınır ve geçici dosyadan atomik rename kullanır. Geçici sunucu diskinde veya çok sunuculu dağıtımda ortak kalıcılık garanti edilmez. Bu token kontrolü yalnızca manuel kur endpoint'ini korur; gerçek kullanıcı/rol/tenant güvenliği değildir.
 
@@ -87,3 +89,16 @@ Doğrulama sonuçları ve sınırlar için `LAST_REPORT.md` dosyasına bakın.
 ## Ürün ve mimari belgeler
 
 [ROADMAP](ROADMAP.md) · [ARCHITECTURE](ARCHITECTURE.md) · [GitHub ilk README kaydı](docs/history/GITHUB_README_20261015.md)
+
+## Sprint C kullanım ve kontroller
+
+Mevcut development kurulumu için: `npm run db:migrate`, `npm run db:migrate:test`, `npm run auth:setup`, `npm run auth:roles`. Bu komutlar production hedefini reddeder. İlk gerçek yönetici için özel yerel bootstrap dosyasını doldurup `npm run auth:bootstrap`; ardından MFA kurulumu yapın. [Ayrıntılı adımlar](docs/security/MASTER_ADMIN_SETUP.md).
+
+`npm run auth:test` gerçek izole Neon test DB'sindeki C1–C6.1 kapılarını sıralı çalıştırır. `npm run test:e2e:auth` ayrı 3100 portu/test DB'si ve şifreli hayalî fixture'larla browser akışını doğrular; auth trace/video kapalıdır. `npm run test:e2e` mevcut demo regresyonlarını 3000 portunda çalıştırır. Bu iki sunucunun build çıktıları ayrıdır.
+
+Resend sunucu taşıyıcısı eklendi; doğrulanmış test alıcısı ve domain gereksinimleri [Resend kurulumunda](docs/security/RESEND_SETUP.md). Şifreli development taşıyıcısı korunur; API kabulü alıcıya teslim onayı değildir. Development hedef guard'ları değiştirilmeden production dağıtımı yapılmaz.
+## Sprint D — gerçek işletme alanı
+
+`/` yerel demo olarak korunur; `/app` gerçek Neon kayıtlarıdır. Müşteri, malzeme/varyant/USD fiyat geçmişi, ürün/gider, teklif revizyonu ve ilişkisel satış/vade planları sunucu scope/izin kontrolüyle çalışır. Sunucu Decimal hesabı ve immutable kur/maliyet snapshot'ı otoritedir. Gerçek tahsilat/kasa/stok hareketleri oluşturulmaz.
+
+Kontrollü import ve sınırları: [LOCAL_TO_NEON](docs/migration/LOCAL_TO_NEON.md). Gerçek kaynaklar otomatik taşınmaz; eski finansal arşiv için ilişki ve tarihsel katalogları doğrulanmış normalize dosya gerekir. Yerel veriler silinmez. Test komutu: `npm run cloud:test`; tüm browser testleri ayrı test DB'sinde3100 portunu kullanır. Son sonuçlar LAST_REPORT.md'dedir; Sprint E ve production kabulü ayrı aşamadır.

@@ -1,0 +1,408 @@
+{
+  "status": "PASS",
+  "checks": [
+    "real-Chrome-period-preparation-readonly",
+    "real-Chrome-confirmed-Tahakkuk",
+    "real-Chrome-confirmed-Prim",
+    "real-Chrome-confirmed-Fazla mesai",
+    "real-Chrome-confirmed-Maaş öde",
+    "real-Chrome-confirmed-Avans mahsup",
+    "real-Chrome-period-components-and-remaining-15000",
+    "real-Chrome-statement-authorized-view",
+    "real-Chrome-advance-authorized-view",
+    "real-Chrome-work-authorized-view",
+    "real-Chrome-reimbursement-authorized-view",
+    "real-Chrome-annual-authorized-view",
+    "real-Chrome-salary-authorized-view",
+    "real-Chrome-periods-authorized-view",
+    "real-Chrome-server-PDF-preview",
+    "real-Chrome-.xlsx-download",
+    "real-Chrome-.csv-download",
+    "real-Chrome-refresh-preserves-canonical-period",
+    "actual-Next-process-restart-preserves-canonical-period-and-session",
+    "sixteen-actual-Chrome-viewport-theme-scale-cases-controlled-table-scroll",
+    "no-personnel-finance-values-in-localStorage",
+    "real-Chrome-revoke-clears-sensitive-state-and-denies-repeat-read-export",
+    "real-Chrome-view-allowed-export-denied-profile",
+    "real-Chrome-explicit-DENY-report-profile",
+    "company-change-clears-old-sensitive-personnel-view"
+  ],
+  "cases": [
+    {
+      "width": 1366,
+      "height": 768,
+      "theme": "light",
+      "fontSize": 16,
+      "scale": 100,
+      "pageOverflow": 0,
+      "closedMenus": 5,
+      "tableScrollers": [
+        {
+          "client": 1046,
+          "scroll": 1046
+        },
+        {
+          "client": 1046,
+          "scroll": 2971
+        },
+        {
+          "client": 1046,
+          "scroll": 1709
+        }
+      ]
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "theme": "light",
+      "fontSize": 20,
+      "scale": 150,
+      "pageOverflow": 0,
+      "closedMenus": 5,
+      "tableScrollers": [
+        {
+          "client": 886,
+          "scroll": 1560
+        },
+        {
+          "client": 886,
+          "scroll": 4708
+        },
+        {
+          "client": 886,
+          "scroll": 2975
+        }
+      ]
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "theme": "dark",
+      "fontSize": 16,
+      "scale": 100,
+      "pageOverflow": 0,
+      "closedMenus": 5,
+      "tableScrollers": [
+        {
+          "client": 1046,
+          "scroll": 1046
+        },
+        {
+          "client": 1046,
+          "scroll": 2971
+        },
+        {
+          "client": 1046,
+          "scroll": 1709
+        }
+      ]
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "theme": "dark",
+      "fontSize": 20,
+      "scale": 150,
+      "pageOverflow": 0,
+      "closedMenus": 5,
+      "tableScrollers": [
+        {
+          "client": 886,
+          "scroll": 1560
+        },
+        {
+          "client": 886,
+          "scroll": 4708
+        },
+        {
+          "client": 886,
+          "scroll": 2975
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "theme": "light",
+      "fontSize": 16,
+      "scale": 100,
+      "pageOverflow": 0,
+      "closedMenus": 5,
+      "tableScrollers": [
+        {
+          "client": 1600,
+          "scroll": 1600
+        },
+        {
+          "client": 1600,
+          "scroll": 2971
+        },
+        {
+          "client": 1600,
+          "scroll": 1709
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "theme": "light",
+      "fontSize": 20,
+      "scale": 150,
+      "pageOverflow": 0,
+      "closedMenus": 5,
+      "tableScrollers": [
+        {
+          "client": 1440,
+          "scroll": 1560
+        },
+        {
+          "client": 1440,
+          "scroll": 4708
+        },
+        {
+          "client": 1440,
+          "scroll": 2975
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "theme": "dark",
+      "fontSize": 16,
+      "scale": 100,
+      "pageOverflow": 0,
+      "closedMenus": 5,
+      "tableScrollers": [
+        {
+          "client": 1600,
+          "scroll": 1600
+        },
+        {
+          "client": 1600,
+          "scroll": 2971
+        },
+        {
+          "client": 1600,
+          "scroll": 1709
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "theme": "dark",
+      "fontSize": 20,
+      "scale": 150,
+      "pageOverflow": 0,
+      "closedMenus": 5,
+      "tableScrollers": [
+        {
+          "client": 1440,
+          "scroll": 1560
+        },
+        {
+          "client": 1440,
+          "scroll": 4708
+        },
+        {
+          "client": 1440,
+          "scroll": 2975
+        }
+      ]
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "theme": "light",
+      "fontSize": 16,
+      "scale": 100,
+      "pageOverflow": 0,
+      "closedMenus": 5,
+      "tableScrollers": [
+        {
+          "client": 2240,
+          "scroll": 2240
+        },
+        {
+          "client": 2240,
+          "scroll": 2971
+        },
+        {
+          "client": 2240,
+          "scroll": 2240
+        }
+      ]
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "theme": "light",
+      "fontSize": 20,
+      "scale": 150,
+      "pageOverflow": 0,
+      "closedMenus": 5,
+      "tableScrollers": [
+        {
+          "client": 2080,
+          "scroll": 2080
+        },
+        {
+          "client": 2080,
+          "scroll": 4708
+        },
+        {
+          "client": 2080,
+          "scroll": 2975
+        }
+      ]
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "theme": "dark",
+      "fontSize": 16,
+      "scale": 100,
+      "pageOverflow": 0,
+      "closedMenus": 5,
+      "tableScrollers": [
+        {
+          "client": 2240,
+          "scroll": 2240
+        },
+        {
+          "client": 2240,
+          "scroll": 2971
+        },
+        {
+          "client": 2240,
+          "scroll": 2240
+        }
+      ]
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "theme": "dark",
+      "fontSize": 20,
+      "scale": 150,
+      "pageOverflow": 0,
+      "closedMenus": 5,
+      "tableScrollers": [
+        {
+          "client": 2080,
+          "scroll": 2080
+        },
+        {
+          "client": 2080,
+          "scroll": 4708
+        },
+        {
+          "client": 2080,
+          "scroll": 2975
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "fontSize": 16,
+      "scale": 100,
+      "pageOverflow": 0,
+      "closedMenus": 5,
+      "tableScrollers": [
+        {
+          "client": 366,
+          "scroll": 1040
+        },
+        {
+          "client": 366,
+          "scroll": 2971
+        },
+        {
+          "client": 366,
+          "scroll": 1709
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "fontSize": 20,
+      "scale": 150,
+      "pageOverflow": 0,
+      "closedMenus": 5,
+      "tableScrollers": [
+        {
+          "client": 354,
+          "scroll": 1560
+        },
+        {
+          "client": 354,
+          "scroll": 4708
+        },
+        {
+          "client": 354,
+          "scroll": 2975
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "fontSize": 16,
+      "scale": 100,
+      "pageOverflow": 0,
+      "closedMenus": 5,
+      "tableScrollers": [
+        {
+          "client": 366,
+          "scroll": 1040
+        },
+        {
+          "client": 366,
+          "scroll": 2971
+        },
+        {
+          "client": 366,
+          "scroll": 1709
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "fontSize": 20,
+      "scale": 150,
+      "pageOverflow": 0,
+      "closedMenus": 5,
+      "tableScrollers": [
+        {
+          "client": 354,
+          "scroll": 1560
+        },
+        {
+          "client": 354,
+          "scroll": 4708
+        },
+        {
+          "client": 354,
+          "scroll": 2975
+        }
+      ]
+    }
+  ],
+  "pageErrors": [],
+  "actualChrome": true,
+  "actualAuth": true,
+  "actualMfa": true,
+  "externalNetworkBlocked": true,
+  "processRestart": true,
+  "physicalPrinter": "NOT_RUN",
+  "excelDesktop": "NOT_RUN"
+}

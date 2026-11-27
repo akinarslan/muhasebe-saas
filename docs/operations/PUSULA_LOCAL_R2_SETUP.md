@@ -1,0 +1,13 @@
+# Disposable PostgreSQL R2 kabulü
+
+Bu komutlar yalnız sentetik loopback fixture içindir. `.env` yüklenmez, provider DSN kabul edilmez; canlı Neon kurulum prosedürü değildir.
+
+`npm run db:local:acceptance` dört ayrı PostgreSQL 18.6 kümesini oluşturur: boş kurulum, M015, M016 ve M017 başlangıçları. Her kümede cluster yöneticisi yalnız provisioning ve bağımsız doğrulama yapar. Gerçek Prisma migration işlemleri `fixture_migrator` ile yürür: NOSUPERUSER, NOBYPASSRLS, NOCREATEDB, NOINHERIT; kendi veritabanı/şemasının owner'ıdır. CREATEROLE, canonical M016/M017'nin geçici executor rollerini oluşturması için gereklidir. Runtime rolü tablo owner değildir ve bu yetkilere sahip değildir. Testler bitince yalnız bu çağrının oluşturduğu kümeler durdurulur; kanıtlar `.data/r2-fixtures/` ve `reports/` içinde kalır.
+
+Mevcut fixture için tekrar kurulum: `npm run db:local:setup -- .data/r2-fixtures/<fixture-id>/target.json`. Bu işlem fixture sunucusu çalışırken kullanılmalıdır. Marker `.data/r2-fixtures` içinde, symlink olmayan dizinde bulunmalıdır. Host, port, veritabanı ve migration rolü doğrulanır. Cluster data directory hem provisioning sırasında admin SQL'iyle hem her setup çağrısında yalnız bu ayarı okuyan `r2_fixture_control.data_directory()` test fonksiyonuyla doğrulanır. Fonksiyon migration rolüne genel ayar okuma veya superuser yetkisi vermez; public erişimi kapalıdır ve tenant şemasından ayrıdır. Marker elle üretim hedefi gösterecek biçimde değiştirilmemelidir. Genel kullanıcı veya servis için yetki atamaz.
+
+Sıra: M001–M010; katalog rol şablonları; M011–M015; yalnız rol seed'inin idempotent tekrarı; M016; tam izin/rol-izin katalog seed'i; yalnız yerel inceleme işaretiyle M017. M016 öncesinde tam izin seed'i çalıştırılmaz. M017 inceleme işareti canonical korumanın yerel kabul için istediği değerdir; uygulamanın `ACCOUNTING_CLOUD_REVIEW_REQUIRED` kapısını açmaz.
+
+Her aşamada gerçek `_prisma_migrations` kayıtları ve canonical dosyaların SHA-256 değerleri karşılaştırılır. Bitmemiş, geri alınmış, beklenmedik veya checksum'u değişmiş geçmiş bulunduğunda işlem durur. History INSERT/UPDATE veya `migrate resolve` kullanılmaz. Yarıda kalan gerçek migration için manuel başarı etiketi verilmez. Tekrar kurulum eski ekonomik verileri silmez; destructive rollback yoktur.
+
+Gereksinimler: mevcut `.data/tools/postgresql18-fixture-server/bin` PostgreSQL 18.6 dosyaları, Node ve proje bağımlılıkları. Windows süreç çalıştırma izni gerekebilir. Antivirüs kapatılmaz, klasör istisnası eklenmez. Dosya kilidi/EPERM görülürse hatayı ve tam yolu kaydedin; yalnız görevin kendi test süreçlerini durdurun. Test DB'lerinde gerçek müşteri/personel veya gerçek credential kullanmayın.
