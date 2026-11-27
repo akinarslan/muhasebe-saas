@@ -24,9 +24,11 @@ import type {
   RateSnapshot,
 } from "@/lib/pricing-types";
 import { money } from "@/lib/finance";
-import { user } from "@/lib/mock";
+import { user, entity } from "@/lib/mock";
 import { CatalogManager } from "./catalog-manager";
 import { Button } from "./ui/button";
+import { DocumentActions } from "./document-actions";
+import { snapshotDocument, snapshotCost } from "@/lib/document-adapters";
 export function CostCalculator({
   catalog,
   onCatalogChange,
@@ -64,6 +66,7 @@ export function CostCalculator({
   );
   const [manage, setManage] = useState(false);
   const [error, setError] = useState("");
+  const [documentSnapshot,setDocumentSnapshot]=useState<CostSnapshot|null>(null);
   const update = (patch: Partial<PricingInput>) =>
     setInput({ ...input, ...patch });
   const changeMaterial = (id: string, p: Partial<MaterialUse>) =>
@@ -708,7 +711,7 @@ export function CostCalculator({
           </label>
           <div className="actual-margin">
             <span>
-              Gerçek kâr: {result ? money(result.profitUsd, "USD") : "—"}
+              Tahmini iş kârı: {result ? money(result.profitUsd, "USD") : "—"}
             </span>
             <b className={(result?.actualMargin ?? 0) < 0 ? "error" : ""}>
               Marj %{result ? result.actualMargin.toFixed(2) : "—"}
@@ -761,6 +764,8 @@ export function CostCalculator({
             Kur, malzemeler ve giderler birlikte kopyalanır. Sonraki maliyet
             değişiklikleri bu kaydı değiştirmez.
           </p>
+          {!catalogReadOnly && <Button variant="outline" disabled={!rate||!result} onClick={()=>{try{if(rate)setDocumentSnapshot(pricingSnapshot(input,catalog,rate,user.name));}catch(e){setError(e instanceof Error?e.message:"Belge hazırlanamadı.");}}}>Belge önizleme</Button>}
+          {documentSnapshot && <DocumentActions key={documentSnapshot.createdAt} autoOpen source={{demo:snapshotDocument(documentSnapshot,entity,{name:"Müşteri seçiniz"}),internal:snapshotCost(documentSnapshot)}}/>}
         </aside>
       </div>
     </div>

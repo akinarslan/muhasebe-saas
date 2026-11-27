@@ -1,5 +1,12 @@
 "use client";
-import { useEffect, useState, useRef, type FormEvent } from "react";
+import { internalFinanceNavigation } from "@/lib/internal-finance-navigation";
+import { hrNavigation, type HrView } from "@/lib/hr-navigation";
+import { HrWorkspace } from "./hr-workspace";
+import { PeoplePanel } from "./people-panel";
+import { DocumentActions } from "./document-actions";
+import { RatePanel } from "./rate-panel";
+import { useEffect, useEffectEvent, useState, useRef, useSyncExternalStore, type FormEvent } from "react";
+import { readNavigationLocation, writeNavigationLocation } from "@/lib/navigation-location";
 import Link from "next/link";
 import * as Dialog from "@radix-ui/react-dialog";
 import {
@@ -17,12 +24,18 @@ import {
   Building2,
   Coins,
   Truck,
+  ChevronDown,
+  Factory,
 } from "lucide-react";
 import { CustomerDrawer } from "./customer-drawer";
 import { SupplierDesk } from "./supplier-desk";
 import { InventoryDesk } from "./inventory-desk";
 import { PurchaseDesk } from "./purchase-desk";
 import { FinanceDesk } from "./finance-desk";
+import { FinanceQuickActions } from "./finance-quick-actions";
+import type { FinanceEntry } from "@/lib/cloud/finance-ui";
+import { AppearanceMenu } from "./appearance-settings";
+import { useCloudWorkspace, type ListKey, type WorkspaceSeed, type WorkspaceMetadata } from "./use-cloud-workspace";
 import { submitTrackedSale, saleOutcome, salePendingKey } from "@/lib/cloud/tracked-sale";
 import { CostCalculator } from "./cost-calculator";
 import { Button } from "./ui/button";
@@ -42,6 +55,7 @@ import type {
 } from "@/lib/pricing-types";
 
 type Metadata = {
+  selectedCompany?: string | null;
   companies: { id: string; name: string }[];
   activities: { id: string; name: string; legalEntityId: string }[];
 };
@@ -139,19 +153,20 @@ const empty: Loaded = {
   sales: [],
 };
 class CloudError extends Error {
-  constructor(public code: string) {
+  constructor(public code: string, public status?: number) {
     super(code);
   }
 }
-async function api(path: string, method = "GET", body?: unknown) {
+async function api(path: string, method = "GET", body?: unknown, signal?: AbortSignal) {
   const r = await fetch(`/api/cloud/${path}`, {
     method,
     cache: "no-store",
+    ...(method === "GET" ? { signal } : {}),
     headers: { "Content-Type": "application/json" },
     ...(body ? { body: JSON.stringify(body) } : {}),
   });
   const value = await r.json();
-  if (!r.ok) throw new CloudError(value.error ?? "SERVICE_UNAVAILABLE");
+  if (!r.ok) throw new CloudError(value.error ?? "SERVICE_UNAVAILABLE", r.status);
   return value;
 }
 const errorText = (e: unknown) =>
@@ -184,23 +199,43 @@ const modules = [
   { id: "finance", name: "Cari ve Finans", icon: Coins },
   { id: "imports", name: "Veri aktarımı", icon: Upload },
 ];
-export function CloudDesk() {
+const subscribeNavigationReady = () => () => {};
+export function CloudDesk({peopleEnabled=false}:{peopleEnabled?:boolean}) {
+  const ready = useSyncExternalStore(subscribeNavigationReady, () => true, () => false);
+  return ready ? <LoadedCloudDesk peopleEnabled={peopleEnabled} /> : <section aria-busy="true" aria-label="Çalışma alanı yükleniyor" />;
+}
+function LoadedCloudDesk({peopleEnabled}:{peopleEnabled:boolean}) {
+  const [initialView] = useState(() => readNavigationLocation("customers", [
+    ...modules.map(m=>m.id), ...internalFinanceNavigation.map(n=>`finance:${n.view}`), ...hrNavigation.map(n=>`hr:${n.id}`),
+  ]));
+  const [financeEntry, setFinanceEntry] = useState<FinanceEntry | undefined>(() => {
+    const entry=internalFinanceNavigation.find(n=>initialView===`finance:${n.view}`);
+    return entry ? {view:entry.view} : undefined;
+  });
+  const [internalExpanded,setInternalExpanded]=useState(false);
+  const [hrExpanded,setHrExpanded]=useState(false);
+  const [salesExpanded,setSalesExpanded]=useState(false);
+  const [operationsExpanded,setOperationsExpanded]=useState(false);
+  const [managementExpanded,setManagementExpanded]=useState(false);
+  const [hrView,setHrView]=useState<HrView|null>(()=>hrNavigation.find(n=>initialView===`hr:${n.id}`)?.id??null);
+  const [financeEntryRevision, setFinanceEntryRevision] = useState(0);
   const rateGeneration = useRef(0);
   const [salePending, setSalePending] = useState("");
   const [supplierDirty, setSupplierDirty] = useState(false);
   const [purchaseDirty, setPurchaseDirty] = useState(false);
   const [inventoryDirty,setInventoryDirty]=useState(false);
   const [editorKey, setEditorKey] = useState(createId);
+  const [activityCompany, setActivityCompany] = useState("");
+  const [metadataReady, setMetadataReady] = useState(false);
+  const [initialSeed, setInitialSeed] = useState<WorkspaceSeed<Loaded>>();
   const [metadata, setMetadata] = useState<Metadata>({
       companies: [],
       activities: [],
     }),
     [company, setCompany] = useState(""),
     [activity, setActivity] = useState(""),
-    [tab, setTab] = useState("customers"),
-    [data, setData] = useState<Loaded>(empty),
+    [tab, setTab] = useState(initialView.startsWith("finance:") ? "finance" : initialView.startsWith("hr:") ? "customers" : initialView),
     [revision, setRevision] = useState(0),
-    [loadedScope, setLoadedScope] = useState(""),
     [error, setError] = useState(""),
     [notice, setNotice] = useState(""),
     [busy, setBusy] = useState(false),
@@ -276,9 +311,23 @@ export function CloudDesk() {
     } | null>(null);
   const scope = { legalEntityId: company, activityId: activity || null },
     scopeKey = `${company}:${activity}`,
-    ready = loadedScope === scopeKey,
-    can = (action: string) => ready && data.actions.includes(action),
     query = `company=${company}${activity ? `&activity=${activity}` : ""}`;
+  const requested: ListKey[] = job
+    ? ["customers", "materials", "products", "expenses", ...(tab === "quotes" ? ["quotes" as const] : ["sales" as const])]
+    : ({ customers: ["customers"], materials: ["materials"], products: ["products"],
+      expenses: ["expenses"], quotes: ["customers", "quotes"], sales: ["customers", "sales"],
+      suppliers: ["materials"], finance: ["customers"] } as Record<string, ListKey[]>)[tab] ?? [];
+  const { data, ready: listsReady, loaded, error: loadError, invalidate, clear, metadata: workspaceMetadata } = useCloudWorkspace<Loaded>(scopeKey, query, company, requested, revision, empty, api, initialSeed);
+  const ready = listsReady && activityCompany === company;
+  const scopeReads = useRef<AbortController | null>(null);
+  useEffect(() => {
+    const controller = new AbortController();
+    scopeReads.current = controller;
+    return () => { controller.abort(); scopeReads.current?.abort(); };
+  }, [scopeKey]);
+  const
+    can = (action: string) => ready && data.actions.includes(action),
+    loadCount = (resource: ListKey) => loaded.includes(resource) ? data[resource].length : "Henüz yüklenmedi";
   useEffect(() => {
     let live = true;
     Promise.resolve().then(() => { if (live) setSalePending(sessionStorage.getItem(salePendingKey({ legalEntityId: company, activityId: activity || null })) || ""); });
@@ -286,11 +335,17 @@ export function CloudDesk() {
   }, [company, activity]);
   useEffect(() => {
     let active = true;
-    api("context")
-      .then((m: Metadata) => {
+    const controller = new AbortController();
+    api("workspace/bootstrap", "GET", undefined, controller.signal)
+      .then((m: WorkspaceMetadata & Pick<Loaded, "actions" | "customers">) => {
         if (active) {
-          setMetadata(m);
-          setCompany(m.companies[0]?.id ?? "");
+          const metadata = { companies: m.companies, selectedCompany: m.selectedCompany, activities: m.activities };
+          setMetadata(metadata);
+          setMetadataReady(true);
+          const selected = m.selectedCompany ?? m.companies[0]?.id ?? "";
+          setInitialSeed({ scope: `${selected}:`, actions: m.actions, customers: m.customers, metadata });
+          setActivityCompany(selected);
+          setCompany(selected);
         }
       })
       .catch((e) => {
@@ -298,56 +353,87 @@ export function CloudDesk() {
       });
     return () => {
       active = false;
+      controller.abort();
     };
   }, []);
   useEffect(() => {
-    if (!company) return;
     let active = true;
-    const q = `company=${company}${activity ? `&activity=${activity}` : ""}`;
-    api(`workspace/capabilities?${q}`)
-      .then(async (cap: { actions: string[] }) => {
-        const fetchList = (kind: string, permission: string) =>
-          cap.actions.includes(permission)
-            ? api(`workspace/${kind}?${q}`)
-            : Promise.resolve([]);
-        const [customers, materials, products, expenses, quotes, sales] =
-          await Promise.all([
-            fetchList("customers", "customers.view"),
-            fetchList("catalog", "materials.view"),
-            fetchList("products", "products.view"),
-            fetchList("expenses", "expenses.view"),
-            fetchList("quotes", "quotes.view"),
-            fetchList("sales", "sales.view"),
-          ]);
-        if (active) {
-          setData({
-            actions: cap.actions,
-            customers,
-            materials,
-            products,
-            expenses,
-            quotes,
-            sales,
-          });
-          setLoadedScope(`${company}:${activity}`);
-        }
-      })
-      .catch((e) => {
-        if (active) setError(errorText(e));
+    if (workspaceMetadata && workspaceMetadata.selectedCompany === company) {
+      void Promise.resolve().then(() => {
+        if (!active) return;
+        setMetadata(workspaceMetadata);
+        setActivityCompany(company);
+        setInitialSeed(undefined);
       });
-    return () => {
-      active = false;
-    };
-  }, [company, activity, revision]);
-  const reload = () => setRevision((v) => v + 1);
+    }
+    return () => { active = false; };
+  }, [workspaceMetadata, company]);
+  const reload = () => {
+    scopeReads.current?.abort();
+    scopeReads.current = new AbortController();
+    setRevision((v) => v + 1);
+  };
+  const refreshLists = (...resources: ListKey[]) => invalidate(resources);
+  async function readScoped(path: string) {
+    const signal = scopeReads.current?.signal;
+    let value;
+    try {
+      value = await api(path, "GET", undefined, signal);
+    } catch (error) {
+      if (!signal?.aborted && error instanceof CloudError && (error.status === 401 || error.status === 403)) {
+        clear();
+        clearTransient();
+      }
+      throw error;
+    }
+    if (signal?.aborted) throw new DOMException("Read cancelled", "AbortError");
+    return value;
+  }
+  function clearTransient() {
+    rateGeneration.current++;
+    setCustomerOpen(false);
+    setEditingCustomer(undefined);
+    setEditor(null);
+    setHistory(null);
+    setDetails(null);
+    setFinanceEntry(undefined);
+    setPreview(null);
+    setStepUp(false);
+    setSalePending("");
+    resetJob();
+    setManualPrice("");
+    setManualMaterial("");
+    setManualVariant("");
+    setImportText("");
+    setSearch("");
+    setSupplierDirty(false);
+    setPurchaseDirty(false);
+    setInventoryDirty(false);
+  }
+  function changeScope(nextCompany: string, nextActivity: string) {
+    scopeReads.current?.abort();
+    if (nextCompany === company && nextActivity === activity) scopeReads.current = new AbortController();
+    clearTransient();
+    setNotice("");
+    setError("");
+    if (nextCompany !== company) setActivityCompany("");
+    setCompany(nextCompany);
+    setActivity(nextActivity);
+  }
   const run = async (fn: () => Promise<void>) => {
     if (busy) return;
+    const signal = scopeReads.current?.signal;
     setBusy(true);
     setError("");
     setNotice("");
     try {
       await fn();
     } catch (e) {
+      if (signal?.aborted || (e instanceof DOMException && e.name === "AbortError")) return;
+      if (e instanceof CloudError && (e.status === 401 || e.status === 403)) {
+        clear();
+        clearTransient();
+      }
       setError(errorText(e));
       if (e instanceof CloudError && e.code === "STEP_UP_REQUIRED")
         setStepUp(true);
@@ -357,24 +443,26 @@ export function CloudDesk() {
   };
   async function refreshRate() {
     const generation = ++rateGeneration.current;
+    const signal = scopeReads.current?.signal;
     if (can("exchange.view"))
       try {
-        setManualRates(await api(`workspace/rates?${query}`));
+        const rates = await readScoped(`workspace/rates?${query}`);
+        if (!signal?.aborted && generation === rateGeneration.current) setManualRates(rates);
       } catch {
-        setManualRates([]);
+        if (!signal?.aborted && generation === rateGeneration.current) setManualRates([]);
       }
     if (selectedRate !== "tcmb") return;
     try {
-      const r = await fetch("/api/exchange-rate", { cache: "no-store" }).then(
+      const r = await fetch("/api/exchange-rate?refresh=1", { cache: "no-store", signal }).then(
         (r) => r.json(),
       );
       if (!r.rate || r.stale || r.rate.source !== "tcmb") throw new Error();
-      if (generation === rateGeneration.current) {
+      if (!signal?.aborted && generation === rateGeneration.current) {
         setRate(r.rate);
         setRateError("");
       }
     } catch {
-      if (generation === rateGeneration.current)
+      if (!signal?.aborted && generation === rateGeneration.current)
         setRateError("Güncel TCMB kuru alınamadı. Kayıt için yeniden deneyin.");
     }
   }
@@ -476,6 +564,17 @@ export function CloudDesk() {
     setRate(null);
     setManualRates([]);
   }
+  const clearDeniedView = useEffectEvent(() => {
+    scopeReads.current?.abort();
+    clearTransient();
+  });
+  useEffect(() => {
+    let active = true;
+    if (loadError instanceof CloudError && (loadError.status === 401 || loadError.status === 403)) {
+      void Promise.resolve().then(() => { if (active) clearDeniedView(); });
+    }
+    return () => { active = false; };
+  }, [loadError]);
   function switchCustomer(value: string) {
     if (value === customerId) return;
     if (jobDirty) {
@@ -488,6 +587,7 @@ export function CloudDesk() {
     setJobKey(createId());
   }
   async function saveCustomer(customer: Customer) {
+    setBusy(true);
     setError("");
     const { id, tenantId, legalEntityId, ...fields } = customer;
     void id;
@@ -513,10 +613,16 @@ export function CloudDesk() {
       setEditingCustomer(undefined);
       if (job && !editingCustomer) switchCustomer(r.id);
       setNotice("Müşteri Neon'a kaydedildi.");
-      reload();
+      refreshLists("customers");
     } catch (e) {
+      if (e instanceof CloudError && (e.status === 401 || e.status === 403)) {
+        clear();
+        clearTransient();
+      }
       setError(errorText(e));
       throw e;
+    } finally {
+      setBusy(false);
     }
   }
   async function submitEditor(event: FormEvent<HTMLFormElement>) {
@@ -549,7 +655,7 @@ export function CloudDesk() {
           reason: text("reason"),
         });
         rateGeneration.current++;
-        setManualRates(await api(`workspace/rates?${query}`));
+        setManualRates(await readScoped(`workspace/rates?${query}`));
         setSelectedRate(saved.id);
         setRate({
           source: "manual",
@@ -664,8 +770,9 @@ export function CloudDesk() {
       setEditor(null);
       setEditorKey(createId());
       setNotice("Kayıt Neon'a kaydedildi.");
-      reload();
-      if (e.kind === "activities") setMetadata(await api("context"));
+      if (e.kind === "activities") {
+        reload();
+      } else refreshLists(e.kind === "products" ? "products" : e.kind === "expenses" ? "expenses" : "materials");
     });
   }
   function addJobLine() {
@@ -724,7 +831,7 @@ export function CloudDesk() {
         }
       }
       resetJob();
-      reload();
+      refreshLists(tab === "quotes" ? "quotes" : "sales");
       setNotice("Sunucuda yeniden hesaplandı ve Neon'a kaydedildi.");
     });
   }
@@ -854,6 +961,28 @@ export function CloudDesk() {
       .includes(search.toLocaleLowerCase("tr")),
   );
   const editorRow = editor?.row;
+  const openFinance = (entry: FinanceEntry) => {
+    const localMetadata = peopleEnabled && ((entry.view === "planning" && can("expenseCategories.view")) || (entry.view === "invoices" && can("expenseInvoices.view")));
+    if (!localMetadata && !can("finance.accounts")) { setError("Finans görüntüleme yetkisi gerekli."); return; }
+    if ((supplierDirty || purchaseDirty || inventoryDirty) && !window.confirm("Kaydedilmemiş taslak silinsin mi?")) return;
+    if (job) { setError("Açık taslağı kaydedin veya kapatın."); return; }
+    setCustomerOpen(false);
+    setHrView(null);
+    setFinanceEntry(entry);
+    writeNavigationLocation(`finance:${entry.view}`);
+    setFinanceEntryRevision(n => n + 1);
+    setTab("finance");
+    setSearch("");
+  };
+  const renderModule = (m: (typeof modules)[number]) => (
+    <button key={m.id} className="cloud-nav-button" aria-current={tab === m.id && !hrView ? "page" : undefined} onClick={() => {
+      if ((supplierDirty || purchaseDirty || inventoryDirty) && !window.confirm("Kaydedilmemiş taslak silinsin mi?")) return;
+      if (job) { setError("Açık taslağı kaydedin veya kapatın."); return; }
+      setHrView(null); setTab(m.id); setSearch(""); writeNavigationLocation(m.id);
+    }}><m.icon size={20} />{m.name}</button>
+  );
+  const salesModules = modules.filter(m => ["customers", "expenses", "quotes", "sales"].includes(m.id));
+  const operationModules = modules.filter(m => ["suppliers", "receipts", "purchases", "materials", "products"].includes(m.id));
   return (
     <div className="cloud-shell">
       <aside className="cloud-sidebar">
@@ -863,36 +992,25 @@ export function CloudDesk() {
             PUSULA<small>BULUT ÇALIŞMA ALANI</small>
           </span>
         </Link>
-        <p className="cloud-nav-label">İŞLETME</p>
-        {modules.map((m) => (
-          <button
-            key={m.id}
-            className="cloud-nav-button"
-            aria-current={tab === m.id ? "page" : undefined}
-            onClick={() => {
-              if (
-                (supplierDirty || purchaseDirty || inventoryDirty) &&
-                !window.confirm("Kaydedilmemiş taslak silinsin mi?")
-              )
-                return;
-              if (job) {
-                setError("Açık taslağı kaydedin veya kapatın.");
-                return;
-              }
-              setTab(m.id);
-              setSearch("");
-            }}
-          >
-            <m.icon size={20} />
-            {m.name}
-          </button>
-        ))}
+        <button className={`nav-group-toggle ${!hrView&&salesModules.some(m=>m.id===tab)?'contains-active':''}`} aria-expanded={salesExpanded} onClick={()=>setSalesExpanded(!salesExpanded)}><Receipt className="nav-group-icon" size={18} aria-hidden="true"/><span>Finans ve Satış</span><ChevronDown size={13} aria-hidden="true"/></button>
+        {salesExpanded && salesModules.map(renderModule)}
+        <button className={`nav-group-toggle ${tab==='finance'&&!hrView?'contains-active':''}`} aria-expanded={internalExpanded} onClick={()=>setInternalExpanded(!internalExpanded)}><Coins className="nav-group-icon" size={18} aria-hidden="true"/><span>Kurum İçi Finans</span><ChevronDown size={13} aria-hidden="true"/></button>
+        {internalExpanded && internalFinanceNavigation.map(n=><button key={n.view} className="cloud-nav-button" aria-current={tab==='finance'&&!hrView&&financeEntry?.view===n.view?'page':undefined} onClick={()=>openFinance({view:n.view})}><n.icon size={19}/>{n.label}</button>)}
+        <button className={`nav-group-toggle ${hrView?'contains-active':''}`} aria-expanded={hrExpanded} onClick={()=>setHrExpanded(!hrExpanded)}><Users className="nav-group-icon" size={18} aria-hidden="true"/><span>Personel Yönetimi</span><ChevronDown size={13} aria-hidden="true"/></button>
+        {hrExpanded && hrNavigation.map(n=><button key={n.id} className="cloud-nav-button" aria-current={hrView===n.id?'page':undefined} onClick={()=>{if((supplierDirty||purchaseDirty||inventoryDirty)&&!window.confirm('Kaydedilmemiş taslak silinsin mi?'))return;if(job){setError('Açık taslağı kaydedin veya kapatın.');return;}setCustomerOpen(false);setHrView(n.id);writeNavigationLocation(`hr:${n.id}`);}}><n.icon size={19}/>{n.name}</button>)}
+        <button className={`nav-group-toggle ${!hrView&&operationModules.some(m=>m.id===tab)?'contains-active':''}`} aria-expanded={operationsExpanded} onClick={()=>setOperationsExpanded(!operationsExpanded)}><Factory className="nav-group-icon" size={18} aria-hidden="true"/><span>Üretim ve Operasyon</span><ChevronDown size={13} aria-hidden="true"/></button>
+        {operationsExpanded && operationModules.map(renderModule)}
+        <button className={`nav-group-toggle ${!hrView&&tab==='imports'?'contains-active':''}`} aria-expanded={managementExpanded} onClick={()=>setManagementExpanded(!managementExpanded)}><ShieldCheck className="nav-group-icon" size={18} aria-hidden="true"/><span>Yönetim</span><ChevronDown size={13} aria-hidden="true"/></button>
+        {managementExpanded && <>
+        {modules.filter(m=>m.id==='imports').map(renderModule)}
         <Link href="/admin/users">
           <ShieldCheck size={20} />
           Kullanıcı yönetimi
         </Link>
         <Link href="/account/security">Hesap güvenliği</Link>
+        <Link href="/settings/appearance" prefetch={false}>Ayarlar · Görünüm</Link>
         <Link href="/">Demo alanı</Link>
+        </>}
         <div className="cloud-sidebar-foot cloud-business-foot">
           <Cloud size={16} /> Neon PostgreSQL
           <SignOut />
@@ -903,6 +1021,8 @@ export function CloudDesk() {
           <span>
             <Cloud size={16} /> Gerçek bulut kayıtları · Demo verilerinden ayrı
           </span>
+          {can("exchange.view") && <RatePanel rate={rate} onChange={setRate} enabled={selectedRate === "tcmb"} />}
+          <AppearanceMenu />
           <Button variant="outline" size="sm" disabled={busy} onClick={reload}>
             <RefreshCw size={15} />
             Yenile
@@ -911,7 +1031,7 @@ export function CloudDesk() {
         <div className="cloud-heading">
           <div>
             <span className="eyebrow">PUSULA / İŞLETME</span>
-            <h1>{modules.find((m) => m.id === tab)?.name}</h1>
+            <h1>{hrView ? 'Personel Yönetimi' : tab==='finance'?'Kurum İçi Finans':modules.find((m) => m.id === tab)?.name}</h1>
             <p>
               İşletme kayıtlarınızı güvenli ve yetkili çalışma alanında yönetin.
             </p>
@@ -921,6 +1041,7 @@ export function CloudDesk() {
               Şirket
               <select
                 aria-label="Şirket"
+                disabled={busy}
                 value={company}
                 onChange={(e) => {
                   if (
@@ -931,10 +1052,7 @@ export function CloudDesk() {
                   if (job)
                     setSwitchTarget({ kind: "scope", value: e.target.value });
                   else {
-                    setCompany(e.target.value);
-                    setActivity("");
-                    setData(empty);
-                    setPreview(null);
+                    changeScope(e.target.value, "");
                   }
                 }}
               >
@@ -949,7 +1067,7 @@ export function CloudDesk() {
               Faaliyet
               <select
                 aria-label="Faaliyet"
-                disabled={job}
+                disabled={job || busy || activityCompany !== company}
                 value={activity}
                 onChange={(e) => {
                   if (
@@ -957,14 +1075,12 @@ export function CloudDesk() {
                     !window.confirm("Kaydedilmemiş taslak silinsin mi?")
                   )
                     return;
-                  setActivity(e.target.value);
-                  setData(empty);
-                  setPreview(null);
+                  changeScope(company, e.target.value);
                 }}
               >
                 <option value="">Şirket geneli</option>
                 {metadata.activities
-                  .filter((a) => a.legalEntityId === company)
+                  .filter((a) => activityCompany === company && a.legalEntityId === company)
                   .map((a) => (
                     <option value={a.id} key={a.id}>
                       {a.name}
@@ -984,9 +1100,10 @@ export function CloudDesk() {
             )}
           </div>
         </div>
-        {error && (
+        <FinanceQuickActions actions={data.actions} open={openFinance} />
+        {!!(error || loadError) && (
           <div className="cloud-alert error" role="alert">
-            {error}
+            {error || errorText(loadError)}
             <button onClick={() => setError("")} aria-label="Hatayı kapat">
               <X size={16} />
             </button>
@@ -998,7 +1115,9 @@ export function CloudDesk() {
           </p>
         )}
         {!ready ? (
-          <div className="cloud-empty">Bulut kayıtları yükleniyor…</div>
+          <div className="cloud-empty">{metadataReady && !company ? "Erişilebilir firma bulunamadı." : "Bulut kayıtları yükleniyor…"}</div>
+        ) : hrView ? (
+          peopleEnabled ? <PeoplePanel key={`${company}:${activity}:${hrView}`} company={company} activity={activity} view={hrView} onNavigate={view=>{setHrView(view);writeNavigationLocation(`hr:${view}`);}} /> : <HrWorkspace key={hrView} demo={false} view={hrView} onNavigate={setHrView} />
         ) : (
           <>
             <div className="cloud-kpis">
@@ -1008,7 +1127,7 @@ export function CloudDesk() {
                 </span>
                 <div>
                   <small>Erişilebilir müşteriler</small>
-                  <strong>{data.customers.length}</strong>
+                  <strong>{loadCount("customers")}</strong>
                 </div>
               </article>
               <article>
@@ -1017,7 +1136,7 @@ export function CloudDesk() {
                 </span>
                 <div>
                   <small>Malzeme kataloğu</small>
-                  <strong>{data.materials.length}</strong>
+                  <strong>{loadCount("materials")}</strong>
                 </div>
               </article>
               <article>
@@ -1026,7 +1145,7 @@ export function CloudDesk() {
                 </span>
                 <div>
                   <small>Teklif kayıtları</small>
-                  <strong>{data.quotes.length}</strong>
+                  <strong>{loadCount("quotes")}</strong>
                 </div>
               </article>
               <article>
@@ -1035,7 +1154,7 @@ export function CloudDesk() {
                 </span>
                 <div>
                   <small>Satış kayıtları</small>
-                  <strong>{data.sales.length}</strong>
+                  <strong>{loadCount("sales")}</strong>
                 </div>
               </article>
             </div>
@@ -1073,13 +1192,13 @@ export function CloudDesk() {
                   Bu modülü görüntüleme yetkiniz yok.
                 </div>
               )}
-              {tab === "finance" && can("finance.accounts") && <FinanceDesk key={`${company}:${activity}`} company={company} activity={activity} actions={data.actions} customers={data.customers} />}
+              {tab === "finance" && peopleEnabled && ["planning","invoices"].includes(financeEntry?.view??"") ? <PeoplePanel key={`${company}:${activity}:${financeEntry?.view}`} company={company} activity={activity} mode={financeEntry?.view==="invoices"?"invoices":"categories"}/> : tab === "finance" && can("finance.accounts") && <FinanceDesk key={`${company}:${activity}:${financeEntryRevision}`} company={company} activity={activity} actions={data.actions} customers={data.customers} entry={financeEntry} onPersonnel={()=>setHrView("overview")} />}
               {tab === "sales" && salePending && <div role="status"><p>Bekleyen satış referansı: {salePending}. Yeni satış göndermeden sonucu kontrol edin.</p>
-                <Button disabled={busy} onClick={() => void run(async () => { const result = await saleOutcome(scope, salePending); if (result.state === "SUCCEEDED" || result.state === "CANCELLED") { sessionStorage.removeItem(salePendingKey(scope)); setSalePending(""); resetJob(); reload(); setNotice(result.state === "SUCCEEDED" ? "Satış kaydedilmiş; ikinci kayıt gönderilmedi." : "Satış taslağı kapatılmış."); } else setNotice("Satış kesinleşmemiş. Yeniden sorgulayın veya güvenle kapatın."); })}>Satış sonucunu sorgula</Button>
+                <Button disabled={busy} onClick={() => void run(async () => { const result = await saleOutcome(scope, salePending); if (result.state === "SUCCEEDED" || result.state === "CANCELLED") { sessionStorage.removeItem(salePendingKey(scope)); setSalePending(""); resetJob(); refreshLists("sales"); setNotice(result.state === "SUCCEEDED" ? "Satış kaydedilmiş; ikinci kayıt gönderilmedi." : "Satış taslağı kapatılmış."); } else setNotice("Satış kesinleşmemiş. Yeniden sorgulayın veya güvenle kapatın."); })}>Satış sonucunu sorgula</Button>
                 <Button disabled={busy} onClick={() => void run(async () => { await saleOutcome(scope, salePending, true); sessionStorage.removeItem(salePendingKey(scope)); setSalePending(""); resetJob(); setNotice("Kesinleşmemiş satış güvenle kapatıldı. Yeni taslak açabilirsiniz."); })}>Kesinleşmemiş satışı kapat</Button>
               </div>}
               {tab === "suppliers" && can("suppliers.view") && (
-                <SupplierDesk key={`${company}:${activity}`} company={company} activity={activity} actions={data.actions} materials={data.materials} onDirtyChange={setSupplierDirty} />
+                <SupplierDesk key={`${company}:${activity}`} company={company} activity={activity} actions={data.actions} materials={data.materials} onDirtyChange={setSupplierDirty} onPay={id => openFinance({ view: "pay", compose: true, partyId: id })} />
               )}
               {tab === "receipts" && (can("receipts.view") || can("stock.view")) && (<InventoryDesk key={`${company}:${activity}`} company={company} activity={activity} actions={data.actions} onDirtyChange={setInventoryDirty}/>)}
               {tab === "purchases" && can("purchases.view") && (
@@ -1165,7 +1284,7 @@ export function CloudDesk() {
                                             active: !c.active,
                                           },
                                         );
-                                        reload();
+                                        refreshLists("customers");
                                       })
                                     }
                                   >
@@ -1273,7 +1392,7 @@ export function CloudDesk() {
                                       onClick={() =>
                                         void run(async () =>
                                           setHistory(
-                                            await api(
+                                            await readScoped(
                                               `workspace/variants/${v.id}/history?${query}`,
                                             ),
                                           ),
@@ -1382,6 +1501,7 @@ export function CloudDesk() {
                                 >
                                   Detay
                                 </Button>
+                                <DocumentActions source={{cloud:{kind:tab==='quotes'?'quotes':'sales',id:d.id,company,activity}}}/>
                                 {tab === "quotes" && can("quotes.create") && (
                                   <Button
                                     size="sm"
@@ -1566,6 +1686,7 @@ export function CloudDesk() {
         customer={editingCustomer}
         customers={data.customers}
         onSave={saveCustomer}
+        onCollect={editingCustomer && can("finance.accounts") && can("finance.collect") ? () => openFinance({ view: "collect", compose: true, partyId: editingCustomer.id }) : undefined}
       />
       <Dialog.Root
         open={!!editor}
@@ -1894,7 +2015,7 @@ export function CloudDesk() {
                 <X />
               </Button>
             </header>
-            <div className="cloud-user-body">
+            {!ready ? <p role="status">Belge için gerekli kayıtlar yükleniyor…</p> : <div className="cloud-user-body">
               <div className="cloud-field-grid">
                 <label>
                   Müşteri
@@ -1942,7 +2063,7 @@ export function CloudDesk() {
                       setSnapshot(null);
                       if (e.target.value === "tcmb") {
                         setRate(null);
-                        setRateError("TCMB kurunu yenileyin.");
+                        setRateError("TCMB kontrol ediliyor.");
                       } else {
                         const r = manualRates.find(
                           (r) => r.id === e.target.value,
@@ -2329,7 +2450,7 @@ export function CloudDesk() {
               >
                 {busy ? "Sunucuda doğrulanıyor…" : "Belgeyi Neon'a kaydet"}
               </Button>
-            </div>
+            </div>}
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>
@@ -2356,10 +2477,7 @@ export function CloudDesk() {
                   clearCustomerDraft(switchTarget.value);
                 } else if (switchTarget) {
                   resetJob();
-                  setCompany(switchTarget.value);
-                  setActivity("");
-                  setData(empty);
-                  setPreview(null);
+                  changeScope(switchTarget.value, "");
                 }
                 setSwitchTarget(null);
               }}

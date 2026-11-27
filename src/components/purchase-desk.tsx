@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useScopedFetch } from "./use-scoped-fetch";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Plus, X, RefreshCw, Trash2 } from "lucide-react";
 import { Button } from "./ui/button";
@@ -138,12 +139,13 @@ const emptyLine: DraftLine = {
   manualCurrency: "USD",
   manualUnitPrice: "",
 };
-async function request<T>(
+async function rawRequest<T>(
   path: string,
   method = "GET",
   body?: unknown,
+  transport: typeof fetch = fetch,
 ): Promise<T> {
-  const r = await fetch(`/api/cloud/workspace/${path}`, {
+  const r = await transport(`/api/cloud/workspace/${path}`, {
     method,
     cache: "no-store",
     headers: { "Content-Type": "application/json" },
@@ -198,6 +200,8 @@ export function PurchaseDesk({
   actions: string[];
   onDirtyChange: (dirty: boolean) => void;
 }) {
+  const scopedFetch = useScopedFetch(`${company}:${activity}`);
+  const request = useCallback(<T,>(path: string, method = "GET", body?: unknown) => rawRequest<T>(path, method, body, scopedFetch), [scopedFetch]);
   const [rows, setRows] = useState<SummaryRow[]>([]),
     [q, setQ] = useState(""),
     [status, setStatus] = useState(""),
@@ -258,7 +262,7 @@ export function PurchaseDesk({
     return () => {
       live = false;
     };
-  }, [query, q, status, revision]);
+  }, [query, q, status, revision, request]);
   useEffect(() => {
     let live = true;
     void Promise.resolve().then(async () => {
@@ -279,7 +283,7 @@ export function PurchaseDesk({
     return () => {
       live = false;
     };
-  }, [selectedId, revision, query]);
+  }, [selectedId, revision, query, request]);
   useEffect(() => {
     let live = true;
     const canCreate =
@@ -299,7 +303,7 @@ export function PurchaseDesk({
     return () => {
       live = false;
     };
-  }, [query, revision, actions]);
+  }, [query, revision, actions, request]);
   useEffect(() => {
     let live = true;
     void Promise.resolve().then(async () => {
@@ -319,7 +323,7 @@ export function PurchaseDesk({
     return () => {
       live = false;
     };
-  }, [editors?.supplierId, query]);
+  }, [editors?.supplierId, query, request]);
   const loadOffers = useCallback(
     async (linkId: string) => {
       if (!linkId || offerCache[linkId]) return;
@@ -333,7 +337,7 @@ export function PurchaseDesk({
         setOffersBlocked(true);
       }
     },
-    [offerCache, query],
+    [offerCache, query, request],
   );
   const closeEditor = useCallback(() => {
     if (

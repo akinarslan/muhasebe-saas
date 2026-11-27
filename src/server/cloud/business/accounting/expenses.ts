@@ -1,6 +1,7 @@
 import "server-only";
 import type { Tx } from "../catalog";
 import { AccessError } from "@/server/authorization/context";
+import { employeeExpenseEntries, employeeSummary } from "./employee-reads";
 
 export async function createExpense(tx: Tx, input: object) {
   const rows = await tx.$queryRaw<
@@ -8,7 +9,7 @@ export async function createExpense(tx: Tx, input: object) {
   >`SELECT public.k4_expense(${JSON.stringify(input)}::jsonb) id`;
   return rows[0];
 }
-export async function expenseList(tx: Tx, from: string, through: string) {
+export async function expenseList(tx: Tx, from: string, through: string, officeOnly = false) {
   const rows = await tx.$queryRaw<unknown[]>`
     SELECT x.id,x.category,x.description,x."documentRef",x."supplierId",x."bookedOn"::text,x."dueOn"::text,
       x.net::text,x.vat::text,(x.net+x.vat)::text gross,x.payment,x."journalId",o."accountId",
@@ -19,10 +20,14 @@ export async function expenseList(tx: Tx, from: string, through: string) {
       CASE WHEN x.payment<>'CREDIT' OR EXISTS(SELECT 1 FROM "FinanceJournal" r WHERE r."reversesId"=x."journalId" AND r."bookedOn"<=${through}::date) THEN 0
         ELSE x.net+x.vat-coalesce((SELECT sum(a.amount) FROM "FinanceAllocation" a JOIN "FinanceOperation" p ON p.id=a."operationId" WHERE a."sourceJournalId"=x."journalId" AND p."bookedOn"<=${through}::date),0) END::text outstanding
     FROM "FinanceExpense" x JOIN "FinanceOperation" o ON o.id=x."operationId"
-    WHERE x."bookedOn" BETWEEN ${from}::date AND ${through}::date ORDER BY x."bookedOn" DESC,x.id LIMIT 201`;
+    WHERE x."bookedOn" BETWEEN ${from}::date AND ${through}::date
+      AND (${!officeOnly} OR x.category IN ('RENT','ELECTRICITY'))
+    ORDER BY x."bookedOn" DESC,x.id LIMIT 201`;
   if (rows.length > 200)
     throw new AccessError(422, "RESULT_LIMIT_NARROW_FILTER");
-  return rows;
+  const personnel=officeOnly?[]:await employeeExpenseEntries(tx,from,through);
+  if(rows.length+personnel.length>200)throw new AccessError(422,"RESULT_LIMIT_NARROW_FILTER");
+  return [...rows,...personnel];
 }
 
 export async function financeSummary(tx: Tx, from: string, through: string) {
@@ -65,5 +70,5 @@ export async function financeSummary(tx: Tx, from: string, through: string) {
       'estimatedJobProfit',coalesce((SELECT sum((s."netTry"-round(s."costUsd"*(s."rateSnapshot"->>'value')::numeric,2))*CASE WHEN l."reversesId" IS NULL THEN 1 ELSE -1 END)
         FROM ledger l JOIN "CloudSale" s ON s.id=coalesce(l."saleId",l.original_sale) WHERE l.kind='REVENUE' AND l."bookedOn">=${from}::date),0)::text
     ) result`;
-  return rows[0].result;
+  return employeeSummary(tx,rows[0].result,from,through);
 }

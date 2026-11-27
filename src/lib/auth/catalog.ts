@@ -1,4 +1,17 @@
 ﻿export const permissionModules = {
+  payroll: { view: "Maaş finansı görüntüle", accrue: "Maaş tahakkuk ettir", pay: "Maaş öde", adjust: "Ek kazanç tahakkuk ettir", reverse: "Maaş işlemi ters kayıt" },
+  employeeAdvance: { view: "Personel avansı görüntüle", issue: "Avans ver", offset: "Avans mahsup et", return: "Avans iadesi al", reverse: "Avans ters kayıt" },
+  employeeWorkFund: { view: "İş parası görüntüle", issue: "İş parası ver", expense: "İş parası harcaması", return: "İş parası iadesi", reverse: "İş parası ters kayıt" },
+  employeeReimbursement: { view: "Personel masraf borcu görüntüle", create: "Personel masrafı oluştur", pay: "Personel masrafını öde", reverse: "Personel masrafı ters kayıt" },
+  employeeFinance: { "history.view": "Personel finans geçmişi", "reports.view": "Personel finans raporu", "reports.export": "Personel finans PDF, XLSX ve CSV dışa aktar" },
+  employees: {
+    view: "Personel görüntüle", create: "Personel ekle", edit: "Personel düzenle", deactivate: "Personel durumunu değiştir",
+    "sensitive.view": "Personel IBAN ve özel not görüntüle", "sensitive.manage": "Personel özel alan düzenle",
+    "departments.manage": "Departman yönet", "salary.view": "Maaş geçmişi görüntüle", "salary.manage": "Maaş dönemi ekle",
+    "reports.view": "Personel raporu görüntüle", export: "Personel dışa aktar",
+  },
+  expenseCategories: { view: "Gider kategorisi görüntüle", manage: "Gider kategorisi yönet", "sensitive.view": "Hassas gider görüntüle", "sensitive.manage": "Hassas gider yönet" },
+  expenseInvoices: { view: "Fatura dönemini görüntüle", manage: "Fatura dönemini yönet" },
   receipts: {
     view: "Mal kabul görüntüle",
     create: "Mal kabul taslağı oluştur",
@@ -108,6 +121,8 @@
   },
 } as const;
 export const moduleLabels: Record<string, string> = {
+  payroll:"Maaş ve tahakkuk",employeeAdvance:"Maaş avansları",employeeWorkFund:"Personel iş parası",employeeReimbursement:"Personel masraf borçları",employeeFinance:"Personel finans geçmişi ve raporları",
+  employees: "Personel yönetimi", expenseCategories: "Gider kategorileri", expenseInvoices: "Fatura dönemleri",
   receipts: "Mal kabul",
   suppliers: "Tedarikçiler",
   supplierMaterials: "Tedarikçi malzemeleri",

@@ -50,12 +50,12 @@ body {
   overflow-y: auto;
 }
 .brand-name {
-  font-size: 30px;
+  font-size: calc(1.875rem * var(--ui-text-factor, 1));
   color: white;
   letter-spacing: -1px;
 }
 .brand-name > span {
-  font-size: 8px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   color: #99acc8;
 }
 .brand-mark {
@@ -73,11 +73,11 @@ body {
   padding: 11px 10px;
 }
 .workspace-selector b {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   color: #dce8ff;
 }
 .workspace-selector small {
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   color: #8da3c0;
 }
 .company-monogram {
@@ -89,7 +89,7 @@ body {
 }
 .nav-group-label {
   color: #7690b2;
-  font-size: 9px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   letter-spacing: 1.7px;
 }
 .nav-group-toggle {
@@ -98,7 +98,7 @@ body {
   align-items: center;
   padding: 13px 12px 7px;
   width: 100%;
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   letter-spacing: 0.4px;
   color: #738dae;
   text-transform: uppercase;
@@ -116,7 +116,7 @@ body {
 }
 .nav-item {
   min-height: 42px;
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   gap: 11px;
   padding: 10px 12px;
   border-radius: var(--radius-sm);
@@ -157,20 +157,20 @@ body {
   padding: 17px 12px;
 }
 .demo-card p {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   color: #dceaff;
 }
 .demo-card > span {
   color: #5cdcc6;
-  font-size: 8px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
 }
 .demo-card small {
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   color: #8ba4c4;
 }
 .collapse-button {
   color: #8ca3c1;
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   padding-top: 20px;
 }
 .is-collapsed .nav-group-toggle {
@@ -192,7 +192,7 @@ body {
   padding: 0 34px;
 }
 .top-company > button {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   font-weight: 600;
 }
 .top-search {
@@ -204,14 +204,14 @@ body {
   width: 100%;
 }
 .top-search input {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   padding: 8px 0;
 }
 .profile-button b {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .profile-button small {
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .user-avatar {
   background: linear-gradient(135deg, #ead9c1, #d6bda2);
@@ -231,17 +231,17 @@ h1 {
   font-weight: 700;
 }
 .eyebrow {
-  font-size: 9px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   letter-spacing: 1.8px;
   font-weight: 650;
   color: var(--accent);
 }
 .page-heading p {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   margin-top: 8px;
 }
 .btn {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   border-radius: var(--radius-sm);
   min-height: 40px;
 }
@@ -263,11 +263,11 @@ h1 {
   box-shadow: var(--shadow-soft);
 }
 h2 {
-  font-size: 15px;
+  font-size: calc(1rem * var(--ui-text-factor, 1));
   font-weight: 650;
 }
 .panel-heading p {
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .panel-heading {
   padding: 23px 24px 0;
@@ -278,7 +278,7 @@ h2 {
   box-shadow: var(--shadow-soft);
 }
 .segmented button {
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   padding: 8px 15px;
   border-radius: 6px;
 }
@@ -294,10 +294,10 @@ h2 {
   padding: 4px 10px;
 }
 .date-filter select {
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .date-filter > span {
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .stats-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -337,7 +337,7 @@ h2 {
   --tone: #1598b0;
 }
 .stat-top {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   font-weight: 550;
   color: var(--muted);
 }
@@ -357,13 +357,13 @@ h2 {
   stroke-width: 1.7;
 }
 .stat-card > strong {
-  font-size: 29px;
+  font-size: calc(1.8125rem * var(--ui-text-factor, 1));
   letter-spacing: -1.1px;
   margin-top: 10px;
   font-weight: 650;
 }
 .stat-caption {
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   margin-top: 3px;
 }
 .stat-bottom {
@@ -373,7 +373,7 @@ h2 {
 }
 .stat-bottom > span {
   color: var(--tone);
-  font-size: 9px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
 }
 .stat-bottom > svg {
   color: var(--tone);
@@ -389,7 +389,7 @@ h2 {
   margin: 15px -22px 0;
   padding: 9px 22px;
   border-top: 1px solid color-mix(in srgb, var(--tone) 10%, var(--line));
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   color: var(--tone);
   background: color-mix(in srgb, var(--tone) 3%, var(--card));
 }
@@ -403,13 +403,13 @@ h2 {
 }
 .alert-strip > div {
   padding: 13px 17px;
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .alert-strip strong {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .alert-strip .muted {
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .status-icon {
   width: 32px;
@@ -424,23 +424,23 @@ h2 {
   height: 246px;
 }
 .chart-legend {
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .chart-legend > b {
-  font-size: 19px;
+  font-size: calc(1.1875rem * var(--ui-text-factor, 1));
 }
 .collection-line {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   padding: 11px 0;
 }
 .collection-line > b {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .donut-center small {
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .donut-center strong {
-  font-size: 33px;
+  font-size: calc(2.0625rem * var(--ui-text-factor, 1));
 }
 .donut-wrap {
   margin-top: 10px;
@@ -452,13 +452,13 @@ h2 {
   gap: 5px;
 }
 .segment-labels span {
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .segment-labels b {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .segment-labels small {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .secondary-charts {
   grid-template-columns: 1fr 1.3fr;
@@ -467,30 +467,30 @@ h2 {
   grid-template-columns: minmax(0, 1.8fr) minmax(270px, 1fr);
 }
 th {
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   padding: 13px 16px;
   letter-spacing: 0.1px;
 }
 td {
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   padding: 15px 16px;
 }
 .customer-cell b {
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .customer-cell small {
-  font-size: 9px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
 }
 .customer-cell .avatar {
   width: 33px;
   height: 33px;
   border-radius: 9px;
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   background: linear-gradient(135deg, #e2eeef, #e9eefa);
   color: #638197;
 }
 .badge {
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   padding: 5px 8px;
   border-radius: 6px;
 }
@@ -498,20 +498,20 @@ td {
   padding: 17px 20px;
 }
 .upcoming-item b {
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .upcoming-item small {
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .upcoming-item strong {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .data-note {
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   line-height: 1.8;
 }
 .app-footer {
-  font-size: 9px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
 }
 .drawer-head {
   padding: 25px 26px;
@@ -519,11 +519,11 @@ td {
   border-bottom: 1px solid var(--line);
 }
 .drawer-head h2 {
-  font-size: 21px;
+  font-size: calc(1.1875rem * var(--ui-text-factor, 1));
   letter-spacing: -0.5px;
 }
 .drawer-head p {
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   line-height: 1.7;
 }
 .drawer-head .icon-tile {
@@ -536,17 +536,17 @@ td {
   padding: 26px;
 }
 .drawer-body h3 {
-  font-size: 15px;
+  font-size: calc(1rem * var(--ui-text-factor, 1));
 }
 .drawer-body label {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .drawer-footer {
   padding: 20px 26px;
   box-shadow: 0 -6px 20px #14243a04;
 }
 .info-box {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   line-height: 1.8;
   border-radius: 9px;
 }
@@ -556,10 +556,10 @@ td {
   border-radius: var(--radius-md);
 }
 .customer-summary strong {
-  font-size: 25px;
+  font-size: calc(1.5625rem * var(--ui-text-factor, 1));
 }
 .customer-summary > div > span:last-child {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .customer-summary .icon-tile {
   height: 46px;
@@ -577,17 +577,17 @@ td {
   color: #ce861b;
 }
 .customer-table th button {
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .customer-table td {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   padding: 18px 16px;
 }
 .customer-table .customer-cell b {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .customer-table .customer-cell small {
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .segment-badge {
   display: inline-flex;
@@ -595,7 +595,7 @@ td {
   gap: 6px;
   padding: 6px 9px;
   border-radius: 7px;
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   font-weight: 550;
   white-space: nowrap;
 }
@@ -625,31 +625,31 @@ td {
   background: linear-gradient(130deg, #f59e0b09, var(--card));
 }
 .detail-stats b {
-  font-size: 26px;
+  font-size: calc(1.625rem * var(--ui-text-factor, 1));
 }
 .detail-tabs {
   gap: 17px;
 }
 .detail-tabs button {
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   padding: 12px 0;
 }
 .customer-info > div {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   padding: 15px 0;
 }
 .detail-transactions > div {
   padding: 20px 0;
 }
 .detail-transactions small {
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .detail-transactions strong {
-  font-size: 13px;
+  font-size: calc(1rem * var(--ui-text-factor, 1));
 }
 .snapshot-detail {
   margin-top: 10px;
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   max-width: 380px;
   white-space: normal;
 }
@@ -661,27 +661,27 @@ td {
   width: 37px;
   height: 37px;
   border-radius: 10px;
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .section-title p {
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   line-height: 1.7;
 }
 .section-title h2 {
-  font-size: 16px;
+  font-size: calc(1rem * var(--ui-text-factor, 1));
 }
 .form-panel {
   padding: 25px;
 }
 .form-panel label {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .search-field {
   border-radius: 8px;
   background: var(--hover);
 }
 .search-field input {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   padding: 12px 0;
 }
 .sale-main > .form-panel:first-child {
@@ -697,7 +697,7 @@ td {
   min-height: 54px;
   gap: 8px;
   padding: 12px;
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   background: var(--card);
   border-radius: 9px;
   flex-basis: calc(50% - 5px);
@@ -717,24 +717,24 @@ td {
   background: linear-gradient(120deg, var(--hover), var(--card) 80%);
 }
 .sale-line-heading b {
-  font-size: 13px;
+  font-size: calc(1rem * var(--ui-text-factor, 1));
 }
 .sale-line-heading strong {
-  font-size: 15px;
+  font-size: calc(1rem * var(--ui-text-factor, 1));
 }
 .line-index {
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   background: var(--card);
   border: 1px solid var(--line);
   padding: 5px 7px;
   border-radius: 5px;
 }
 .line-fields label {
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .line-fields input,
 .line-fields select {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .line-pricing-status {
   display: flex;
@@ -745,35 +745,35 @@ td {
   flex-wrap: wrap;
 }
 .cost-preview {
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   border: 1px solid var(--line);
   background: var(--card);
   padding: 13px;
   margin-top: 14px;
 }
 .cost-preview small {
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .sale-summary {
   padding: 24px;
   border-top: 3px solid var(--accent);
 }
 .sale-summary > .muted {
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .summary-row {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .summary-total strong {
-  font-size: 30px;
+  font-size: calc(1.875rem * var(--ui-text-factor, 1));
 }
 .balance-box {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   padding: 15px;
   border-radius: 9px;
 }
 .help {
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   line-height: 1.8;
 }
 .rate-panel {
@@ -793,17 +793,17 @@ td {
   flex: 1;
 }
 .rate-title b {
-  font-size: 13px;
+  font-size: calc(1rem * var(--ui-text-factor, 1));
   display: block;
 }
 .rate-title small {
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   color: var(--muted);
   display: block;
   margin-top: 2px;
 }
 .rate-title > strong {
-  font-size: 24px;
+  font-size: calc(1.5rem * var(--ui-text-factor, 1));
   letter-spacing: -0.7px;
   font-variant-numeric: tabular-nums;
 }
@@ -812,12 +812,12 @@ td {
   align-items: center;
   gap: 15px;
   flex-wrap: wrap;
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   color: var(--muted);
   margin-top: 11px;
 }
 .rate-panel > .help {
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   margin: 9px 0 4px;
 }
 .rate-warning {
@@ -828,7 +828,7 @@ td {
   background: #e9a53c10;
   padding: 10px 12px;
   border-radius: 7px;
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   margin: 12px 0;
   line-height: 1.8;
 }
@@ -859,7 +859,7 @@ td {
   gap: 9px;
   padding: 11px 17px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   border-radius: 8px;
 }
 .pricing-tabs button.active {
@@ -872,14 +872,14 @@ td {
   border: 1px solid var(--line);
   padding: 1px 6px;
   border-radius: 5px;
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .calculator-flow {
   display: flex;
   align-items: center;
   gap: 17px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   margin-bottom: 18px;
 }
 .calculator-flow span {
@@ -919,10 +919,10 @@ td {
   margin: 0 0 15px;
 }
 .material-use > .label-row b {
-  font-size: 13px;
+  font-size: calc(1rem * var(--ui-text-factor, 1));
 }
 .material-use .field-grid label {
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .roll-options {
   display: flex;
@@ -942,12 +942,12 @@ td {
 }
 .roll-option > span {
   display: block;
-  font-size: 13px;
+  font-size: calc(1rem * var(--ui-text-factor, 1));
   font-weight: 600;
 }
 .roll-option small {
   display: block;
-  font-size: 9px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   margin-top: 3px;
 }
 .roll-option > svg {
@@ -973,10 +973,10 @@ td {
   margin: 15px 0;
 }
 .material-dimensions label {
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .material-dimensions input {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   padding: 9px;
 }
 .consumption-visual {
@@ -1008,7 +1008,7 @@ td {
   color: var(--accent);
   display: grid;
   place-items: center;
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   min-width: 25px;
 }
 .unused-area {
@@ -1025,12 +1025,12 @@ td {
 }
 .consumption-stats small {
   display: block;
-  font-size: 9px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   color: var(--muted);
 }
 .consumption-stats b {
   display: block;
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   font-weight: 600;
   margin-top: 3px;
 }
@@ -1048,7 +1048,7 @@ td {
   border-radius: 6px;
   border: 1px solid var(--line);
   background: var(--hover);
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   color: var(--muted);
 }
 .expense-chips button:hover {
@@ -1063,11 +1063,11 @@ td {
   margin: 13px 0;
 }
 .expense-use label {
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .expense-use input {
   padding: 9px 8px;
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .expense-use button {
   margin-bottom: 4px;
@@ -1081,11 +1081,11 @@ td {
   margin: 20px 0;
 }
 .usd-cost small {
-  font-size: 9px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   letter-spacing: 1px;
 }
 .usd-cost strong {
-  font-size: 30px;
+  font-size: calc(1.875rem * var(--ui-text-factor, 1));
   font-weight: 650;
   letter-spacing: -0.9px;
   display: block;
@@ -1095,10 +1095,10 @@ td {
   gap: 10px;
 }
 .pricing-result .section-title p {
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .pricing-result label {
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .recommended-price {
   padding: 20px;
@@ -1110,19 +1110,19 @@ td {
   overflow: hidden;
 }
 .recommended-price span {
-  font-size: 8px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   letter-spacing: 1.1px;
   color: #9bd3d0;
 }
 .recommended-price strong {
-  font-size: 30px;
+  font-size: calc(1.875rem * var(--ui-text-factor, 1));
   font-weight: 650;
   letter-spacing: -1px;
   display: block;
   margin: 10px 0 3px;
 }
 .recommended-price small {
-  font-size: 13px;
+  font-size: calc(1rem * var(--ui-text-factor, 1));
   color: #a9e2db;
 }
 .actual-margin {
@@ -1131,40 +1131,40 @@ td {
   justify-content: space-between;
   gap: 8px;
   padding: 15px 0;
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .actual-margin > span {
   color: var(--muted);
 }
 .actual-margin > b {
   color: var(--accent);
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .actual-margin > .error {
   color: var(--danger);
 }
 .actual-margin > small {
   color: var(--muted);
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   width: 100%;
 }
 .pricing-result .summary-total {
   margin-top: 13px;
 }
 .pricing-result .summary-total strong {
-  font-size: 25px;
+  font-size: calc(1.5625rem * var(--ui-text-factor, 1));
 }
 .pricing-result > .btn {
   width: 100%;
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   margin-top: 10px;
 }
 .pricing-result > .help {
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   margin-top: 12px;
 }
 .pricing-result > .error {
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   line-height: 1.8;
 }
 .calculator-drawer {
@@ -1206,13 +1206,13 @@ td {
   gap: 8px;
 }
 .variant-heading > b {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .inline-check {
   display: flex;
   flex-direction: row;
   align-items: center;
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   gap: 5px;
   white-space: nowrap;
 }
@@ -1225,18 +1225,18 @@ td {
 .cost-edit label {
   flex: 1;
   min-width: 0;
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .cost-edit input {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   padding: 9px;
   min-height: 35px;
 }
 .cost-edit .btn {
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .revision-list {
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   border-top: 1px solid var(--line);
   margin-top: 15px;
   padding-top: 11px;
@@ -1260,7 +1260,7 @@ td {
   align-items: center;
   gap: 6px;
   color: var(--accent);
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   font-weight: 550;
 }
 .add-variant form {
@@ -1300,11 +1300,11 @@ td {
   border-bottom: 1px solid var(--line);
 }
 .expense-library-row > b {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   align-self: center;
 }
 .expense-library-row label {
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .quote-archive {
   display: grid;
@@ -1330,16 +1330,16 @@ td {
 }
 .quote-summary small {
   display: block;
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   color: var(--muted);
 }
 .quote-summary b {
   display: block;
-  font-size: 15px;
+  font-size: calc(1rem * var(--ui-text-factor, 1));
   margin-top: 5px;
 }
 .quote-card details {
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   line-height: 1.9;
 }
 .quote-card summary {
@@ -1360,7 +1360,7 @@ td {
     padding: 18px 16px 0;
   }
   .stat-card > strong {
-    font-size: 25px;
+    font-size: calc(1.5625rem * var(--ui-text-factor, 1));
   }
   .stat-detail {
     width: calc(100% + 32px);
@@ -1370,7 +1370,7 @@ td {
     padding-right: 16px;
   }
   .stat-bottom > span {
-    font-size: 8px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .stat-bottom > svg {
     width: 40px;
@@ -1399,14 +1399,14 @@ td {
     max-width: 200px;
   }
   .top-company > button {
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .stat-card {
     padding: 17px 17px 0;
     min-height: 200px;
   }
   .stat-card > strong {
-    font-size: 25px;
+    font-size: calc(1.5625rem * var(--ui-text-factor, 1));
   }
   .stat-detail {
     width: calc(100% + 34px);
@@ -1416,7 +1416,7 @@ td {
     padding-right: 17px;
   }
   .stat-top {
-    font-size: 11px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .stat-icon {
     width: 33px;
@@ -1424,7 +1424,7 @@ td {
     border-radius: 9px;
   }
   .stat-bottom > span {
-    font-size: 8px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .stat-bottom > svg {
     width: 45px;
@@ -1489,13 +1489,13 @@ td {
     max-width: 190px;
   }
   .customer-summary strong {
-    font-size: 22px;
+    font-size: calc(1.1875rem * var(--ui-text-factor, 1));
   }
   .calculator-layout {
     grid-template-columns: minmax(0, 1fr) 280px;
   }
   .calculator .section-title p {
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .material-use .field-grid {
     grid-template-columns: 1fr;
@@ -1521,25 +1521,25 @@ td {
     grid-column: 1/-1;
   }
   .stat-card > strong {
-    font-size: 23px;
+    font-size: calc(1.4375rem * var(--ui-text-factor, 1));
   }
   .stat-top {
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .stat-bottom > span {
-    font-size: 8px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .stat-bottom > svg {
     width: 35px;
   }
   .stat-detail {
-    font-size: 9px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .customer-summary > div > span:last-child {
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .customer-summary strong {
-    font-size: 20px;
+    font-size: calc(1.1875rem * var(--ui-text-factor, 1));
   }
 }
 @media (max-width: 760px) {
@@ -1551,16 +1551,16 @@ td {
     max-width: 170px;
   }
   .top-company > button {
-    font-size: 9px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .main-content {
     padding: 25px 18px 0;
   }
   h1 {
-    font-size: 28px;
+    font-size: calc(1.75rem * var(--ui-text-factor, 1));
   }
   .page-heading p {
-    font-size: 11px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1570,16 +1570,16 @@ td {
     min-height: 200px;
   }
   .stat-card > strong {
-    font-size: 27px;
+    font-size: calc(1.6875rem * var(--ui-text-factor, 1));
   }
   .stat-top {
-    font-size: 11px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .stat-bottom > span {
-    font-size: 8px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .stat-detail {
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .chart-row,
   .bottom-row {
@@ -1592,23 +1592,23 @@ td {
     height: 245px;
   }
   .chart-legend > b {
-    font-size: 18px;
+    font-size: calc(1.1875rem * var(--ui-text-factor, 1));
   }
   .segmented button {
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
     padding: 7px 11px;
   }
   .date-filter {
     padding: 3px 6px;
   }
   .date-filter select {
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .alert-strip > div {
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .alert-strip strong {
-    font-size: 12px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .sale-layout {
     grid-template-columns: 1fr;
@@ -1652,7 +1652,7 @@ td {
   .pricing-tabs button {
     white-space: nowrap;
     padding: 10px;
-    font-size: 11px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
     gap: 6px;
   }
   .calculator-catalog {
@@ -1666,38 +1666,38 @@ td {
     padding: 9px;
   }
   .expense-library-row > b {
-    font-size: 11px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .customer-summary strong {
-    font-size: 20px;
+    font-size: calc(1.1875rem * var(--ui-text-factor, 1));
   }
   .customer-summary > div > span:last-child {
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .detail-stats b {
-    font-size: 23px;
+    font-size: calc(1.4375rem * var(--ui-text-factor, 1));
   }
   .rate-panel {
     padding: 16px 19px;
   }
   .rate-title > strong {
-    font-size: 22px;
+    font-size: calc(1.1875rem * var(--ui-text-factor, 1));
   }
   .rate-dates {
-    font-size: 9px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
     gap: 7px 15px;
   }
   .rate-panel > .help {
-    font-size: 9px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .drawer-head h2 {
-    font-size: 20px;
+    font-size: calc(1.1875rem * var(--ui-text-factor, 1));
   }
   .drawer-body {
     padding: 22px;
   }
   .app-footer {
-    font-size: 8px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .sidebar.mobile-open .nav-group-toggle > span {
     display: inline;
@@ -1724,28 +1724,28 @@ td {
     min-width: 0;
   }
   .top-search input {
-    font-size: 11px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .main-content {
     padding: 24px 15px 0;
   }
   .page-heading h1 {
-    font-size: 28px;
+    font-size: calc(1.75rem * var(--ui-text-factor, 1));
   }
   .page-heading .badge {
-    font-size: 9px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
     max-width: 120px;
     white-space: normal;
   }
   .eyebrow {
-    font-size: 8px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .stat-card {
     padding: 17px 15px 0;
     min-height: 201px;
   }
   .stat-top {
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .stat-icon {
     width: 31px;
@@ -1756,14 +1756,14 @@ td {
     height: 19px;
   }
   .stat-card > strong {
-    font-size: 24px;
+    font-size: calc(1.5rem * var(--ui-text-factor, 1));
     letter-spacing: -0.8px;
   }
   .stat-caption {
-    font-size: 9px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .stat-bottom > span {
-    font-size: 8px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .stat-bottom > svg {
     width: 31px;
@@ -1773,10 +1773,10 @@ td {
     margin-left: -15px;
     margin-right: -15px;
     padding: 10px 15px;
-    font-size: 9px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .segmented button {
-    font-size: 9px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
     padding: 7px 8px;
   }
   .filter-bar {
@@ -1784,7 +1784,7 @@ td {
   }
   .date-filter select {
     max-width: 85px;
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .date-filter {
     gap: 2px;
@@ -1794,71 +1794,71 @@ td {
   }
   .alert-strip > div {
     padding: 12px;
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .alert-strip strong {
-    font-size: 11px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .chart-legend {
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
     gap: 12px;
   }
   .chart-legend > b {
-    font-size: 17px;
+    font-size: calc(1rem * var(--ui-text-factor, 1));
   }
   .panel-heading {
     padding: 21px 19px 0;
   }
   .panel-heading h2 {
-    font-size: 15px;
+    font-size: calc(1rem * var(--ui-text-factor, 1));
   }
   .panel-heading p {
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .secondary-charts {
     gap: 16px;
   }
   .segment-labels span {
-    font-size: 8px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .segment-labels small {
-    font-size: 11px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .recent-panel td,
   .recent-panel th {
     padding: 12px 9px;
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .recent-panel .customer-cell b {
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
     max-width: 111px;
   }
   .recent-panel .customer-cell .avatar {
     width: 26px;
     height: 26px;
-    font-size: 8px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .recent-panel .badge {
-    font-size: 8px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .upcoming-item {
     padding: 18px;
   }
   .upcoming-item b {
-    font-size: 11px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
     max-width: 160px;
   }
   .upcoming-item strong {
-    font-size: 12px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .drawer-head {
     padding: 20px;
   }
   .drawer-head h2 {
-    font-size: 19px;
+    font-size: calc(1.1875rem * var(--ui-text-factor, 1));
   }
   .drawer-head p {
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .drawer-body {
     padding: 18px;
@@ -1871,17 +1871,17 @@ td {
     height: 38px;
   }
   .drawer-body label {
-    font-size: 12px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .customer-summary {
     padding: 18px 12px;
     gap: 8px;
   }
   .customer-summary > div > span:last-child {
-    font-size: 9px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .customer-summary strong {
-    font-size: 16px;
+    font-size: calc(1rem * var(--ui-text-factor, 1));
   }
   .detail-stats {
     gap: 10px;
@@ -1890,10 +1890,10 @@ td {
     padding: 15px;
   }
   .detail-stats b {
-    font-size: 21px;
+    font-size: calc(1.1875rem * var(--ui-text-factor, 1));
   }
   .product-catalog button {
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
     padding: 11px;
     gap: 6px;
     grid-template-columns: 17px 1fr 12px;
@@ -1909,24 +1909,24 @@ td {
     padding: 16px;
   }
   .sale-line-heading b {
-    font-size: 12px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .sale-line-heading strong {
-    font-size: 13px;
+    font-size: calc(1rem * var(--ui-text-factor, 1));
   }
   .line-pricing-status .btn {
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
     min-height: 34px;
   }
   .line-pricing-status .badge {
-    font-size: 9px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .cost-preview {
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
     padding: 11px;
   }
   .cost-preview small {
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .line-fields {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1943,13 +1943,13 @@ td {
     height: 32px;
   }
   .rate-title b {
-    font-size: 12px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .rate-title small {
-    font-size: 9px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .rate-title > strong {
-    font-size: 21px;
+    font-size: calc(1.1875rem * var(--ui-text-factor, 1));
   }
   .rate-title .btn-icon {
     padding: 8px;
@@ -1962,11 +1962,11 @@ td {
     grid-column: auto;
   }
   .manual-rate-form label {
-    font-size: 12px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .pricing-tabs button {
     padding: 9px 8px;
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
     gap: 5px;
   }
   .pricing-tabs button svg {
@@ -1974,7 +1974,7 @@ td {
   }
   .calculator-flow {
     gap: 8px;
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .calculator-flow > svg {
     width: 11px;
@@ -1995,10 +1995,10 @@ td {
     gap: 9px;
   }
   .section-title h2 {
-    font-size: 15px;
+    font-size: calc(1rem * var(--ui-text-factor, 1));
   }
   .section-title p {
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .material-use {
     padding: 13px;
@@ -2011,7 +2011,7 @@ td {
     gap: 9px;
   }
   .material-dimensions label {
-    font-size: 9px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .roll-options {
     gap: 6px;
@@ -2021,7 +2021,7 @@ td {
     padding: 9px 23px 9px 10px;
   }
   .roll-option > span {
-    font-size: 12px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .consumption-visual {
     padding: 13px;
@@ -2030,10 +2030,10 @@ td {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .consumption-stats b {
-    font-size: 12px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .consumption-stats small {
-    font-size: 9px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .expense-use {
     grid-template-columns: 1fr 1fr 1fr 25px;
@@ -2051,13 +2051,13 @@ td {
     padding: 22px;
   }
   .recommended-price strong {
-    font-size: 34px;
+    font-size: calc(2.125rem * var(--ui-text-factor, 1));
   }
   .calculator .label-row .text-button {
-    font-size: 9px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .calculator .label-row .btn {
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
     min-height: 33px;
     padding: 7px 9px;
   }
@@ -2071,14 +2071,14 @@ td {
     gap: 7px;
   }
   .variant-heading > b {
-    font-size: 11px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .cost-edit {
     gap: 7px;
   }
   .cost-edit .btn {
     padding: 7px;
-    font-size: 9px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .new-material-form,
   .new-expense-form {
@@ -2097,22 +2097,22 @@ td {
     grid-column: 1/-1;
   }
   .expense-library-row .btn {
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
     padding: 8px;
   }
   .quote-summary {
     gap: 10px;
   }
   .quote-summary small {
-    font-size: 9px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .quote-summary b {
-    font-size: 13px;
+    font-size: calc(1rem * var(--ui-text-factor, 1));
   }
   .quote-card {
     padding: 19px;
   }
   .quote-card .label-row h2 {
-    font-size: 14px;
+    font-size: calc(1rem * var(--ui-text-factor, 1));
   }
 }

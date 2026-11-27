@@ -67,6 +67,9 @@ export interface RateSnapshot {
   reason?: string;
 }
 export interface RateResponse {
+  lastAttempt?: string | null;
+  nextAttempt?: string;
+  storageError?: string;
   rate: RateSnapshot | null;
   stale: boolean;
   error?: string;

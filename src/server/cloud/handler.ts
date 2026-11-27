@@ -10,11 +10,7 @@ import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { database } from "@/server/db/client";
 import { identity } from "@/server/auth/core";
-import {
-  AccessError,
-  contextFor,
-  scoped,
-} from "@/server/authorization/context";
+import { AccessError, contextFor } from "@/server/authorization/context";
 import {
   listUsers,
   changeUser,
@@ -33,6 +29,11 @@ import {
   changeCost,
   manualRate,
 } from "./resources";
+import { contextMetadata } from "./workspace-metadata";
+import { workspaceBootstrap } from "./workspace-bootstrap";
+import { peopleRequest } from "./business/people";
+import { employeeFinanceRequest } from "./business/employee-finance";
+import { personnelReportingRequest } from "./business/personnel-reporting";
 const json = (data: unknown, status = 200) =>
   Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
 export async function cloudRequest(
@@ -57,37 +58,44 @@ export async function cloudRequest(
       body = JSON.parse(text);
     }
     const h = request.headers;
+    if (path === "workspace/bootstrap" && request.method === "GET")
+      return json(await workspaceBootstrap(h, url.searchParams, db, source));
     if (parts[0] === "workspace") {
       const handler =
-        parts[1] === "finance"
-          ? accountingRequest
-          : ["goods-receipts", "receipt-orders", "stock"].includes(parts[1])
-            ? inventoryRequest
-            : [
-                  "suppliers",
-                  "supplier-materials",
-                  "supplier-offers",
-                  "supplier-comparison",
-                ].includes(parts[1])
-              ? supplierRequest
-              : parts[1] === "purchase-orders"
-                ? purchaseRequest
-                : parts[1] === "imports"
-                  ? importRequest
-                  : ["quotes", "sales"].includes(parts[1])
-                    ? documentRequest
-                    : catalogRequest;
-      return json(
-        await handler(
-          h,
-          parts.slice(1),
-          request.method,
-          body,
-          url.searchParams,
-          db,
-          source,
-        ),
+        parts[1] === "employee-finance"
+          ? ["periods", "statement", "annual", "download"].includes(parts[2])
+            ? personnelReportingRequest
+            : employeeFinanceRequest
+          : parts[1] === "people"
+            ? peopleRequest
+            : parts[1] === "finance"
+              ? accountingRequest
+              : ["goods-receipts", "receipt-orders", "stock"].includes(parts[1])
+                ? inventoryRequest
+                : [
+                      "suppliers",
+                      "supplier-materials",
+                      "supplier-offers",
+                      "supplier-comparison",
+                    ].includes(parts[1])
+                  ? supplierRequest
+                  : parts[1] === "purchase-orders"
+                    ? purchaseRequest
+                    : parts[1] === "imports"
+                      ? importRequest
+                      : ["quotes", "sales"].includes(parts[1])
+                        ? documentRequest
+                        : catalogRequest;
+      const result = await handler(
+        h,
+        parts.slice(1),
+        request.method,
+        body,
+        url.searchParams,
+        db,
+        source,
       );
+      return result instanceof Response ? result : json(result);
     }
     if (path === "invitations/accept" && request.method === "POST") {
       const key = `invite-accept:${Math.floor(Date.now() / 60000)}`;
@@ -120,52 +128,9 @@ export async function cloudRequest(
     }
     if (path === "context" && request.method === "GET") {
       const c = await contextFor(h, db, source);
-      // Companies are selected only from the authenticated grants, never a supplied tenant.
-      const entityIds = [
-        ...new Set(
-          c.grants
-            .filter((g) => g.effect === "ALLOW")
-            .map((g) => g.scope.legalEntityId)
-            .filter((v): v is string => !!v),
-        ),
-      ];
-      const tenantScope = c.grants.some(
-        (g) => g.effect === "ALLOW" && g.scope.kind === "TENANT",
+      return json(
+        await contextMetadata(c, url.searchParams.get("company"), db),
       );
-      const companies = [];
-      // Metadata enumeration has its own active membership/scope SELECT policy.
-      const selected = await scoped(
-        c,
-        (tx) =>
-          tx.legalEntity.findMany({
-            where: { tenantId: c.tenantId },
-            select: { id: true, name: true },
-          }),
-        db,
-      );
-      for (const company of selected)
-        if (tenantScope || entityIds.includes(company.id))
-          companies.push(company);
-      const activities = [];
-      for (const company of companies)
-        activities.push(
-          ...(await scoped(
-            c,
-            (tx) =>
-              tx.activity.findMany({
-                where: { legalEntityId: company.id, tenantId: c.tenantId },
-                select: { id: true, name: true, legalEntityId: true },
-              }),
-            db,
-            company.id,
-          )),
-        );
-      return json({
-        membershipId: c.membershipId,
-        tenantId: c.tenantId,
-        companies,
-        activities,
-      });
     }
     if (path === "customers" && request.method === "GET")
       return json(

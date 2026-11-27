@@ -18,6 +18,8 @@ import * as T from "@/lib/cloud/treasury-contracts";
 import { treasuryCommand, treasuryRead } from "./treasury";
 import { expenseCreate, financeRange } from "@/lib/cloud/expense-contracts";
 import { createExpense, expenseList, financeSummary } from "./expenses";
+import { cashActivity, financeHistory, requireNonPersonnelScope } from "./ui-reads";
+import { requireCompleteEmployeeFinanceScope } from "../employee-finance";
 
 export function requireLocalAccounting() {
   try {
@@ -74,18 +76,23 @@ export async function accountingRequest(
       async (tx) => {
         await tx.$queryRaw`SELECT set_config('app.activity_id',${s.activityId ?? ""},true),set_config('lock_timeout','3s',true),set_config('statement_timeout','10s',true)`;
         await validateScope(tx, c, s);
+        if (method === "GET") await requireCompleteEmployeeFinanceScope(tx);
         if (kind !== "finance") throw new AccessError(404, "NOT_FOUND");
-        if (path.length === 2 && ["expenses", "summary"].includes(id)) {
+        if (path.length === 2 && ["expenses", "summary", "office-expenses", "daily-summary"].includes(id)) {
           authorize(c, "finance.payables", r);
-          if (method === "POST" && id === "expenses")
-            return createExpense(tx, expenseCreate.parse(input));
+          if (method === "POST" && ["expenses", "office-expenses"].includes(id)) {
+            const data = expenseCreate.parse(input);
+            if (id === "office-expenses" && !["RENT", "ELECTRICITY"].includes(data.category))
+              throw new AccessError(403, "OFFICE_CATEGORY_UNSUPPORTED");
+            return createExpense(tx, data);
+          }
           if (method === "GET") {
             const range = financeRange.parse({
               from: query.get("from"),
               through: query.get("through"),
             });
-            if (id === "expenses")
-              return expenseList(tx, range.from, range.through);
+            if (["expenses", "office-expenses"].includes(id))
+              return expenseList(tx, range.from, range.through, id === "office-expenses");
             // A scope-wide report must not silently become an OWN-only partial total.
             for (const permission of [
               "reports.finance",
@@ -100,8 +107,34 @@ export async function accountingRequest(
               authorize(c, permission, r);
               authorize(c, permission, { ...r, createdById: undefined });
             }
+            if (id === "daily-summary") {
+              await requireNonPersonnelScope(tx);
+              const summary = await financeSummary(tx, range.from, range.through);
+              return { ...(summary as Record<string, unknown>), ...await cashActivity(tx, range.from, range.through) };
+            }
             return financeSummary(tx, range.from, range.through);
           }
+        }
+        if (method === "GET" && id === "history" && path.length === 2) {
+          const direction = z.enum(["COLLECT", "PAY"]).parse(query.get("kind"));
+          if (direction === "PAY") authorize(c, "finance.payables", r);
+          const range = financeRange.parse({ from: query.get("from"), through: query.get("through") });
+          return financeHistory(tx, direction, range.from, range.through);
+        }
+        if (method === "GET" && id === "b-funds" && path.length === 2) {
+          const funds = await treasuryRead(tx, "FUNDS", null) as { id: string; kind: string; label: string; balance: string }[];
+          // Do not send old unrestricted expense movement details to new screens.
+          return funds.map(({ id, kind, label, balance }) => ({ id, kind, label, balance }));
+        }
+        if (method === "GET" && id === "b-documents" && path.length === 2) {
+          const payable = query.get("party") === "SUPPLIER";
+          if (payable) { authorize(c, "finance.payables", r); await requireNonPersonnelScope(tx); }
+          return treasuryRead(tx, payable ? "PAYABLES" : "RECEIVABLES", null);
+        }
+        if (method === "GET" && id === "b-statement" && sub && path.length === 3) {
+          authorize(c, "finance.payables", r);
+          await requireNonPersonnelScope(tx);
+          return statement(tx, z.uuid().parse(sub), C.accountingDate.parse(query.get("through")));
         }
         if (
           method === "GET" &&

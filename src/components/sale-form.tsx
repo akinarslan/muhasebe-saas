@@ -1,6 +1,8 @@
 "use client";
 import { numericValue } from "@/lib/numeric";
 import { NumericInput } from "./ui/numeric-input";
+import { DocumentActions } from "./document-actions";
+import { saleDocument, snapshotCost } from "@/lib/document-adapters";
 import { createId, copyValue } from "@/lib/runtime";
 import { customerTarget, type CustomerTarget } from "@/lib/customer-switch";
 
@@ -188,6 +190,7 @@ export function SaleForm({
           <Check size={15} /> Taslak otomatik saklanır
         </span>
       </div>
+      {draft.lines.length>0 && <DocumentActions source={{demo:saleDocument(draft.lines,entity,customers.find(c=>c.id===draft.customerId)??{name:"Müşteri seçiniz"},draft.date,draft.currency),internal:draft.lines.length===1&&draft.lines[0].costSnapshot?snapshotCost(draft.lines[0].costSnapshot):undefined}} customers={customers} />}
       <div className="sale-layout">
         <div className="sale-main">
           <section className="panel form-panel">

@@ -2,6 +2,13 @@
 import { createId, copyValue } from "@/lib/runtime";
 
 import Link from "next/link";
+import { ExpensePlanning } from "./expense-planning";
+import { internalFinanceNavigation } from "@/lib/internal-finance-navigation";
+import { hrNavigation, type HrView } from "@/lib/hr-navigation";
+import { HrWorkspace } from "./hr-workspace";
+import { readNavigationLocation, writeNavigationLocation } from "@/lib/navigation-location";
+import { saleDocument } from "@/lib/document-adapters";
+import { DocumentSettings } from "./document-settings";
 import * as Dialog from "@radix-ui/react-dialog";
 import {
   customerTarget,
@@ -11,6 +18,7 @@ import {
 } from "@/lib/customer-switch";
 import { motion } from "motion/react";
 import { WorkspaceSkeleton } from "./workspace-skeleton";
+import { AppearancePanel, useAppearance, updateAppearance } from "./appearance-settings";
 import { useEffect, useState, useCallback, useSyncExternalStore } from "react";
 import {
   LayoutDashboard,
@@ -166,10 +174,13 @@ function LoadedWorkspace() {
   const [initial] = useState(readInitial);
   const [data, setDataState] = useState<DemoData>(initial.data);
   const [draft, setDraftState] = useState<Draft>(initial.draft);
-  const [page, setPage] = useState("Genel Bakış");
+  const [page, setPage] = useState(() => readNavigationLocation("Genel Bakış", [
+    ...navigation.map(n=>n.name), ...internalFinanceNavigation.map(n=>n.label), ...hrNavigation.map(n=>n.name),
+  ]));
   const [collapsed, setCollapsed] = useState(false);
   const [mobile, setMobile] = useState(false);
-  const [dark, setDark] = useState(initial.dark);
+  const { preferences } = useAppearance();
+  const dark = preferences.theme === "dark";
   const [drawer, setDrawer] = useState(false);
   const [pendingCustomer, setPendingCustomer] = useState<CustomerTarget | null>(
     null,
@@ -185,19 +196,21 @@ function LoadedWorkspace() {
   const [quotes, setQuotes] = useState(initial.quotes);
   const [rate, setRate] = useState<RateSnapshot | null>(null);
   const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>(
-    { "Finans ve satış": true, "Üretim ve operasyon": true, Yönetim: true },
+    { "Finans ve Satış": false, "Kurum İçi Finans": false, "Personel Yönetimi": false, "Üretim ve Operasyon": false, Yönetim: false },
   );
   function setCatalog(value: PricingCatalog) {
     setCatalogState(value);
     persist("pusula.pricing.v2", value);
   }
-  function saveQuote(snapshot: CostSnapshot) {
+  function saveQuote(snapshot: CostSnapshot, document?: QuoteArchive["document"]) {
+    const quoteId=createId();
     const next = [
       ...quotes,
       {
-        id: createId(),
-        name: `Maliyet teklifi #${quotes.length + 1}`,
+        id: quoteId,
+        name: "Demo maliyet teklifi",
         snapshot: copyValue(snapshot),
+        ...(document?{document:copyValue({...document,reference:quoteId,number:"TASLAK",revision:0,demo:true,draft:true})}:{}),
       },
     ];
     setQuotes(next);
@@ -227,12 +240,6 @@ function LoadedWorkspace() {
     persist(DRAFT_KEY, value);
   }
   useEffect(() => {
-    document.documentElement.dataset.theme = dark ? "dark" : "light";
-    try {
-      localStorage.setItem("pusula.theme", dark ? "dark" : "light");
-    } catch {}
-  }, [dark]);
-  useEffect(() => {
     if (toast) {
       const t = setTimeout(() => setToast(""), 5000);
       return () => clearTimeout(t);
@@ -255,6 +262,7 @@ function LoadedWorkspace() {
   const openDetail = useCallback((id: string) => setDetail(id), []);
   function navigate(name: string) {
     setPage(name);
+    writeNavigationLocation(name);
     setMobile(false);
     setPopup("");
     setSearch("");
@@ -285,7 +293,9 @@ function LoadedWorkspace() {
   }
   function saveSale(s: Sale) {
     if (!data) return;
-    setData({ ...data, sales: [s, ...data.sales] });
+    const buyer=data.customers.find(c=>c.id===s.customerId);
+    const saved={...s,documentHeader:saleDocument(s.lines,entity,buyer??{name:"Müşteri snapshot bilgisi yok"},s.date,s.currency,s.id)};
+    setData({ ...data, sales: [saved, ...data.sales] });
     setDraft(emptyDraft());
     setToast("Demo satış kaydedildi. Finansal özetler güncellendi.");
     navigate("Genel Bakış");
@@ -325,25 +335,17 @@ function LoadedWorkspace() {
             pusula<span>İŞLETMENİZİN ROTASI</span>
           </span>
         </button>
-        <button
-          className="workspace-selector"
-          onClick={() => setPopup((p) => (p === "company" ? "" : "company"))}
-          aria-expanded={popup === "company"}
-        >
-          <span className="company-monogram">P</span>
-          <span className="nav-text">
-            <b>Pusula Reklam</b>
-            <small>Çalışma alanı</small>
-          </span>
-          <ChevronDown size={14} />
-        </button>
-        <div className="nav-group-label">ÇALIŞMA ALANI</div>
-        <nav aria-label="Ana gezinme">
-          {["Finans ve satış", "Üretim ve operasyon", "Yönetim"].map(
+        <nav aria-label="Ana gezinme" tabIndex={0}>
+          {["Finans ve Satış", "Kurum İçi Finans", "Personel Yönetimi", "Üretim ve Operasyon", "Yönetim"].map(
             (group, groupIndex) => (
               <div className="nav-group" key={group}>
                 <button
-                  className="nav-group-toggle"
+                  className={`nav-group-toggle ${(
+                    groupIndex === 1 ? internalFinanceNavigation.some(n => n.label === page) :
+                    groupIndex === 2 ? hrNavigation.some(n => n.name === page) :
+                    navigation.slice(groupIndex === 0 ? 0 : groupIndex === 3 ? 5 : 10, groupIndex === 0 ? 5 : groupIndex === 3 ? 10 : 13).some(n => n.name === page)
+                  ) ? "contains-active" : ""}`}
+                  aria-label={group}
                   aria-expanded={expandedGroups[group]}
                   onClick={() =>
                     setExpandedGroups({
@@ -352,15 +354,14 @@ function LoadedWorkspace() {
                     })
                   }
                 >
+                  {(() => { const Icon = [LayoutDashboard, Calculator, Users, Factory, ShieldCheck][groupIndex]; return <Icon className="nav-group-icon" size={18} aria-hidden="true" />; })()}
                   <span>{group}</span>
                   <ChevronDown size={13} />
                 </button>
-                {(expandedGroups[group] || collapsed) &&
-                  navigation
-                    .slice(
-                      groupIndex === 0 ? 0 : groupIndex === 1 ? 5 : 10,
-                      groupIndex === 0 ? 5 : groupIndex === 1 ? 10 : 13,
-                    )
+                {expandedGroups[group] &&
+                  (groupIndex === 1
+                    ? internalFinanceNavigation.map(n => ({name:n.label,icon:n.icon}))
+                    : groupIndex === 2 ? hrNavigation.map(n=>({name:n.name,icon:n.icon})) : navigation.slice(groupIndex === 0 ? 0 : groupIndex === 3 ? 5 : 10, groupIndex === 0 ? 5 : groupIndex === 3 ? 10 : 13))
                     .map(({ name, icon: Icon }) => (
                       <button
                         key={name}
@@ -476,10 +477,11 @@ function LoadedWorkspace() {
               </div>
             )}
           </div>
+          <RatePanel rate={rate} onChange={setRate} />
           <div className="top-actions">
             <button
               className="icon-button"
-              onClick={() => setDark(!dark)}
+              onClick={() => updateAppearance({ theme: dark ? "light" : "dark" })}
               aria-label={dark ? "Açık temaya geç" : "Koyu temaya geç"}
             >
               {dark ? <Sun size={18} /> : <Moon size={18} />}
@@ -530,6 +532,7 @@ function LoadedWorkspace() {
                 <>
                   <b>{user.name}</b>
                   <p>{user.role} · Demo kullanıcı</p>
+                  <button className="btn btn-outline" onClick={() => { navigate("Ayarlar"); setPopup(""); }}>Görünüm ve Erişilebilirlik</button>
                   <small>
                     Bu sürümde oturum açma ve hesap yönetimi bulunmaz.
                   </small>
@@ -558,16 +561,13 @@ function LoadedWorkspace() {
               </button>
             </div>
           )}
-          {["Satışlar", "Teklif ve Maliyet", "Malzeme Yönetimi"].includes(
-            page,
-          ) && <RatePanel rate={rate} onChange={setRate} />}
           <motion.div
             key={page}
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.22 }}
           >
-            {page === "Genel Bakış" ? (
+            {hrNavigation.some(n=>n.name===page) ? <HrWorkspace key={page} demo view={hrNavigation.find(n=>n.name===page)!.id} onNavigate={(v:HrView)=>navigate(hrNavigation.find(n=>n.id===v)!.name)} /> : internalFinanceNavigation.some(n=>n.label===page) ? <ExpensePlanning key={page} demo onPersonnel={()=>navigate("Personel Genel Bakış")} section={internalFinanceNavigation.find(n=>n.label===page)!.view} /> : page === "Genel Bakış" ? (
               <Dashboard
                 data={data}
                 onSale={() => navigate("Satışlar")}
@@ -603,6 +603,9 @@ function LoadedWorkspace() {
                 onCatalogChange={setCatalog}
                 rate={rate}
                 quotes={quotes}
+                customers={data.customers}
+                company={entity}
+                onArchiveDocument={(id,document)=>{const next=quotes.map(q=>q.id===id?{...q,document:copyValue(document)}:q);setQuotes(next);persist("pusula.quotes.v2",next);}}
                 onSaveQuote={saveQuote}
                 initialTab={
                   page === "Malzeme Yönetimi" ? "materials" : "calculator"
@@ -616,7 +619,7 @@ function LoadedWorkspace() {
                 onDetail={openDetail}
                 initialSearch={listSearch}
               />
-            ) : (
+            ) : page === "Ayarlar" ? <><AppearancePanel /><DocumentSettings company={entity}/></> : (
               <>
                 <div className="page-heading">
                   <div className="eyebrow">ÇALIŞMA ALANI</div>

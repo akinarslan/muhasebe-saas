@@ -73,6 +73,7 @@ export interface Payment {
   date: string;
 }
 export interface Sale {
+  documentHeader?: import("./document-types").DocumentBase;
   rateSnapshot?: RateSnapshot;
   legacyDemo?: boolean;
   id: string;

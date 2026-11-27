@@ -56,6 +56,7 @@ export function CustomerDrawer({
   onSave,
   customer,
   cloud = false,
+  onCollect,
 }: {
   open: boolean;
   onOpenChange: (v: boolean) => void;
@@ -63,6 +64,7 @@ export function CustomerDrawer({
   onSave: (c: Customer) => void | Promise<void>;
   customer?: Customer;
   cloud?: boolean;
+  onCollect?: () => void;
 }) {
   const pendingId = useRef(createId());
   const {
@@ -72,7 +74,7 @@ export function CustomerDrawer({
     setValue,
     setError,
     reset,
-    formState: { errors, isSubmitting },
+    formState: { errors, isSubmitting, isDirty },
   } = useForm<Values>({
     resolver: zodResolver(schema),
     defaultValues: {
@@ -311,6 +313,10 @@ export function CustomerDrawer({
               )}
             </div>
             <footer className="drawer-footer">
+              {onCollect && customer && <Button type="button" className="finance-collect" onClick={() => {
+                if (isDirty && !window.confirm("Kaydedilmemiş müşteri düzenlemeleri bırakılıp tahsilata geçilsin mi?")) return;
+                onCollect();
+              }}>Tahsilat al</Button>}
               <Button
                 type="button"
                 variant="outline"

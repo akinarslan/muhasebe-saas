@@ -8,6 +8,228 @@ datasource db {
   provider = "postgresql"
 }
 
+model EmployeeDepartment {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  legalEntityId String @db.Uuid
+  activityId String? @db.Uuid
+  createdById String
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @default(now()) @db.Timestamptz(3)
+  name String @db.VarChar(200)
+  normalizedKey String @db.VarChar(200)
+  active Boolean @default(true)
+  position Int @default(0)
+  requestKey String @db.Uuid
+  payloadHash String @db.VarChar(64)
+  version Int @default(1)
+  entity LegalEntity @relation(fields: [tenantId, legalEntityId], references: [tenantId, id], onDelete: NoAction, onUpdate: NoAction)
+  activity Activity? @relation(fields: [tenantId, legalEntityId, activityId], references: [tenantId, legalEntityId, id], onDelete: NoAction, onUpdate: NoAction)
+  @@unique([tenantId, legalEntityId, requestKey])
+  employees Employee[]
+  @@unique([tenantId, legalEntityId, normalizedKey], map: "department_name_unique")
+  @@unique([tenantId, legalEntityId, id])
+  @@index([tenantId, legalEntityId, activityId])
+}
+
+model Employee {
+  ledgerAccounts FinanceAccount[] @relation("HrFinanceAccount")
+  hrFinanceAccounts EmployeeFinanceAccount[]
+  hrFinanceEvents EmployeeFinanceEvent[]
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  legalEntityId String @db.Uuid
+  activityId String? @db.Uuid
+  createdById String
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @default(now()) @db.Timestamptz(3)
+  number Int
+  name String @db.VarChar(200)
+  phone String @default("") @db.VarChar(40)
+  email String @default("") @db.VarChar(320)
+  departmentId String? @db.Uuid
+  jobTitle String @default("") @db.VarChar(160)
+  startedOn DateTime @db.Date
+  endedOn DateTime? @db.Date
+  active Boolean @default(true)
+  requestKey String @db.Uuid
+  payloadHash String @db.VarChar(64)
+  version Int @default(1)
+  entity LegalEntity @relation(fields: [tenantId, legalEntityId], references: [tenantId, id], onDelete: NoAction, onUpdate: NoAction)
+  activity Activity? @relation(fields: [tenantId, legalEntityId, activityId], references: [tenantId, legalEntityId, id], onDelete: NoAction, onUpdate: NoAction)
+  @@unique([tenantId, legalEntityId, requestKey])
+  department EmployeeDepartment? @relation(fields: [tenantId, legalEntityId, departmentId], references: [tenantId, legalEntityId, id], onDelete: NoAction, onUpdate: NoAction)
+  privateData EmployeePrivate?
+  salaries EmployeeSalaryHistory[]
+  @@unique([tenantId, legalEntityId, number])
+  @@index([tenantId, legalEntityId, active, departmentId, number])
+  @@unique([tenantId, legalEntityId, id])
+  @@index([tenantId, legalEntityId, activityId])
+}
+
+model EmployeePrivate {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  legalEntityId String @db.Uuid
+  activityId String? @db.Uuid
+  createdById String
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @default(now()) @db.Timestamptz(3)
+  employeeId String @db.Uuid
+  iban String @default("") @db.VarChar(34)
+  notes String @default("") @db.VarChar(2000)
+  version Int @default(1)
+  entity LegalEntity @relation(fields: [tenantId, legalEntityId], references: [tenantId, id], onDelete: NoAction, onUpdate: NoAction)
+  activity Activity? @relation(fields: [tenantId, legalEntityId, activityId], references: [tenantId, legalEntityId, id], onDelete: NoAction, onUpdate: NoAction)
+  employee Employee @relation(fields: [tenantId, legalEntityId, employeeId], references: [tenantId, legalEntityId, id], onDelete: NoAction, onUpdate: NoAction)
+  @@unique([tenantId, legalEntityId, employeeId])
+  @@unique([tenantId, legalEntityId, id])
+  @@index([tenantId, legalEntityId, activityId])
+}
+
+model EmployeeSalaryHistory {
+  hrEmployeeEvents EmployeeFinanceEvent[]
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  legalEntityId String @db.Uuid
+  activityId String? @db.Uuid
+  createdById String
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @default(now()) @db.Timestamptz(3)
+  employeeId String @db.Uuid
+  amount Decimal @db.Decimal(18,2)
+  currency String @default("TRY") @db.VarChar(3)
+  validFrom DateTime @db.Date
+  validTo DateTime? @db.Date
+  paymentDay Int
+  reason String @db.VarChar(500)
+  requestKey String @db.Uuid
+  payloadHash String @db.VarChar(64)
+  entity LegalEntity @relation(fields: [tenantId, legalEntityId], references: [tenantId, id], onDelete: NoAction, onUpdate: NoAction)
+  activity Activity? @relation(fields: [tenantId, legalEntityId, activityId], references: [tenantId, legalEntityId, id], onDelete: NoAction, onUpdate: NoAction)
+  @@unique([tenantId, legalEntityId, requestKey])
+  employee Employee @relation(fields: [tenantId, legalEntityId, employeeId], references: [tenantId, legalEntityId, id], onDelete: NoAction, onUpdate: NoAction)
+  @@index([tenantId, legalEntityId, employeeId, validFrom])
+  @@unique([tenantId, legalEntityId, id])
+  @@index([tenantId, legalEntityId, activityId])
+}
+
+model ExpenseCategory {
+  hrEmployeeEvents EmployeeFinanceEvent[]
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  legalEntityId String @db.Uuid
+  activityId String? @db.Uuid
+  createdById String
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @default(now()) @db.Timestamptz(3)
+  name String @db.VarChar(200)
+  normalizedKey String @db.VarChar(200)
+  parentId String? @db.Uuid
+  active Boolean @default(true)
+  sensitive Boolean @default(false)
+  position Int @default(0)
+  systemKey String? @db.VarChar(100)
+  requestKey String @db.Uuid
+  payloadHash String @db.VarChar(64)
+  version Int @default(1)
+  entity LegalEntity @relation(fields: [tenantId, legalEntityId], references: [tenantId, id], onDelete: NoAction, onUpdate: NoAction)
+  activity Activity? @relation(fields: [tenantId, legalEntityId, activityId], references: [tenantId, legalEntityId, id], onDelete: NoAction, onUpdate: NoAction)
+  @@unique([tenantId, legalEntityId, requestKey])
+  parent ExpenseCategory? @relation("ExpenseCategoryTree", fields: [tenantId, legalEntityId, parentId], references: [tenantId, legalEntityId, id], onDelete: NoAction, onUpdate: NoAction)
+  children ExpenseCategory[] @relation("ExpenseCategoryTree")
+  revisions ExpenseCategoryRevision[]
+  invoices ExpenseInvoice[]
+  // M018 additionally enforces NULLS NOT DISTINCT for nullable hierarchy keys.
+  @@unique([tenantId, legalEntityId, activityId, parentId, normalizedKey], map: "category_name_unique")
+  @@unique([tenantId, legalEntityId, activityId, systemKey], map: "category_system_key", where: raw("(\"systemKey\" IS NOT NULL)"))
+  @@unique([tenantId, legalEntityId, id])
+  @@index([tenantId, legalEntityId, activityId])
+}
+
+model ExpenseCategoryRevision {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  legalEntityId String @db.Uuid
+  activityId String? @db.Uuid
+  createdById String
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @default(now()) @db.Timestamptz(3)
+  categoryId String @db.Uuid
+  name String @db.VarChar(200)
+  parentId String? @db.Uuid
+  sensitive Boolean
+  active Boolean
+  position Int
+  version Int
+  entity LegalEntity @relation(fields: [tenantId, legalEntityId], references: [tenantId, id], onDelete: NoAction, onUpdate: NoAction)
+  activity Activity? @relation(fields: [tenantId, legalEntityId, activityId], references: [tenantId, legalEntityId, id], onDelete: NoAction, onUpdate: NoAction)
+  category ExpenseCategory @relation(fields: [tenantId, legalEntityId, categoryId], references: [tenantId, legalEntityId, id], onDelete: NoAction, onUpdate: NoAction)
+  @@unique([tenantId, legalEntityId, categoryId, version])
+  @@unique([tenantId, legalEntityId, id])
+  @@index([tenantId, legalEntityId, activityId])
+}
+
+model ExpenseInvoice {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  legalEntityId String @db.Uuid
+  activityId String? @db.Uuid
+  createdById String
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @default(now()) @db.Timestamptz(3)
+  categoryId String @db.Uuid
+  categoryName String @db.VarChar(200)
+  categoryVersion Int
+  sensitive Boolean
+  provider String @db.VarChar(200)
+  providerKey String @db.VarChar(200)
+  subscriberNo String @default("") @db.VarChar(100)
+  installationNo String @default("") @db.VarChar(100)
+  invoiceNumber String? @db.VarChar(100)
+  serviceYear Int
+  serviceMonth Int
+  issuedOn DateTime @db.Date
+  bookedOn DateTime @db.Date
+  dueOn DateTime @db.Date
+  net Decimal @db.Decimal(18,2)
+  vat Decimal @db.Decimal(18,2)
+  gross Decimal @db.Decimal(18,2)
+  currency String @default("TRY") @db.VarChar(3)
+  documentRef String @default("") @db.VarChar(200)
+  description String @default("") @db.VarChar(500)
+  sourceExpenseId String? @db.Uuid
+  requestKey String @db.Uuid
+  payloadHash String @db.VarChar(64)
+  entity LegalEntity @relation(fields: [tenantId, legalEntityId], references: [tenantId, id], onDelete: NoAction, onUpdate: NoAction)
+  activity Activity? @relation(fields: [tenantId, legalEntityId, activityId], references: [tenantId, legalEntityId, id], onDelete: NoAction, onUpdate: NoAction)
+  @@unique([tenantId, legalEntityId, requestKey])
+  category ExpenseCategory @relation(fields: [tenantId, legalEntityId, categoryId], references: [tenantId, legalEntityId, id], onDelete: NoAction, onUpdate: NoAction)
+  sourceExpense FinanceExpense? @relation(fields: [tenantId, legalEntityId, sourceExpenseId], references: [tenantId, legalEntityId, id], onDelete: NoAction, onUpdate: NoAction)
+  @@unique([tenantId, legalEntityId, providerKey, invoiceNumber])
+  @@unique([tenantId, legalEntityId, sourceExpenseId], map: "invoice_source_once", where: raw("(\"sourceExpenseId\" IS NOT NULL)"))
+  @@index([tenantId, legalEntityId, serviceYear, serviceMonth, dueOn])
+  @@unique([tenantId, legalEntityId, id])
+  @@index([tenantId, legalEntityId, activityId])
+}
+
+model PeopleScopeCounter {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  legalEntityId String @db.Uuid
+  activityId String? @db.Uuid
+  createdById String
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @default(now()) @db.Timestamptz(3)
+  nextNumber Int @default(0)
+  revision Int @default(0)
+  entity LegalEntity @relation(fields: [tenantId, legalEntityId], references: [tenantId, id], onDelete: NoAction, onUpdate: NoAction)
+  activity Activity? @relation(fields: [tenantId, legalEntityId, activityId], references: [tenantId, legalEntityId, id], onDelete: NoAction, onUpdate: NoAction)
+  @@unique([tenantId, legalEntityId])
+  @@unique([tenantId, legalEntityId, id])
+  @@index([tenantId, legalEntityId, activityId])
+}
+
 enum CostUnit {
   square_meter
   linear_meter
@@ -35,9 +257,20 @@ model LegalEntity {
   // Reverse sides of canonical017 composite SQL relations.
   FinanceAccount       FinanceAccount[]
   FinanceIntent        FinanceIntent[]
+  // Canonical M018 scope relations.
+  EmployeeDepartment EmployeeDepartment[]
+  Employee Employee[]
+  EmployeePrivate EmployeePrivate[]
+  EmployeeSalaryHistory EmployeeSalaryHistory[]
+  ExpenseCategory ExpenseCategory[]
+  ExpenseCategoryRevision ExpenseCategoryRevision[]
+  ExpenseInvoice ExpenseInvoice[]
+  PeopleScopeCounter PeopleScopeCounter[]
 }
 
 model Activity {
+  hrEmployeeAccounts EmployeeFinanceAccount[]
+  hrEmployeeEvents EmployeeFinanceEvent[]
   id            String      @id @default(uuid()) @db.Uuid
   tenantId      String      @db.Uuid
   legalEntityId String      @db.Uuid
@@ -48,6 +281,15 @@ model Activity {
   // Reverse sides of canonical017 composite SQL relations.
   FinanceAccount       FinanceAccount[]
   FinanceIntent        FinanceIntent[]
+  // Canonical M018 scope relations.
+  EmployeeDepartment EmployeeDepartment[]
+  Employee Employee[]
+  EmployeePrivate EmployeePrivate[]
+  EmployeeSalaryHistory EmployeeSalaryHistory[]
+  ExpenseCategory ExpenseCategory[]
+  ExpenseCategoryRevision ExpenseCategoryRevision[]
+  ExpenseInvoice ExpenseInvoice[]
+  PeopleScopeCounter PeopleScopeCounter[]
 }
 
 model Customer {
@@ -424,6 +666,7 @@ model CloudQuote {
  @@index([tenantId,legalEntityId,createdAt])
 }
 model CloudSale {
+  hrEmployeeEvents EmployeeFinanceEvent[]
  id String @id @default(uuid()) @db.Uuid
  tenantId String @db.Uuid
  legalEntityId String @db.Uuid
@@ -795,6 +1038,9 @@ model StockBalance {
 // Canonical017: RLS, deferred/immutable triggers, CHECK and NULLS NOT DISTINCT
 // semantics remain SQL-owned. Partial indexes are represented with partialIndexes.
 model FinanceAccount {
+  employeeId String? @db.Uuid
+  hrEmployee Employee? @relation("HrFinanceAccount",fields:[tenantId,legalEntityId,employeeId],references:[tenantId,legalEntityId,id],onDelete:NoAction,onUpdate:NoAction)
+  hrEmployeeAccounts EmployeeFinanceAccount[]
   id                                                                                     String                 @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   tenantId                                                                               String                 @db.Uuid
   legalEntityId                                                                          String                 @db.Uuid
@@ -816,7 +1062,7 @@ model FinanceAccount {
   FinanceOperation_FinanceOperation_tenantId_legalEntityId_fundAccountIdToFinanceAccount FinanceOperation[]     @relation("FinanceOperation_tenantId_legalEntityId_fundAccountIdToFinanceAccount")
   FinancePosting                                                                         FinancePosting[]
 
-  @@unique([tenantId, legalEntityId, activityId, kind, customerId, supplierId])
+  @@unique([tenantId, legalEntityId, activityId, kind, customerId, supplierId, employeeId],map:"hr019_finance_account_scope")
   @@unique([tenantId, legalEntityId, id])
 }
 
@@ -850,6 +1096,8 @@ model FinanceAllocation {
 }
 
 model FinanceExpense {
+  invoices ExpenseInvoice[]
+  @@unique([tenantId, legalEntityId, id])
   id               String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   tenantId         String           @db.Uuid
   legalEntityId    String           @db.Uuid
@@ -910,6 +1158,7 @@ model FinanceIntent {
 }
 
 model FinanceJournal {
+  hrEmployeeEvents EmployeeFinanceEvent[]
   id                                                                                       String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   tenantId                                                                                 String              @db.Uuid
   legalEntityId                                                                            String              @db.Uuid
@@ -947,6 +1196,7 @@ model FinanceJournal {
 }
 
 model FinanceOperation {
+  hrEmployeeEvents EmployeeFinanceEvent[]
   id                                                                                     String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   tenantId                                                                               String                @db.Uuid
   legalEntityId                                                                          String                @db.Uuid
@@ -1002,4 +1252,66 @@ model FinancePosting {
 
   @@unique([journalId, accountId])
   @@index([accountId, journalId], map: "finance_statement")
+}
+
+model EmployeeFinanceAccount {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  legalEntityId String @db.Uuid
+  activityId String? @db.Uuid
+  createdById String
+  employeeId String @db.Uuid
+  kind String
+  accountId String @unique @db.Uuid
+  employee Employee @relation(fields:[tenantId,legalEntityId,employeeId],references:[tenantId,legalEntityId,id],onDelete:NoAction,onUpdate:NoAction)
+  account FinanceAccount @relation(fields:[tenantId,legalEntityId,accountId],references:[tenantId,legalEntityId,id],onDelete:NoAction,onUpdate:NoAction)
+  activity Activity? @relation(fields:[tenantId,legalEntityId,activityId],references:[tenantId,legalEntityId,id],onDelete:NoAction,onUpdate:NoAction)
+  @@unique([tenantId,legalEntityId,employeeId,kind])
+}
+
+model EmployeeFinanceEvent {
+  earningClass String?
+  id String @id @db.Uuid
+  tenantId String @db.Uuid
+  legalEntityId String @db.Uuid
+  activityId String? @db.Uuid
+  createdById String
+  employeeId String @db.Uuid
+  kind String
+  operationId String @unique @db.Uuid
+  journalId String @unique @db.Uuid
+  rootId String @db.Uuid
+  targetId String? @db.Uuid
+  secondaryId String? @db.Uuid
+  year Int?
+  month Int?
+  salaryHistoryId String? @db.Uuid
+  salarySnapshot Json?
+  categoryId String? @db.Uuid
+  categorySnapshot Json?
+  documentRef String @default("") @db.VarChar(200)
+  purpose String @default("") @db.VarChar(200)
+  expectedCloseOn DateTime? @db.Date
+  saleId String? @db.Uuid
+  quantity Decimal? @db.Decimal(12,4)
+  unitRate Decimal? @db.Decimal(16,4)
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  employee Employee @relation(fields:[tenantId,legalEntityId,employeeId],references:[tenantId,legalEntityId,id],onDelete:NoAction,onUpdate:NoAction)
+  operation FinanceOperation @relation(fields:[tenantId,legalEntityId,operationId],references:[tenantId,legalEntityId,id],onDelete:NoAction,onUpdate:NoAction)
+  journal FinanceJournal @relation(fields:[tenantId,legalEntityId,journalId],references:[tenantId,legalEntityId,id],onDelete:NoAction,onUpdate:NoAction)
+  activity Activity? @relation(fields:[tenantId,legalEntityId,activityId],references:[tenantId,legalEntityId,id],onDelete:NoAction,onUpdate:NoAction)
+  category ExpenseCategory? @relation(fields:[tenantId,legalEntityId,categoryId],references:[tenantId,legalEntityId,id],onDelete:NoAction,onUpdate:NoAction)
+  salary EmployeeSalaryHistory? @relation(fields:[tenantId,legalEntityId,salaryHistoryId],references:[tenantId,legalEntityId,id],onDelete:NoAction,onUpdate:NoAction)
+  sale CloudSale? @relation(fields:[tenantId,legalEntityId,saleId],references:[tenantId,legalEntityId,id],onDelete:NoAction,onUpdate:NoAction)
+  root EmployeeFinanceEvent @relation("HrRoot",fields:[tenantId,legalEntityId,employeeId,rootId],references:[tenantId,legalEntityId,employeeId,id],onDelete:NoAction,onUpdate:NoAction)
+  rooted EmployeeFinanceEvent[] @relation("HrRoot")
+  target EmployeeFinanceEvent? @relation("HrTarget",fields:[tenantId,legalEntityId,employeeId,targetId],references:[tenantId,legalEntityId,employeeId,id],onDelete:NoAction,onUpdate:NoAction)
+  targeted EmployeeFinanceEvent[] @relation("HrTarget")
+  secondary EmployeeFinanceEvent? @relation("HrSecondary",fields:[tenantId,legalEntityId,employeeId,secondaryId],references:[tenantId,legalEntityId,employeeId,id],onDelete:NoAction,onUpdate:NoAction)
+  secondaryEvents EmployeeFinanceEvent[] @relation("HrSecondary")
+  @@unique([tenantId,legalEntityId,id])
+  @@unique([tenantId,legalEntityId,employeeId,id])
+  @@index([tenantId,legalEntityId,activityId,employeeId,createdAt,id],map:"hr019_event_scope")
+  @@index([rootId],map:"hr019_event_root")
+  @@index([targetId],map:"hr019_event_target")
 }

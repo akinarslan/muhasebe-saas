@@ -581,7 +581,15 @@ export async function documentRequest(
             title: data.title,
             snapshot: jsonValue({
               version: 1,
-              customer: { id: customer.id, name: customer.name },
+              customer: {
+                id: customer.id, name: customer.name,
+                contact: customer.contact, address: customer.address,
+                phone: customer.phone, email: customer.email,
+                taxOffice: customer.taxOffice, taxId: customer.taxId,
+              },
+              issuer: {
+                name: (await tx.legalEntity.findFirst({where:{id:scope.legalEntityId,tenantId:c.tenantId}}))?.name ?? "Firma bilgisi yok",
+              },
               rate: usedRate,
               lines,
             }),

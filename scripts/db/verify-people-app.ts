@@ -1,0 +1,546 @@
+import assert from "node:assert/strict";
+import { randomBytes, randomUUID } from "node:crypto";
+import { basename, join } from "node:path";
+import { writeFileSync } from "node:fs";
+import type { Client } from "pg";
+import { localR2Workspace,type LocalR2Target } from "./local-r2-setup";
+import { permissions } from "../../src/lib/auth/catalog";
+import { verifyPeopleBrowser } from "./verify-people-browser";
+
+export async function verifyPeopleApp(
+  admin: Client,
+  target: LocalR2Target,
+  scope: {
+    tenant: string;
+    company: string;
+    activity: string;
+    otherCompany: string;
+  },
+  browser = false,
+) {
+  const checks: string[] = [];
+  assert.notEqual(process.env.NODE_ENV, "production");
+  process.env.PUSULA_DB02_FIXTURE = basename(target.directory);
+  process.env.PUSULA_DB02_WORKSPACE=localR2Workspace();
+  process.env.PUSULA_AUTH_E2E = "1";
+  const password = randomBytes(32).toString("base64url"),
+    secret = randomBytes(48).toString("base64url");
+  const connection = (role: string) =>
+    `postgresql://${role}:${password}@127.0.0.1:${target.port}/${target.database}?sslmode=disable`;
+  process.env.DATABASE_URL = connection("pusula_test_runtime");
+  process.env.TEST_DATABASE_URL = process.env.DATABASE_URL;
+  process.env.AUTH_DATABASE_URL = connection("pusula_test_auth");
+  process.env.AUTH_SECRET = secret;
+  process.env.BETTER_AUTH_URL = "http://127.0.0.1:3000";
+  // These are exclusively roles in this disposable cluster. No provider setup tool.
+  await admin.query(
+    'ALTER ROLE pusula_test_auth LOGIN; GRANT USAGE ON SCHEMA public TO pusula_test_auth; GRANT SELECT,INSERT,UPDATE,DELETE ON "AuthUser","AuthSession","AuthAccount","AuthVerification","AuthRateLimit","AuthTwoFactor","AuthInvitation" TO pusula_test_auth; GRANT SELECT ON "AuthBootstrap" TO pusula_test_auth; GRANT SELECT,INSERT ON "AuthSecurityEvent" TO pusula_test_auth; GRANT SELECT,INSERT,UPDATE ON "AuthMailDelivery" TO pusula_test_auth;',
+  );
+  await admin.query('GRANT SELECT ON "Customer" TO pusula_test_runtime');
+  const { createAuth, provisionIdentity } =
+    await import("../../src/server/auth/core");
+  const { createDatabase } = await import("../../src/server/db/client");
+  const { cloudRequest } = await import("../../src/server/cloud/handler");
+  const auth = createAuth(connection("pusula_test_auth"), secret, true);
+  const db = createDatabase(connection("pusula_test_runtime"), true);
+  const users: { id: string; email: string; headers: Headers }[] = [];
+  const extraCompany = randomUUID(),
+    extraActivity = randomUUID();
+  await admin
+    .query(
+      'INSERT INTO "LegalEntity"(id,"tenantId",name) SELECT $1,id,\'DB02 other tenant company\' FROM "Tenant" WHERE id<>$2 LIMIT 1 RETURNING "tenantId"',
+      [extraCompany, scope.tenant],
+    )
+    .then((r) => {
+      assert.ok(r.rows[0]);
+    });
+  const actualOther = (
+    await admin.query('SELECT "tenantId" FROM "LegalEntity" WHERE id=$1', [
+      extraCompany,
+    ])
+  ).rows[0].tenantId as string;
+  await admin.query(
+    'INSERT INTO "Activity"(id,"tenantId","legalEntityId",name) VALUES($1,$2,$3,\'Other synthetic activity\')',
+    [extraActivity, actualOther, extraCompany],
+  );
+  try {
+    for (const [i, role] of [
+      "DB02_LOCAL_EDITOR",
+      "DB02_LOCAL_READER",
+      "DB02_OTHER_TENANT",
+    ].entries()) {
+      const email = `db02-${i}@example.invalid`;
+      const created = await provisionIdentity(() =>
+        auth.auth.api.signUpEmail({
+          body: { name: `Synthetic operator ${i}`, email, password },
+        }),
+      );
+      const tenant = i === 2 ? actualOther : scope.tenant,
+        entity = i === 2 ? extraCompany : scope.company;
+      const mid = randomUUID(),
+        sid = randomUUID();
+      await admin.query('INSERT INTO "Role"(id,name) VALUES($1,$1)', [role]);
+      const allowed =
+        i === 0
+          ? permissions
+              .filter((p) =>
+                ["employees", "expenseCategories", "expenseInvoices"].includes(
+                  p.module,
+                ),
+              )
+              .map((p) => p.id)
+          : [
+              "employees.view",
+              "expenseCategories.view",
+              "expenseInvoices.view",
+            ];
+      for (const action of [
+        ...allowed,
+        "customers.view",
+        "finance.accounts",
+        "finance.payables",
+      ])
+        await admin.query(
+          'INSERT INTO "RolePermission"("roleId","permissionId") VALUES($1,$2)',
+          [role, action],
+        );
+      await admin.query(
+        'INSERT INTO "Membership"(id,"tenantId","userId") VALUES($1,$2,$3)',
+        [mid, tenant, created.user.id],
+      );
+      await admin.query(
+        'INSERT INTO "PermissionScope"(id,"tenantId",kind) VALUES($1,$2,\'TENANT\')',
+        [sid, tenant],
+      );
+      await admin.query(
+        'INSERT INTO "RoleAssignment"(id,"tenantId","membershipId","roleId","scopeId") VALUES($1,$2,$3,$4,$5)',
+        [randomUUID(), tenant, mid, role, sid],
+      );
+      const response = await auth.auth.api.signInEmail({
+        body: { email, password },
+        asResponse: true,
+      });
+      assert.equal(response.status, 200);
+      const cookie = response.headers
+        .getSetCookie()
+        .map((x) => x.split(";")[0])
+        .join("; ");
+      assert.ok(cookie);
+      users.push({
+        id: created.user.id,
+        email,
+        headers: new Headers({ cookie, origin: process.env.BETTER_AUTH_URL }),
+      });
+      void entity;
+    }
+    checks.push("real-better-auth-provision-signin-three-synthetic-users");
+    const s = { legalEntityId: scope.company, activityId: scope.activity };
+    const call = async (
+      path: string,
+      body?: unknown,
+      user = 0,
+      company = scope.company,
+      activity = scope.activity,
+    ) => {
+      const params = new URLSearchParams({ company, activity });
+      return cloudRequest(
+        new Request(
+          `http://127.0.0.1:3000/api/cloud/workspace/people/${path}${path.includes("?") ? "&" : "?"}${params}`,
+          {
+            method: body ? "POST" : "GET",
+            headers: users[user].headers,
+            ...(body ? { body: JSON.stringify(body) } : {}),
+          },
+        ),
+        db,
+        auth,
+      );
+    };
+    const departmentDraft = {
+      legalEntityId: scope.company,
+      activityId: null,
+      requestKey: randomUUID(),
+      name: "API synthetic department",
+      active: true,
+      position: 0,
+    };
+    let deptResponse = await call("departments", departmentDraft);
+    assert.equal(deptResponse.status, 200);
+    const apiDepartmentId = (await deptResponse.json()).id as string;
+    deptResponse = await call(`departments/${apiDepartmentId}`, {
+      version: 1,
+      data: {
+        ...departmentDraft,
+        name: "API edited department",
+        active: false,
+      },
+    });
+    assert.equal(deptResponse.status, 200);
+    deptResponse = await call(`departments/${apiDepartmentId}`, {
+      version: 2,
+      data: { ...departmentDraft, name: "API edited department", active: true },
+    });
+    assert.equal(deptResponse.status, 200);
+    checks.push("actual-department-service-create-edit-reactivate");
+    const input = {
+      ...s,
+      requestKey: randomUUID(),
+      name: "Persistent app synthetic employee",
+      phone: "",
+      email: "",
+      departmentId: apiDepartmentId,
+      jobTitle: "Synthetic",
+      startedOn: "2026-11-01",
+      endedOn: null,
+      active: true,
+    };
+    let response = await call("employees", input);
+    assert.equal(response.status, 200);
+    const { id } = await response.json();
+    assert.ok(id);
+    response = await call("employees", input);
+    assert.equal((await response.json()).id, id);
+    checks.push("real-http-handler-create-and-idempotent-replay");
+    response = await call(`employees/${id}`);
+    let detail = await response.json();
+    assert.equal(detail.employee.name, input.name);
+    response = await call(`employees/${id}`, {
+      version: 1,
+      data: { ...input, name: "Persistent app updated" },
+    });
+    assert.equal(response.status, 200);
+    response = await call(`employees/${id}/private`, {
+      ...s,
+      iban: "TR000000000000000000000002",
+      notes: "Synthetic private note",
+    });
+    assert.equal(response.status, 200);
+    response = await call(`employees/${id}/salary`, {
+      ...s,
+      requestKey: randomUUID(),
+      amount: "40000.00",
+      currency: "TRY",
+      validFrom: "2026-11-01",
+      validTo: null,
+      paymentDay: 5,
+      reason: "Synthetic salary",
+    });
+    assert.equal(response.status, 200);
+    checks.push("real-service-edit-iban-salary-save");
+    response = await call(`employees/${id}/status`, {
+      ...s,
+      version: 2,
+      active: false,
+    });
+    assert.equal(response.status, 200);
+    response = await call(`employees/${id}`);
+    const inactiveDetail = await response.json();
+    assert.equal(inactiveDetail.employee.active, false);
+    assert.equal(inactiveDetail.salaries.length, 1);
+    response = await call(`employees/${id}/status`, {
+      ...s,
+      version: 3,
+      active: true,
+    });
+    assert.equal(response.status, 200);
+    checks.push("actual-employee-service-deactivate-history-reactivate");
+    const atomic = {
+      employee: {
+        ...input,
+        requestKey: randomUUID(),
+        name: "Atomic initial details",
+      },
+      privateData: {
+        iban: "TR000000000000000000000004",
+        notes: "Synthetic initial",
+      },
+      salary: {
+        amount: "40000.00",
+        currency: "TRY",
+        validFrom: "2026-11-01",
+        validTo: null,
+        paymentDay: 5,
+        reason: "Synthetic initial salary",
+      },
+    };
+    response = await call("employees", atomic);
+    assert.equal(response.status, 200);
+    const atomicId = (await response.json()).id;
+    response = await call("employees", atomic);
+    assert.equal((await response.json()).id, atomicId);
+    response = await call(`employees/${atomicId}`);
+    const initialDetails = await response.json();
+    assert.equal(initialDetails.salaries.length, 1);
+    assert.equal(initialDetails.privateData.iban, atomic.privateData.iban);
+    checks.push("atomic-employee-private-salary-create-and-replay");
+    const beforeFailed = (
+      await admin.query('SELECT count(*)::int n FROM "Employee"')
+    ).rows[0].n;
+    response = await call("employees", {
+      ...atomic,
+      employee: { ...atomic.employee, requestKey: randomUUID() },
+      salary: { ...atomic.salary, amount: "1.001" },
+    });
+    assert.equal(response.status, 400);
+    assert.equal(
+      (await admin.query('SELECT count(*)::int n FROM "Employee"')).rows[0].n,
+      beforeFailed,
+    );
+    checks.push("invalid-initial-salary-rolls-back-whole-employee");
+    response = await call(`employees/${id}`, undefined, 1);
+    detail = await response.json();
+    assert.equal(response.status, 200);
+    assert.ok(!("privateData" in detail) && !("salaries" in detail));
+    checks.push("reader-detail-dto-no-iban-no-salary");
+    response = await call("employees", undefined, 0);
+    const list = await response.text();
+    assert.ok(
+      !list.includes("Synthetic private note") &&
+        !list.includes("40000") &&
+        !list.includes("iban"),
+    );
+    checks.push("list-no-sensitive-data-even-authorized-editor");
+    response = await call(
+      `employees/${id}/private`,
+      { ...s, iban: "", notes: "" },
+      1,
+    );
+    assert.equal(response.status, 403);
+    checks.push("reader-sensitive-write-rejected-before-command");
+    response = await call("employees", undefined, 2);
+    assert.ok([403, 404].includes(response.status));
+    checks.push("other-tenant-request-forbidden");
+    response = await call("categories/seed", s);
+    assert.equal(response.status, 200);
+    response = await call("categories");
+    const cats = await response.json();
+    assert.ok(cats.rows.length >= 50);
+    response = await call("categories/seed", s);
+    assert.equal(response.status, 200);
+    response = await call("categories");
+    assert.equal((await response.json()).rows.length, cats.rows.length);
+    checks.push("actual-category-service-seed-idempotent");
+    type CategoryFixture = {
+      id: string;
+      name: string;
+      systemKey: string;
+      parentId: string | null;
+      sensitive: boolean;
+      active: boolean;
+      position: number;
+      version: number;
+    };
+    const categoryRows = cats.rows as CategoryFixture[];
+    assert.equal(
+      categoryRows.filter((c) => /^root:[0-7]$/.test(c.systemKey ?? "")).length,
+      8,
+    );
+    const water = categoryRows.find((c) => c.systemKey === "child:0:1"),
+      gas = categoryRows.find((c) => c.systemKey === "child:0:2"),
+      staff = categoryRows.find((c) => c.systemKey === "root:3");
+    assert.ok(water && gas && staff);
+    const waterDraft = {
+      ...s,
+      requestKey: randomUUID(),
+      categoryId: water.id,
+      provider: "API synthetic water",
+      subscriberNo: "synthetic",
+      installationNo: "",
+      invoiceNumber: "API-WATER-202612",
+      serviceYear: 2026,
+      serviceMonth: 12,
+      issuedOn: "2026-12-01",
+      bookedOn: "2026-12-01",
+      dueOn: "2026-12-31",
+      net: "123.45",
+      vat: "24.69",
+      gross: "148.14",
+      currency: "TRY",
+      documentRef: "synthetic water",
+      description: "Synthetic utility",
+      sourceExpenseId: null,
+    };
+    response = await call("invoices", waterDraft);
+    assert.equal(response.status, 200);
+    const waterId = (await response.json()).id;
+    response = await call("invoices", {
+      ...waterDraft,
+      requestKey: randomUUID(),
+      categoryId: gas.id,
+      provider: "API synthetic gas",
+      invoiceNumber: "API-GAS-202701",
+      serviceYear: 2027,
+      serviceMonth: 1,
+      issuedOn: "2027-01-01",
+      bookedOn: "2027-01-01",
+      dueOn: "2027-01-31",
+      net: "900.00",
+      vat: "180.00",
+      gross: "1080.00",
+    });
+    assert.equal(response.status, 200);
+    response = await call("invoices", {
+      ...waterDraft,
+      requestKey: randomUUID(),
+    });
+    assert.equal(response.status, 409);
+    response = await call("invoices?year=2026&month=12");
+    const waterList = (await response.json()).rows as {
+      id: string;
+      categoryName: string;
+      gross: string;
+      paid: string | null;
+      outstanding: string | null;
+    }[];
+    assert.equal(waterList.find((x) => x.id === waterId)?.gross, "148.14");
+    assert.equal(waterList.find((x) => x.id === waterId)?.paid, null);
+    checks.push("actual-water-gas-month-year-decimal-and-duplicate-metadata");
+    const categoryData = {
+      ...s,
+      requestKey: randomUUID(),
+      name: "Edited water category",
+      parentId: water.parentId,
+      sensitive: false,
+      position: water.position,
+      active: false,
+    };
+    response = await call(`categories/${water.id}`, {
+      version: water.version,
+      data: categoryData,
+    });
+    assert.equal(response.status, 200);
+    response = await call("invoices", {
+      ...waterDraft,
+      requestKey: randomUUID(),
+      invoiceNumber: "API-INACTIVE-REJECT",
+    });
+    assert.equal(response.status, 409);
+    response = await call("invoices?year=2026&month=12");
+    assert.equal(
+      (await response.json()).rows.find((x: { id: string }) => x.id === waterId)
+        .categoryName,
+      water.name,
+    );
+    response = await call(`categories/${water.id}`, {
+      version: water.version + 1,
+      data: { ...categoryData, active: true },
+    });
+    assert.equal(response.status, 200);
+    checks.push("actual-category-edit-deactivate-history-reactivate");
+    response = await call(`categories/${water.id}`, {
+      version: water.version + 2,
+      data: { ...categoryData, active: true, parentId: staff.id },
+    });
+    assert.equal(response.status, 200);
+    response = await call(`categories/${water.id}`, {
+      version: water.version + 3,
+      data: { ...categoryData, active: true, parentId: water.parentId },
+    });
+    assert.equal(response.status, 200);
+    response = await call("invoices?year=2026&month=12", undefined, 1);
+    assert.ok(
+      !(await response.json()).rows.some(
+        (x: { id: string }) => x.id === waterId,
+      ),
+    );
+    response = await call("categories", undefined, 1);
+    const readerCategories = await response.json();
+    assert.ok(
+      !readerCategories.rows.some((x: { sensitive: boolean }) => x.sensitive),
+    );
+    response = await call("categories/seed", s);
+    assert.equal(response.status, 200);
+    response = await call("categories");
+    assert.equal(
+      (await response.json()).rows.find(
+        (x: { id: string }) => x.id === water.id,
+      ).name,
+      categoryData.name,
+    );
+    checks.push(
+      "current-sensitive-classification-protects-old-invoice-and-seed-keeps-edits",
+    );
+    response = await call("invoices?year=2026&month=11");
+    assert.equal(response.status, 200);
+    const invoiceRows = (await response.json()).rows as {
+      sourceExpenseId: string | null;
+      paid: string | null;
+      outstanding: string | null;
+      status: string;
+    }[];
+    const linkedInvoice = invoiceRows.find((x) => x.sourceExpenseId);
+    assert.ok(linkedInvoice);
+    assert.equal(linkedInvoice.paid, "4000.00");
+    assert.equal(linkedInvoice.outstanding, "2100.00");
+    assert.ok(["PARTIAL", "OVERDUE"].includes(linkedInvoice.status));
+    checks.push("real-invoice-service-derives-4000-paid-2100-outstanding");
+    const samples: number[] = [];
+    for (let i = 0; i < 10; i++) {
+      const start = performance.now();
+      response = await call("employees");
+      assert.equal(response.status, 200);
+      await response.json();
+      samples.push(performance.now() - start);
+    }
+    const sorted = [...samples].sort((a, b) => a - b);
+    writeFileSync(
+      join(target.directory, "service-performance.json"),
+      JSON.stringify(
+        {
+          metric: "actual handler employee list",
+          samplesMs: samples,
+          count: samples.length,
+          meanMs: samples.reduce((a, b) => a + b, 0) / samples.length,
+          medianMs: (sorted[4] + sorted[5]) / 2,
+          minMs: sorted[0],
+          maxMs: sorted[9],
+          p95Ms: sorted[9],
+          production: false,
+          networkHop: false,
+          sqlCount: "NOT_MEASURED",
+        },
+        null,
+        2,
+      ),
+    );
+    checks.push("10-real-local-service-list-measurements");
+    await db.$disconnect();
+    const restarted = createDatabase(connection("pusula_test_runtime"), true);
+    response = await cloudRequest(
+      new Request(
+        `http://127.0.0.1:3000/api/cloud/workspace/people/employees/${id}?company=${scope.company}&activity=${scope.activity}`,
+        { headers: users[0].headers },
+      ),
+      restarted,
+      auth,
+    );
+    assert.equal(response.status, 200);
+    assert.equal(
+      (await response.json()).employee.name,
+      "Persistent app updated",
+    );
+    await restarted.$disconnect();
+    checks.push("new-prisma-client-persistent-read-after-disconnect");
+    if (browser)
+      checks.push(
+        ...(await verifyPeopleBrowser(
+          target,
+          {
+            email: users[0].email,
+            readerEmail: users[1].email,
+            password,
+            secret,
+          },
+          scope,
+        )),
+      );
+    await auth.auth.api.signOut({ headers: users[0].headers });
+    response = await call("employees");
+    assert.equal(response.status, 401);
+    checks.push("real-signout-old-session-rejected");
+  } finally {
+    await db.$disconnect();
+    await auth.db.$disconnect();
+  }
+  return checks;
+}

@@ -1,4 +1,5 @@
 "use client";
+import { useScopedFetch } from "./use-scoped-fetch";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Plus, X, RefreshCw } from "lucide-react";
@@ -131,12 +132,13 @@ const supplierFields: Field[] = [
   { key: "notes", label: "Açıklamalar" },
   { key: "active", label: "Durum", options: activeOptions },
 ];
-async function request<T>(
+async function rawRequest<T>(
   path: string,
   method = "GET",
   body?: unknown,
+  transport: typeof fetch = fetch,
 ): Promise<T> {
-  const r = await fetch(`/api/cloud/workspace/${path}`, {
+  const r = await transport(`/api/cloud/workspace/${path}`, {
     method,
     cache: "no-store",
     headers: { "Content-Type": "application/json" },
@@ -176,13 +178,17 @@ export function SupplierDesk({
   actions,
   materials,
   onDirtyChange,
+  onPay,
 }: {
   company: string;
   activity: string;
   actions: string[];
   materials: Material[];
   onDirtyChange: (dirty: boolean) => void;
+  onPay?: (id: string) => void;
 }) {
+  const scopedFetch = useScopedFetch(`${company}:${activity}`);
+  const request = useCallback(<T,>(path: string, method = "GET", body?: unknown) => rawRequest<T>(path, method, body, scopedFetch), [scopedFetch]);
   const [rows, setRows] = useState<Supplier[]>([]),
     [q, setQ] = useState(""),
     [status, setStatus] = useState("true"),
@@ -257,7 +263,7 @@ export function SupplierDesk({
     return () => {
       live = false;
     };
-  }, [query, q, status, revision]);
+  }, [query, q, status, revision, request]);
   useEffect(() => {
     let live = true;
     void Promise.resolve().then(async () => {
@@ -281,7 +287,7 @@ export function SupplierDesk({
     return () => {
       live = false;
     };
-  }, [selected, query, revision]);
+  }, [selected, query, revision, request]);
   useEffect(() => {
     let live = true;
     void Promise.resolve().then(async () => {
@@ -300,7 +306,7 @@ export function SupplierDesk({
     return () => {
       live = false;
     };
-  }, [linkId, history, query, revision, actions]);
+  }, [linkId, history, query, revision, actions, request]);
   const closeEditor = useCallback(() => {
     if (
       busy ||
@@ -696,6 +702,7 @@ export function SupplierDesk({
         <section className="supplier-detail" aria-label="Tedarikçi detayı">
           <div className="cloud-toolbar">
             <h3>{selected.name}</h3>
+            {onPay && can("finance.pay") && can("finance.accounts") && can("finance.payables") && <Button className="finance-pay" onClick={() => onPay(selected.id)}>Ödeme yap</Button>}
             {can("suppliers.edit") && (
               <Button
                 variant="outline"

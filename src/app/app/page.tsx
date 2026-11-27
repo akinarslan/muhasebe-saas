@@ -4,6 +4,7 @@ import { contextFor, AccessError } from "@/server/authorization/context";
 import { CloudDesk } from "@/components/cloud-desk";
 import Link from "next/link";
 import { SignOut } from "@/components/auth-form";
+import { peopleLocalEnabled } from "@/server/db/people-local";
 export const dynamic = "force-dynamic";
 export default async function CloudWorkspace() {
   try {
@@ -33,5 +34,5 @@ export default async function CloudWorkspace() {
       </main>
     );
   }
-  return <CloudDesk />;
+  return <CloudDesk peopleEnabled={peopleLocalEnabled()} />;
 }

@@ -1,5 +1,6 @@
 ﻿"use client";
 import { useEffect, useState, useRef } from "react";
+import { useScopedFetch } from "./use-scoped-fetch";
 import * as Dialog from "@radix-ui/react-dialog";
 import DecimalBase from "decimal.js";
 const Decimal = DecimalBase.clone({ precision: 60 });
@@ -86,6 +87,7 @@ export function InventoryDesk({
   onDirtyChange: (dirty: boolean) => void;
 }) {
   const drawerReturn = useRef<HTMLButtonElement | null>(null);
+  const scopedFetch = useScopedFetch(`${company}:${activity}`);
   const can = (s: string) => actions.includes(s);
   const scope = { legalEntityId: company, activityId: activity || null };
   const query = new URLSearchParams({
@@ -127,7 +129,7 @@ export function InventoryDesk({
     method = "GET",
     body?: unknown,
   ): Promise<T> {
-    const res = await fetch(
+    const res = await scopedFetch(
       "/api/cloud/workspace/" + path + (method === "GET" ? "?" + query : ""),
       {
         method,

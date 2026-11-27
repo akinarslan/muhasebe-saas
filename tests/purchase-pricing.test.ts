@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { describe, it, expect } from "vitest";
+import { afterEach, beforeEach, describe, it, expect, vi } from "vitest";
 import {
   purchaseFx,
   purchaseLineMath,
@@ -70,6 +70,11 @@ describe("purchase pricing math", () => {
 });
 
 describe("purchase FX policy", () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-10-19T12:00:00Z"));
+  });
+  afterEach(() => vi.useRealTimers());
   const rate = {
     source: "tcmb" as const,
     value: 50,
@@ -115,6 +120,12 @@ describe("purchase FX policy", () => {
     ).toMatchObject({
       status: "unavailable",
     });
+  });
+  it("rejects the formerly fresh fixture when the clock advances", () => {
+    vi.setSystemTime(new Date("2026-11-26T12:00:00Z"));
+    const fx = purchaseFx("TRY", "50", "2026-10-19", rate);
+    expect(fx.normalizedUsdUnitPrice).toBeNull();
+    expect(fx.fxSnapshot).toMatchObject({ status: "unavailable", reason: "DATED_FX_UNAVAILABLE" });
   });
 });
 

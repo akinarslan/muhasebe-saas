@@ -311,6 +311,68 @@ export async function catalogRead(tx: Tx, c: Context, s: Scope) {
   });
   return result;
 }
+export async function customerRead(
+  tx: Tx,
+  c: Context,
+  scope: Scope,
+  queryText = "",
+) {
+  const rows = await tx.customer.findMany({
+    where: {
+      tenantId: c.tenantId,
+      legalEntityId: scope.legalEntityId,
+      ...(scope.activityId
+        ? { OR: [{ activityId: null }, { activityId: scope.activityId }] }
+        : {}),
+    },
+    orderBy: { name: "asc" },
+    take: 500,
+  });
+  if (
+    !c.grants.some(
+      (g) => g.permissionId === "customers.view" && g.effect === "ALLOW",
+    )
+  )
+    throw new AccessError(403, "FORBIDDEN");
+  const search = queryText.toLocaleLowerCase("tr");
+  return rows
+    .filter(
+      (r) =>
+        !search ||
+        `${r.name} ${r.taxId} ${r.email}`
+          .toLocaleLowerCase("tr")
+          .includes(search),
+    )
+    .map((r) => ({
+      id: r.id,
+      tenantId: r.tenantId,
+      legalEntityId: r.legalEntityId,
+      activityId: r.activityId,
+      name: r.name,
+      email: r.email,
+      segment: r.segment,
+      city: r.city,
+      district: r.district,
+      phone: r.phone,
+      taxOffice: r.taxOffice,
+      taxId: r.taxId,
+      contact: r.contact,
+      address: r.address,
+      notes: r.notes,
+      term: r.term,
+      active: r.active,
+      version: r.version,
+    }));
+}
+
+export function capabilitiesRead(c: Context, scope: Scope) {
+  return {
+    actions: permissions
+      .filter((p) => can(c, p.id, resource(c, scope)))
+      .map((p) => p.id),
+  };
+}
+
 export async function catalogRequest(
   headers: Headers,
   path: string[],
@@ -342,12 +404,7 @@ export async function catalogRequest(
     c,
     async (tx) => {
       await validateScope(tx, c, scope);
-      if (kind === "capabilities" && method === "GET")
-        return {
-          actions: permissions
-            .filter((p) => can(c, p.id, resource(c, scope)))
-            .map((p) => p.id),
-        };
+      if (kind === "capabilities" && method === "GET") return capabilitiesRead(c, scope);
       if (kind === "rates" && method === "GET") {
         authorize(c, "exchange.view", resource(c, scope));
         return tx.tenantExchangeRate.findMany({
@@ -432,52 +489,7 @@ export async function catalogRequest(
       if (kind === "catalog" && method === "GET")
         return catalogRead(tx, c, scope);
       if (kind === "customers" && method === "GET") {
-        const rows = await tx.customer.findMany({
-          where: {
-            tenantId: c.tenantId,
-            legalEntityId: scope.legalEntityId,
-            ...(scope.activityId
-              ? { OR: [{ activityId: null }, { activityId: scope.activityId }] }
-              : {}),
-          },
-          orderBy: { name: "asc" },
-          take: 500,
-        });
-        if (
-          !c.grants.some(
-            (g) => g.permissionId === "customers.view" && g.effect === "ALLOW",
-          )
-        )
-          throw new AccessError(403, "FORBIDDEN");
-        const search = (query.get("q") ?? "").toLocaleLowerCase("tr");
-        return rows
-          .filter(
-            (r) =>
-              !search ||
-              `${r.name} ${r.taxId} ${r.email}`
-                .toLocaleLowerCase("tr")
-                .includes(search),
-          )
-          .map((r) => ({
-            id: r.id,
-            tenantId: r.tenantId,
-            legalEntityId: r.legalEntityId,
-            activityId: r.activityId,
-            name: r.name,
-            email: r.email,
-            segment: r.segment,
-            city: r.city,
-            district: r.district,
-            phone: r.phone,
-            taxOffice: r.taxOffice,
-            taxId: r.taxId,
-            contact: r.contact,
-            address: r.address,
-            notes: r.notes,
-            term: r.term,
-            active: r.active,
-            version: r.version,
-          }));
+        return customerRead(tx, c, scope, query.get("q") ?? "");
       }
       if (kind === "products" && method === "GET") {
         return tx.cloudProduct.findMany({

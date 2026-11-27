@@ -1,9 +1,11 @@
 import { readFileSync, realpathSync, lstatSync } from "node:fs";
 import { resolve, join } from "node:path";
+import { peopleLocalTarget } from "./people-local";
 
 // Opt-in local synthetic test target. This never accepts a remote endpoint or production.
 // The runner creates a new UUID cluster and marker before starting any application child.
 export function localFixtureTarget(url: URL, test: boolean, direct: boolean) {
+  if (process.env.PUSULA_DB02_FIXTURE) return peopleLocalTarget(url, test, direct);
   const id = process.env.PUSULA_LOCAL_FIXTURE;
   if (!id) return false;
   const reject = () => {

@@ -9,10 +9,14 @@ import type {
   RateSnapshot,
 } from "@/lib/pricing-types";
 import { money } from "@/lib/finance";
+import { DocumentActions } from "./document-actions";
+import { snapshotDocument, snapshotCost } from "@/lib/document-adapters";
+import type { DocumentBase, DocumentParty } from "@/lib/document-types";
 export interface QuoteArchive {
   id: string;
   name: string;
   snapshot: CostSnapshot;
+  document?: DocumentBase;
 }
 export function PricingWorkspace({
   catalog,
@@ -21,15 +25,22 @@ export function PricingWorkspace({
   quotes,
   onSaveQuote,
   initialTab = "calculator",
+  customers = [],
+  company = { name: "Demo firma" },
+  onArchiveDocument,
 }: {
   catalog: PricingCatalog;
   onCatalogChange: (c: PricingCatalog) => void;
   rate: RateSnapshot | null;
   quotes: QuoteArchive[];
-  onSaveQuote: (s: CostSnapshot) => void;
+  onSaveQuote: (s: CostSnapshot, document?: DocumentBase) => void;
   initialTab?: string;
+  customers?: DocumentParty[];
+  company?: DocumentParty;
+  onArchiveDocument?: (id:string, document:DocumentBase)=>void;
 }) {
   const [tab, setTab] = useState(initialTab);
+  const [archiveSearch,setArchiveSearch]=useState("");
   return (
     <>
       <div className="page-heading">
@@ -82,6 +93,7 @@ export function PricingWorkspace({
         </section>
       ) : (
         <section className="quote-archive">
+          <label className="document-archive-search">Teklif arşivinde ara<input value={archiveSearch} onChange={e=>setArchiveSearch(e.target.value)} placeholder="Müşteri, referans veya teklif" /></label>
           {!quotes.length && (
             <div className="panel empty">
               <FileCheck2 size={32} />
@@ -93,10 +105,13 @@ export function PricingWorkspace({
             </div>
           )}
           {quotes
+            .filter(q=>`${q.name} ${q.id} ${q.document?.customer.name??''}`.toLocaleLowerCase('tr-TR').includes(archiveSearch.toLocaleLowerCase('tr-TR')))
             .slice()
             .reverse()
             .map((q) => (
               <article className="panel quote-card" key={q.id}>
+                <DocumentActions customers={customers} source={{demo:q.document??snapshotDocument(q.snapshot,company,{name:"Müşteri seçiniz"},q.id),internal:snapshotCost(q.snapshot)}} onArchive={onArchiveDocument?(d)=>onArchiveDocument(q.id,d):undefined} />
+                <button className="btn" onClick={()=>onSaveQuote(q.snapshot,q.document)}>Yeni demo teklif olarak kopyala</button>
                 <div className="label-row">
                   <span className="icon-tile">
                     <FileCheck2 size={20} />

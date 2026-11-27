@@ -1,5 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
+import { DocumentActions } from "./document-actions";
+import { saleDocument, snapshotCost } from "@/lib/document-adapters";
 import {
   flexRender,
   getCoreRowModel,
@@ -623,6 +625,7 @@ export function CustomerDetail({
                       const a = saleAmounts(s, products);
                       return (
                         <div key={s.id}>
+                          <DocumentActions source={{demo:s.documentHeader??saleDocument(s.lines,{name:"Eski demo firma snapshot bilgisi yok"},{name:"Eski demo müşteri snapshot bilgisi yok"},s.date,s.currency,s.id),internal:s.lines.length===1&&s.lines[0].costSnapshot?snapshotCost(s.lines[0].costSnapshot):undefined}} />
                           <span>
                             <b>{s.id}</b>
                             <small>

@@ -55,7 +55,7 @@ export async function fetchTcmb(
 ): Promise<RateSnapshot> {
   const response = await fetcher(TCMB_URL, {
     cache: "no-store",
-    signal: AbortSignal.timeout(8000),
+    signal: AbortSignal.timeout(20000),
     headers: { Accept: "application/xml" },
   });
   if (!response.ok) throw new Error("TCMB servisi yanıt vermedi.");

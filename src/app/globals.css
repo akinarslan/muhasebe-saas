@@ -58,7 +58,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: Geist, Arial, Helvetica, sans-serif;
-  font-size: 13px;
+  font-size: calc(1rem * var(--ui-text-factor, 1));
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
@@ -96,18 +96,18 @@ p {
   margin: 0;
 }
 h1 {
-  font-size: 31px;
+  font-size: calc(1.9375rem * var(--ui-text-factor, 1));
   font-weight: 650;
   letter-spacing: -1.1px;
   line-height: 1.3;
 }
 h2 {
-  font-size: 14px;
+  font-size: calc(1rem * var(--ui-text-factor, 1));
   font-weight: 650;
   letter-spacing: -0.2px;
 }
 h3 {
-  font-size: 15px;
+  font-size: calc(1rem * var(--ui-text-factor, 1));
   font-weight: 650;
 }
 a {
@@ -122,7 +122,7 @@ svg {
   flex-shrink: 0;
 }
 small {
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 input,
 select,
@@ -150,7 +150,7 @@ label {
   display: flex;
   flex-direction: column;
   gap: 7px;
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   font-weight: 500;
 }
 label > span {
@@ -174,7 +174,7 @@ input[type="checkbox"] {
   gap: 8px;
   border-radius: 7px;
   font-weight: 550;
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   white-space: nowrap;
   transition: background 0.15s;
 }
@@ -225,7 +225,7 @@ input[type="checkbox"] {
   color: var(--muted);
 }
 .help {
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   line-height: 1.7;
 }
 .nowrap {
@@ -245,7 +245,7 @@ input[type="checkbox"] {
   white-space: nowrap;
   border-radius: 5px;
   padding: 4px 7px;
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   font-weight: 500;
   line-height: 1.4;
 }
@@ -316,14 +316,14 @@ input[type="checkbox"] {
   flex-shrink: 0;
 }
 .brand-name {
-  font-size: 27px;
+  font-size: calc(1.6875rem * var(--ui-text-factor, 1));
   font-weight: 750;
   line-height: 1.1;
   letter-spacing: -1.2px;
 }
 .brand-name > span {
   display: block;
-  font-size: 7px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   font-weight: 500;
   letter-spacing: 1.5px;
   margin-top: 6px;
@@ -358,16 +358,16 @@ input[type="checkbox"] {
 }
 .workspace-selector b {
   display: block;
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .workspace-selector small {
   display: block;
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   color: var(--muted);
   margin-top: 1px;
 }
 .nav-group-label {
-  font-size: 9px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   font-weight: 600;
   letter-spacing: 1.25px;
   color: #9ba6b5;
@@ -386,7 +386,7 @@ input[type="checkbox"] {
   min-height: 41px;
   border-radius: 6px;
   padding: 9px 12px;
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   font-weight: 500;
   color: #748296;
   white-space: nowrap;
@@ -408,7 +408,7 @@ input[type="checkbox"] {
   margin-left: auto;
 }
 .nav-count {
-  font-size: 9px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   border: 1px solid var(--line);
   border-radius: 4px;
   min-width: 20px;
@@ -434,19 +434,19 @@ input[type="checkbox"] {
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 7px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   font-weight: 700;
   letter-spacing: 1px;
   color: var(--accent);
 }
 .demo-card p {
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   font-weight: 600;
   margin-top: 10px;
 }
 .demo-card small {
   color: var(--muted);
-  font-size: 9px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   display: block;
   margin-top: 4px;
 }
@@ -455,7 +455,7 @@ input[type="checkbox"] {
   align-items: center;
   gap: 11px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   padding: 17px 12px 0;
   width: 100%;
 }
@@ -506,12 +506,12 @@ input[type="checkbox"] {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   font-weight: 550;
   padding: 0;
 }
 .top-company .badge {
-  font-size: 8px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   padding: 2px 5px;
 }
 .top-search {
@@ -528,7 +528,7 @@ input[type="checkbox"] {
   background: none;
   padding: 8px 0;
   min-height: 30px;
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   min-width: 80px;
 }
 .top-search kbd {
@@ -536,7 +536,7 @@ input[type="checkbox"] {
   align-items: center;
   gap: 3px;
   border: 1px solid var(--line);
-  font-size: 9px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   border-radius: 4px;
   padding: 2px 4px;
   white-space: nowrap;
@@ -560,12 +560,12 @@ input[type="checkbox"] {
 }
 .profile-button b {
   display: block;
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   font-weight: 600;
 }
 .profile-button small {
   display: block;
-  font-size: 9px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   color: var(--muted);
 }
 .avatar {
@@ -577,7 +577,7 @@ input[type="checkbox"] {
   border-radius: 8px;
   background: #eaf1f4;
   color: #61758a;
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   font-weight: 600;
   flex-shrink: 0;
 }
@@ -585,7 +585,7 @@ input[type="checkbox"] {
   background: #eee8df;
   color: #947653;
   border-radius: 50%;
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   border: 3px solid var(--card);
   box-shadow: 0 0 0 1px var(--line);
   height: 33px;
@@ -624,7 +624,7 @@ input[type="checkbox"] {
   width: 100%;
   padding: 12px;
   border-radius: 5px;
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   text-align: left;
 }
 .search-results button:hover {
@@ -637,7 +637,7 @@ input[type="checkbox"] {
   top: 66px;
   right: 30px;
   padding: 22px;
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .top-popup p {
   margin: 10px 0;
@@ -664,7 +664,7 @@ input[type="checkbox"] {
   gap: 16px;
 }
 .eyebrow {
-  font-size: 8px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   color: var(--muted);
   letter-spacing: 1.7px;
   font-weight: 600;
@@ -675,7 +675,7 @@ input[type="checkbox"] {
 }
 .page-heading p {
   color: var(--muted);
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   margin-top: 8px;
 }
 .page-heading > .btn {
@@ -698,7 +698,7 @@ input[type="checkbox"] {
 }
 .segmented button {
   padding: 6px 14px;
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   font-weight: 500;
   border-radius: 4px;
   color: var(--muted);
@@ -720,12 +720,12 @@ input[type="checkbox"] {
   background: transparent;
   min-height: 30px;
   padding: 6px;
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   color: var(--text);
   font-weight: 600;
 }
 .date-filter > span {
-  font-size: 9px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   border-left: 1px solid var(--line);
   padding-left: 13px;
 }
@@ -753,7 +753,7 @@ input[type="checkbox"] {
   justify-content: space-between;
   align-items: center;
   color: var(--muted);
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .stat-top svg {
   color: var(--accent);
@@ -761,7 +761,7 @@ input[type="checkbox"] {
 }
 .stat-card > strong {
   display: block;
-  font-size: 25px;
+  font-size: calc(1.5625rem * var(--ui-text-factor, 1));
   font-weight: 650;
   letter-spacing: -0.8px;
   margin-top: 13px;
@@ -769,7 +769,7 @@ input[type="checkbox"] {
 }
 .stat-caption {
   color: var(--muted);
-  font-size: 9px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   margin-top: 4px;
 }
 .stat-bottom {
@@ -782,7 +782,7 @@ input[type="checkbox"] {
   display: flex;
   align-items: center;
   gap: 3px;
-  font-size: 8px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   color: var(--accent);
 }
 .stat-bottom > svg {
@@ -833,17 +833,17 @@ input[type="checkbox"] {
   gap: 9px;
   padding: 12px 17px;
   flex: 1;
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .alert-strip > div + div {
   border-left: 1px solid var(--line);
 }
 .alert-strip strong {
   margin-left: 10px;
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .alert-strip .muted {
-  font-size: 9px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   margin-left: auto;
 }
 .status-icon {
@@ -875,7 +875,7 @@ input[type="checkbox"] {
   padding: 21px 22px 0;
 }
 .panel-heading p {
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   color: var(--muted);
   margin-top: 4px;
 }
@@ -883,7 +883,7 @@ input[type="checkbox"] {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   color: var(--muted);
 }
 .chart-row {
@@ -895,7 +895,7 @@ input[type="checkbox"] {
   display: flex;
   align-items: center;
   gap: 18px;
-  font-size: 9px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   color: var(--muted);
   padding: 20px 24px 0;
 }
@@ -907,7 +907,7 @@ input[type="checkbox"] {
 .chart-legend > b {
   margin-left: auto;
   color: var(--text);
-  font-size: 15px;
+  font-size: calc(1rem * var(--ui-text-factor, 1));
   font-weight: 600;
 }
 .chart-legend i,
@@ -955,11 +955,11 @@ input[type="checkbox"] {
   pointer-events: none;
 }
 .donut-center small {
-  font-size: 9px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   color: var(--muted);
 }
 .donut-center strong {
-  font-size: 29px;
+  font-size: calc(1.8125rem * var(--ui-text-factor, 1));
   letter-spacing: -1px;
   font-weight: 600;
   margin-top: 2px;
@@ -968,7 +968,7 @@ input[type="checkbox"] {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   margin: 0 24px;
   padding: 9px 0;
   border-bottom: 1px solid var(--line);
@@ -984,7 +984,7 @@ input[type="checkbox"] {
   color: var(--muted);
 }
 .collection-line > b {
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .secondary-charts {
   display: grid;
@@ -1026,16 +1026,16 @@ input[type="checkbox"] {
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 9px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   color: var(--muted);
 }
 .segment-labels b {
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   font-weight: 600;
 }
 .segment-labels small {
   grid-column: 1/-1;
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .bottom-row {
   display: grid;
@@ -1054,14 +1054,14 @@ input[type="checkbox"] {
 table {
   border-collapse: collapse;
   width: 100%;
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   text-align: left;
 }
 th {
   background: var(--hover);
   color: var(--muted);
   font-weight: 500;
-  font-size: 9px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   padding: 11px 14px;
   white-space: nowrap;
   border-bottom: 1px solid var(--line);
@@ -1089,20 +1089,20 @@ tbody tr {
 }
 .customer-cell b {
   display: block;
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   font-weight: 550;
   color: var(--text);
 }
 .customer-cell small {
   display: block;
-  font-size: 8px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   color: var(--muted);
   margin-top: 3px;
 }
 .customer-cell .avatar {
   height: 27px;
   width: 27px;
-  font-size: 8px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   border-radius: 6px;
 }
 .activity-dot {
@@ -1141,7 +1141,7 @@ tbody tr {
 .upcoming-item b {
   display: block;
   font-weight: 500;
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   max-width: 160px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1150,14 +1150,14 @@ tbody tr {
 .upcoming-item small {
   display: block;
   color: var(--muted);
-  font-size: 8px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   margin-top: 4px;
 }
 .upcoming-item small.error {
   color: var(--danger);
 }
 .upcoming-item strong {
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   white-space: nowrap;
 }
 .upcoming-item > svg {
@@ -1174,7 +1174,7 @@ tbody tr {
   background: #db8b80;
 }
 .data-note {
-  font-size: 9px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   color: var(--muted);
   margin: 17px 0;
 }
@@ -1185,7 +1185,7 @@ tbody tr {
   gap: 15px;
   border-top: 1px solid var(--line);
   padding: 21px 0;
-  font-size: 8px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   color: var(--muted);
   margin-top: 28px;
 }
@@ -1233,11 +1233,11 @@ tbody tr {
   flex: 1;
 }
 .drawer-head h2 {
-  font-size: 18px;
+  font-size: calc(1.1875rem * var(--ui-text-factor, 1));
   letter-spacing: -0.3px;
 }
 .drawer-head p {
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   color: var(--muted);
   margin-top: 4px;
 }
@@ -1270,7 +1270,7 @@ tbody tr {
 .info-box {
   background: var(--accent-soft);
   color: var(--accent);
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   line-height: 1.8;
   border: 1px solid #0d94881a;
   border-radius: 7px;
@@ -1294,7 +1294,7 @@ summary {
   align-items: center;
   justify-content: space-between;
   padding: 19px 0;
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   font-weight: 600;
 }
 .details-fields {
@@ -1317,7 +1317,7 @@ summary {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .toast > svg {
   color: var(--accent);
@@ -1330,7 +1330,7 @@ summary {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   color: var(--muted);
   margin-bottom: 15px;
 }
@@ -1338,7 +1338,7 @@ summary {
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   color: var(--accent);
 }
 .sale-layout {
@@ -1370,11 +1370,11 @@ summary {
   border-radius: 7px;
   display: grid;
   place-items: center;
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   font-weight: 600;
 }
 .section-title p {
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   color: var(--muted);
   margin-top: 4px;
 }
@@ -1382,7 +1382,7 @@ summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   margin-top: 18px;
   margin-bottom: 8px;
 }
@@ -1391,7 +1391,7 @@ summary {
   align-items: center;
   gap: 4px;
   color: var(--accent);
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   font-weight: 600;
   padding: 3px 0;
 }
@@ -1410,7 +1410,7 @@ summary {
   background: none;
   padding: 10px 0;
   min-height: 38px;
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .search-field:focus-within {
   outline: 2px solid var(--accent);
@@ -1436,7 +1436,7 @@ summary {
   border-radius: 6px;
   background: var(--hover);
   padding: 7px 9px;
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .product-catalog button > svg {
   color: var(--muted);
@@ -1454,16 +1454,16 @@ summary {
   padding: 38px 20px;
   color: var(--muted);
   text-align: center;
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   min-height: 110px;
 }
 .empty b {
   color: var(--text);
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   font-weight: 500;
 }
 .empty p {
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .empty > svg {
   color: #aabdbd;
@@ -1482,15 +1482,15 @@ summary {
   margin-bottom: 15px;
 }
 .sale-line-heading b {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   flex: 1;
 }
 .sale-line-heading strong {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .line-index {
   color: var(--muted);
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .line-fields {
   display: grid;
@@ -1499,11 +1499,11 @@ summary {
   margin-top: 13px;
 }
 .line-fields label {
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .line-fields input,
 .line-fields select {
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   padding: 8px;
   min-height: 35px;
 }
@@ -1515,13 +1515,13 @@ summary {
   padding: 11px;
   background: var(--hover);
   color: var(--muted);
-  font-size: 9px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   margin-top: 13px;
   line-height: 1.8;
 }
 .cost-preview small {
   display: block;
-  font-size: 9px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
 }
 .cost-preview svg {
   margin-top: 2px;
@@ -1535,11 +1535,11 @@ summary {
   margin-top: 15px;
 }
 .payment-row label {
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .payment-row input,
 .payment-row select {
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   padding: 8px;
 }
 .payment-row button {
@@ -1554,14 +1554,14 @@ summary {
   padding: 0;
 }
 .sale-summary > .muted {
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   margin-top: 6px;
   margin-bottom: 24px;
 }
 .summary-row {
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   margin: 15px 0;
 }
 .summary-row span {
@@ -1577,12 +1577,12 @@ summary {
   margin: 18px 0;
 }
 .summary-total span {
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   color: var(--muted);
 }
 .summary-total strong {
   display: block;
-  font-size: 29px;
+  font-size: calc(1.8125rem * var(--ui-text-factor, 1));
   font-weight: 600;
   letter-spacing: -1px;
   margin-top: 6px;
@@ -1594,7 +1594,7 @@ summary {
   background: var(--accent-soft);
   color: var(--accent);
   padding: 12px;
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   margin: 20px 0;
 }
 .sale-summary > .btn {
@@ -1611,7 +1611,7 @@ summary {
 }
 .sale-summary > .error {
   margin: 15px 0;
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .customer-summary {
   display: grid;
@@ -1635,12 +1635,12 @@ summary {
   border-left: 1px solid var(--line);
 }
 .customer-summary > div > span:last-child {
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   color: var(--muted);
 }
 .customer-summary strong {
   display: block;
-  font-size: 22px;
+  font-size: calc(1.1875rem * var(--ui-text-factor, 1));
   letter-spacing: -0.5px;
   margin-top: 4px;
   font-weight: 600;
@@ -1665,7 +1665,7 @@ summary {
 }
 .customer-filters select {
   max-width: 180px;
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   min-height: 34px;
   padding: 8px;
 }
@@ -1682,7 +1682,7 @@ summary {
   border: 1px solid var(--line);
   border-radius: 6px;
   padding: 10px;
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   white-space: nowrap;
 }
 .column-picker > div {
@@ -1698,14 +1698,14 @@ summary {
   min-width: 180px;
 }
 .column-picker label {
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   margin: 7px 0;
 }
 .customer-table th button {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 9px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   padding: 0;
 }
 .customer-table td {
@@ -1717,7 +1717,7 @@ summary {
   justify-content: space-between;
   padding: 16px 22px;
   border-top: 1px solid var(--line);
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   color: var(--muted);
 }
 .pagination > div {
@@ -1731,7 +1731,7 @@ summary {
 .avatar.large {
   width: 42px;
   height: 42px;
-  font-size: 14px;
+  font-size: calc(1rem * var(--ui-text-factor, 1));
 }
 .detail-stats {
   display: flex;
@@ -1744,11 +1744,11 @@ summary {
 .detail-stats small {
   display: block;
   color: var(--muted);
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .detail-stats b {
   display: block;
-  font-size: 23px;
+  font-size: calc(1.4375rem * var(--ui-text-factor, 1));
   margin-top: 5px;
   font-weight: 600;
 }
@@ -1762,7 +1762,7 @@ summary {
 .detail-tabs button {
   white-space: nowrap;
   padding: 10px 0;
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   color: var(--muted);
   border-bottom: 2px solid transparent;
 }
@@ -1778,7 +1778,7 @@ summary {
   border-bottom: 1px solid var(--line);
   padding: 13px 0;
   gap: 15px;
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .customer-info dt {
   color: var(--muted);
@@ -1797,16 +1797,16 @@ summary {
   gap: 10px;
 }
 .detail-transactions b {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .detail-transactions small {
   display: block;
   color: var(--muted);
   margin-top: 5px;
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .detail-transactions strong {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   white-space: nowrap;
 }
 .coming-soon {
@@ -1826,11 +1826,11 @@ summary {
   border-radius: 20px;
 }
 .coming-soon h2 {
-  font-size: 25px;
+  font-size: calc(1.5625rem * var(--ui-text-factor, 1));
   letter-spacing: -0.7px;
 }
 .coming-soon p {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   line-height: 1.9;
   color: var(--muted);
 }
@@ -1847,11 +1847,11 @@ summary {
   color: var(--muted);
 }
 .loading .brand-mark {
-  font-size: 25px;
+  font-size: calc(1.5625rem * var(--ui-text-factor, 1));
   font-weight: 700;
 }
 .loading p {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .storage-alert {
   display: flex;
@@ -1863,7 +1863,7 @@ summary {
   padding: 12px 15px;
   margin-bottom: 20px;
   border-radius: 8px;
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .skip-link {
   position: fixed;
@@ -1884,7 +1884,7 @@ summary {
 }
 @media (min-width: 1600px) {
   body {
-    font-size: 14px;
+    font-size: calc(1rem * var(--ui-text-factor, 1));
   }
   .main-content {
     padding: 38px 44px 0;
@@ -1893,10 +1893,10 @@ summary {
     padding: 24px;
   }
   .stat-card > strong {
-    font-size: 30px;
+    font-size: calc(1.875rem * var(--ui-text-factor, 1));
   }
   .nav-item {
-    font-size: 12px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .chart-container {
     height: 260px;
@@ -1924,7 +1924,7 @@ summary {
     padding: 28px 24px 0;
   }
   .top-company > button {
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .top-search {
     max-width: 160px;
@@ -1936,14 +1936,14 @@ summary {
     padding: 17px 14px;
   }
   .stat-card > strong {
-    font-size: 21px;
+    font-size: calc(1.1875rem * var(--ui-text-factor, 1));
   }
   .stats-grid {
     gap: 12px;
   }
   .alert-strip > div {
     padding: 11px;
-    font-size: 9px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .alert-strip .muted {
     display: none;
@@ -1965,10 +1965,10 @@ summary {
     gap: 7px;
   }
   .segment-labels span {
-    font-size: 8px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .segment-labels small {
-    font-size: 9px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .upcoming-item {
     padding: 15px;
@@ -1984,13 +1984,13 @@ summary {
     padding: 18px;
   }
   .sale-summary .summary-total strong {
-    font-size: 25px;
+    font-size: calc(1.5625rem * var(--ui-text-factor, 1));
   }
   .customer-summary {
     padding: 20px;
   }
   .customer-summary strong {
-    font-size: 19px;
+    font-size: calc(1.1875rem * var(--ui-text-factor, 1));
   }
 }
 @media (max-width: 1000px) {
@@ -2056,7 +2056,7 @@ summary {
     max-width: 150px;
   }
   .top-company > button {
-    font-size: 9px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .top-actions {
     gap: 2px;
@@ -2065,10 +2065,10 @@ summary {
     margin-bottom: 23px;
   }
   h1 {
-    font-size: 27px;
+    font-size: calc(1.6875rem * var(--ui-text-factor, 1));
   }
   .eyebrow {
-    font-size: 7px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2101,7 +2101,7 @@ summary {
   }
   .segmented button {
     padding: 6px 9px;
-    font-size: 9px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .alert-strip {
     flex-direction: column;
@@ -2123,10 +2123,10 @@ summary {
     min-height: 180px;
   }
   .segment-labels span {
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .segment-labels small {
-    font-size: 11px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .segment-labels {
     gap: 15px;
@@ -2170,13 +2170,13 @@ summary {
     padding: 0;
   }
   .customer-summary strong {
-    font-size: 15px;
+    font-size: calc(1rem * var(--ui-text-factor, 1));
   }
   .customer-summary > div + div {
     border: 0;
   }
   .customer-summary > div > span:last-child {
-    font-size: 9px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .pagination {
     padding: 15px;
@@ -2254,7 +2254,7 @@ summary {
   }
   .top-search input {
     width: 100%;
-    font-size: 11px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .top-actions {
     gap: 1px;
@@ -2272,26 +2272,26 @@ summary {
     gap: 10px;
   }
   .page-heading p {
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
     max-width: 240px;
     line-height: 1.7;
   }
   .page-heading > .btn {
     padding: 8px 11px;
     min-height: 35px;
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   h1 {
-    font-size: 26px;
+    font-size: calc(1.625rem * var(--ui-text-factor, 1));
   }
   .stat-card > strong {
-    font-size: 23px;
+    font-size: calc(1.4375rem * var(--ui-text-factor, 1));
   }
   .stat-card {
     padding: 16px 14px;
   }
   .stat-top {
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .filter-bar {
     gap: 5px;
@@ -2300,21 +2300,21 @@ summary {
     gap: 3px;
   }
   .date-filter select {
-    font-size: 9px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
     max-width: 92px;
   }
   .segmented button {
     padding: 6px 8px;
-    font-size: 9px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .stat-bottom > svg {
     width: 48px;
   }
   .stat-bottom > span {
-    font-size: 7px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .stat-caption {
-    font-size: 8px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .alert-strip strong {
     margin-left: 7px;
@@ -2326,7 +2326,7 @@ summary {
     padding: 19px 18px 0;
   }
   .chart-legend > b {
-    font-size: 14px;
+    font-size: calc(1rem * var(--ui-text-factor, 1));
   }
   .chart-container {
     height: 210px;
@@ -2342,10 +2342,10 @@ summary {
   }
   .recent-panel td,
   .recent-panel th {
-    font-size: 9px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .recent-panel .badge {
-    font-size: 8px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
     padding: 4px;
   }
   .segment-labels {
@@ -2353,10 +2353,10 @@ summary {
     gap: 10px;
   }
   .segment-labels span {
-    font-size: 8px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .segment-labels small {
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .drawer {
     width: 100vw;
@@ -2375,7 +2375,7 @@ summary {
     line-height: 1.7;
   }
   .drawer-head h2 {
-    font-size: 17px;
+    font-size: calc(1rem * var(--ui-text-factor, 1));
   }
   .form-panel {
     padding: 18px;
@@ -2399,11 +2399,11 @@ summary {
     padding: 16px 12px;
   }
   .customer-summary strong {
-    font-size: 14px;
+    font-size: calc(1rem * var(--ui-text-factor, 1));
     white-space: nowrap;
   }
   .customer-summary > div > span:last-child {
-    font-size: 8px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .customer-info dt {
     width: 110px;
@@ -2412,12 +2412,12 @@ summary {
     gap: 16px;
   }
   .detail-stats b {
-    font-size: 21px;
+    font-size: calc(1.1875rem * var(--ui-text-factor, 1));
   }
   .toast {
     bottom: 16px;
     right: 15px;
-    font-size: 11px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
     padding: 15px;
     align-items: start;
   }
@@ -2427,13 +2427,13 @@ summary {
     width: min(330px, calc(100vw - 30px));
   }
   .coming-soon h2 {
-    font-size: 23px;
+    font-size: calc(1.4375rem * var(--ui-text-factor, 1));
   }
   .coming-soon p {
-    font-size: 11px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .app-footer {
-    font-size: 7px;
+    font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   }
   .top-popup {
     width: min(320px, calc(100vw - 30px));
@@ -2472,7 +2472,7 @@ summary {
 }
 .customer-switch-dialog h2 {
   margin: 18px 0 12px;
-  font-size: 24px;
+  font-size: calc(1.5rem * var(--ui-text-factor, 1));
   letter-spacing: -0.6px;
 }
 .customer-switch-dialog p {
@@ -2512,7 +2512,7 @@ summary {
   gap: 12px;
   color: #fff;
   margin-bottom: 38px;
-  font-size: 27px;
+  font-size: calc(1.6875rem * var(--ui-text-factor, 1));
   letter-spacing: -1px;
 }
 .cloud-brand svg {
@@ -2520,7 +2520,7 @@ summary {
 }
 .cloud-brand small {
   display: block;
-  font-size: 9px;
+  font-size: calc(0.8125rem * var(--ui-text-factor, 1));
   letter-spacing: 1.5px;
   color: #8ba6c2;
 }
@@ -2538,7 +2538,7 @@ summary {
   color: #67e8d6;
 }
 .cloud-nav-label {
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   letter-spacing: 1.5px;
   color: #7894b0;
   padding: 20px 12px 5px;
@@ -2550,11 +2550,11 @@ summary {
   gap: 12px;
   padding: 28px 8px 0;
   color: #70d8c9;
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .cloud-sidebar-foot small {
   color: #89a1b9;
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .cloud-main {
   min-width: 0;
@@ -2605,7 +2605,7 @@ summary {
 }
 .cloud-kpis strong {
   display: block;
-  font-size: 30px;
+  font-size: calc(1.875rem * var(--ui-text-factor, 1));
   line-height: 1.35;
 }
 .cloud-kpis small {
@@ -2626,7 +2626,7 @@ summary {
 }
 .cloud-toolbar h2 {
   margin-right: auto;
-  font-size: 17px;
+  font-size: calc(1rem * var(--ui-text-factor, 1));
 }
 .cloud-table {
   border-collapse: collapse;
@@ -2636,7 +2636,7 @@ summary {
 .cloud-table th {
   background: var(--hover);
   color: var(--muted);
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   text-align: left;
   padding: 14px 18px;
   font-weight: 600;
@@ -2644,7 +2644,7 @@ summary {
 .cloud-table td {
   padding: 17px 18px;
   border-top: 1px solid var(--line);
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .cloud-table tbody tr:hover {
   background: var(--hover);
@@ -2677,7 +2677,7 @@ summary {
 }
 .cloud-tabs button {
   padding: 9px 10px;
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   border-radius: 8px;
   color: var(--muted);
 }
@@ -2720,18 +2720,18 @@ summary {
 .cloud-permission small {
   display: block;
   color: var(--muted);
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   letter-spacing: 0.6px;
 }
 .cloud-permission em {
   display: block;
-  font-size: 10px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   font-style: normal;
   color: var(--accent);
   margin-top: 3px;
 }
 .cloud-permission select {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .cloud-preview {
   padding: 20px;
@@ -2757,12 +2757,12 @@ summary {
 }
 .cloud-session p {
   color: var(--muted);
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .cloud-session pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  font-size: 11px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .login-form-zone form {
   display: grid;
@@ -2806,7 +2806,7 @@ summary {
     align-items: flex-start;
   }
   .cloud-heading h1 {
-    font-size: 26px;
+    font-size: calc(1.625rem * var(--ui-text-factor, 1));
   }
 }
 @media (max-width: 760px) {
@@ -2822,7 +2822,7 @@ summary {
     gap: 4px;
   }
   .cloud-brand {
-    font-size: 22px;
+    font-size: calc(1.1875rem * var(--ui-text-factor, 1));
     margin: 0 15px 0 0;
   }
   .cloud-brand small,
@@ -2832,7 +2832,7 @@ summary {
   }
   .cloud-sidebar > a:not(.cloud-brand) {
     padding: 9px;
-    font-size: 11px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
     gap: 5px;
   }
   .cloud-sidebar svg {
@@ -2844,7 +2844,7 @@ summary {
   .cloud-top {
     height: 62px;
     margin-bottom: 22px;
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .cloud-top > span {
     max-width: 55%;
@@ -2854,7 +2854,7 @@ summary {
     gap: 16px;
   }
   .cloud-heading h1 {
-    font-size: 26px;
+    font-size: calc(1.625rem * var(--ui-text-factor, 1));
   }
   .cloud-kpis {
     gap: 8px;
@@ -2873,10 +2873,10 @@ summary {
     width: 17px;
   }
   .cloud-kpis strong {
-    font-size: 25px;
+    font-size: calc(1.5625rem * var(--ui-text-factor, 1));
   }
   .cloud-kpis small {
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
   }
   .cloud-toolbar {
     flex-wrap: wrap;
@@ -2900,14 +2900,14 @@ summary {
     gap: 2px;
   }
   .cloud-tabs button {
-    font-size: 11px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
     padding: 8px;
   }
   .cloud-user-drawer .drawer-footer {
     gap: 8px;
   }
   .cloud-user-drawer .drawer-footer .btn {
-    font-size: 11px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
     padding: 10px;
   }
 }
@@ -2950,7 +2950,7 @@ summary {
   flex-wrap: wrap;
 }
 .cloud-scope label {
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   font-weight: 600;
   color: var(--muted);
   display: grid;
@@ -2990,7 +2990,7 @@ summary {
 }
 .cloud-material p,
 .cloud-note {
-  font-size: 13px;
+  font-size: calc(1rem * var(--ui-text-factor, 1));
   color: var(--muted);
   line-height: 1.7;
 }
@@ -3017,7 +3017,7 @@ summary {
   background: #eaf6fa;
   padding: 16px;
   border-radius: 12px;
-  font-size: 13px;
+  font-size: calc(1rem * var(--ui-text-factor, 1));
   line-height: 1.8;
 }
 .cloud-rate small {
@@ -3070,7 +3070,7 @@ summary {
 .cloud-import pre {
   overflow: auto;
   max-width: 100%;
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
   background: #f3f6fa;
   padding: 15px;
   border-radius: 10px;
@@ -3087,7 +3087,7 @@ summary {
   }
   .cloud-nav-button {
     padding: 12px 6px;
-    font-size: 10px;
+    font-size: calc(0.875rem * var(--ui-text-factor, 1));
     gap: 4px;
     flex-direction: column;
   }
@@ -3113,12 +3113,12 @@ summary {
   border-bottom: 1px solid var(--line);
 }
 .drawer-header h2 {
-  font-size: 20px;
+  font-size: calc(1.1875rem * var(--ui-text-factor, 1));
   font-weight: 700;
 }
 .drawer-header p {
   color: var(--muted);
-  font-size: 12px;
+  font-size: calc(0.875rem * var(--ui-text-factor, 1));
 }
 .cloud-user-drawer > form {
   display: flex;
@@ -3163,7 +3163,7 @@ summary {
 /* V4.2 supplier workspace: same cloud palette and external SearchField focus. */
 .supplier-module { min-width: 0; display: grid; gap: 20px; }
 .supplier-module .cloud-toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
-.supplier-module label, .supplier-form label { display: grid; gap: 6px; color: var(--muted); font-size: 13px; }
+.supplier-module label, .supplier-form label { display: grid; gap: 6px; color: var(--muted); font-size: calc(1rem * var(--ui-text-factor, 1)); }
 .supplier-module input, .supplier-module select, .supplier-form input, .supplier-form select { width: 100%; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--card); color: var(--text); }
 .supplier-module .pusula-search { display: flex; gap: 10px; }
 .supplier-module .pusula-search input { border: 0; border-radius: 0; background: transparent; padding: 0; outline: none; box-shadow: none; }
@@ -3174,7 +3174,7 @@ summary {
 .supplier-compare { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
 .cloud-overlay { position: fixed; inset: 0; background: #020817b8; z-index: 70; }
 .cloud-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(720px, 100vw); overflow-y: auto; background: var(--card); color: var(--text); z-index: 71; padding: 28px; border-left: 1px solid var(--line); box-shadow: -16px 0 60px #0005; }
-.cloud-drawer h2 { font-size: 22px; padding-right: 36px; }
+.cloud-drawer h2 { font-size: calc(1.1875rem * var(--ui-text-factor, 1)); padding-right: 36px; }
 .cloud-drawer > p { color: var(--muted); margin: 12px 0 20px; }
 .cloud-close { position: absolute; right: 20px; top: 24px; padding: 6px; }
 .supplier-form { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
@@ -3206,11 +3206,11 @@ summary {
 .purchase-lines { grid-column: 1/-1; display: grid; gap: 14px; }
 .purchase-lines h4 { font-weight: 700; }
 .purchase-line { border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 12px; min-width: 0; }
-.purchase-line legend { color: var(--muted); font-size: 12px; padding: 0 6px; }
-.purchase-line > label { display: grid; gap: 6px; color: var(--muted); font-size: 13px; }
+.purchase-line legend { color: var(--muted); font-size: calc(0.875rem * var(--ui-text-factor, 1)); padding: 0 6px; }
+.purchase-line > label { display: grid; gap: 6px; color: var(--muted); font-size: calc(1rem * var(--ui-text-factor, 1)); }
 .purchase-line input, .purchase-line select { width: 100%; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--card); color: var(--text); }
 .purchase-manual { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
-.purchase-manual label { display: grid; gap: 6px; color: var(--muted); font-size: 13px; min-width: 0; }
-.purchase-line-note { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.purchase-manual label { display: grid; gap: 6px; color: var(--muted); font-size: calc(1rem * var(--ui-text-factor, 1)); min-width: 0; }
+.purchase-line-note { color: var(--muted); font-size: calc(0.875rem * var(--ui-text-factor, 1)); overflow-wrap: anywhere; }
 .purchase-line .btn { justify-self: start; width: auto; }
 @media (max-width: 700px) { .purchase-line { padding: 10px; } }
