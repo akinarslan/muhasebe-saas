@@ -1,5 +1,5 @@
 # Migration checksums must not change when Windows checks out committed SQL.
-prisma/migrations/**/migration.sql text eol=lf
+prisma/migrations/**/migration.sql -text
 # Canonical017 and its review copy must have the same LF SHA-256 after checkout.
 scripts/accounting/migration-candidate/017-finance.sql text eol=lf
 # Immutable K1-K4 raw hash inputs and the historical K5 candidate are byte artifacts.
