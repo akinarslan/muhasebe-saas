@@ -1,0 +1,567 @@
+{
+  "environment": "loopback-synthetic-M020-handler",
+  "samples": [
+    {
+      "name": "receivables",
+      "ms": 2018.0069000000076,
+      "driverCalls": 33,
+      "bytes": 74089,
+      "heapDelta": 4233000,
+      "rssDelta": 577536
+    },
+    {
+      "name": "receivables",
+      "ms": 2059.6001000000106,
+      "driverCalls": 33,
+      "bytes": 74089,
+      "heapDelta": 4214448,
+      "rssDelta": 634880
+    },
+    {
+      "name": "receivables",
+      "ms": 2093.12910000002,
+      "driverCalls": 33,
+      "bytes": 74089,
+      "heapDelta": -43312928,
+      "rssDelta": -3670016
+    },
+    {
+      "name": "receivables",
+      "ms": 1971.4481000000087,
+      "driverCalls": 33,
+      "bytes": 74089,
+      "heapDelta": 4209088,
+      "rssDelta": 1003520
+    },
+    {
+      "name": "receivables",
+      "ms": 2064.852099999989,
+      "driverCalls": 33,
+      "bytes": 74089,
+      "heapDelta": 4201480,
+      "rssDelta": 528384
+    },
+    {
+      "name": "receivables",
+      "ms": 2014.4880999999878,
+      "driverCalls": 33,
+      "bytes": 74089,
+      "heapDelta": 4196928,
+      "rssDelta": 503808
+    },
+    {
+      "name": "receivables",
+      "ms": 2052.9882000000216,
+      "driverCalls": 33,
+      "bytes": 74089,
+      "heapDelta": 4197176,
+      "rssDelta": 462848
+    },
+    {
+      "name": "receivables",
+      "ms": 1998.5965999999898,
+      "driverCalls": 33,
+      "bytes": 74089,
+      "heapDelta": 4210808,
+      "rssDelta": 626688
+    },
+    {
+      "name": "receivables",
+      "ms": 2065.84659999999,
+      "driverCalls": 33,
+      "bytes": 74089,
+      "heapDelta": 4209304,
+      "rssDelta": 532480
+    },
+    {
+      "name": "receivables",
+      "ms": 1917.3035999999847,
+      "driverCalls": 33,
+      "bytes": 74089,
+      "heapDelta": 4198288,
+      "rssDelta": 573440
+    },
+    {
+      "name": "payables",
+      "ms": 2139.6027000000176,
+      "driverCalls": 34,
+      "bytes": 70737,
+      "heapDelta": 4467864,
+      "rssDelta": 684032
+    },
+    {
+      "name": "payables",
+      "ms": 2255.5780999999843,
+      "driverCalls": 34,
+      "bytes": 70737,
+      "heapDelta": 4468488,
+      "rssDelta": 466944
+    },
+    {
+      "name": "payables",
+      "ms": 2182.7206000000006,
+      "driverCalls": 34,
+      "bytes": 70737,
+      "heapDelta": 4471208,
+      "rssDelta": 552960
+    },
+    {
+      "name": "payables",
+      "ms": 2216.408599999995,
+      "driverCalls": 34,
+      "bytes": 70737,
+      "heapDelta": 4485840,
+      "rssDelta": 1589248
+    },
+    {
+      "name": "payables",
+      "ms": 2328.0967999999993,
+      "driverCalls": 34,
+      "bytes": 70737,
+      "heapDelta": -53570512,
+      "rssDelta": -6664192
+    },
+    {
+      "name": "payables",
+      "ms": 2300.637400000007,
+      "driverCalls": 34,
+      "bytes": 70737,
+      "heapDelta": 4501248,
+      "rssDelta": 724992
+    },
+    {
+      "name": "payables",
+      "ms": 2217.5358000000124,
+      "driverCalls": 34,
+      "bytes": 70737,
+      "heapDelta": 4480480,
+      "rssDelta": 471040
+    },
+    {
+      "name": "payables",
+      "ms": 2346.8104999999923,
+      "driverCalls": 34,
+      "bytes": 70737,
+      "heapDelta": 4481312,
+      "rssDelta": 958464
+    },
+    {
+      "name": "payables",
+      "ms": 2296.323000000004,
+      "driverCalls": 34,
+      "bytes": 70737,
+      "heapDelta": 4474032,
+      "rssDelta": 532480
+    },
+    {
+      "name": "payables",
+      "ms": 2306.921800000011,
+      "driverCalls": 34,
+      "bytes": 70737,
+      "heapDelta": 4484496,
+      "rssDelta": 503808
+    },
+    {
+      "name": "statement",
+      "ms": 2087.2501000000047,
+      "driverCalls": 33,
+      "bytes": 51208,
+      "heapDelta": 5325216,
+      "rssDelta": 217088
+    },
+    {
+      "name": "statement",
+      "ms": 2070.561799999996,
+      "driverCalls": 33,
+      "bytes": 51208,
+      "heapDelta": 5265904,
+      "rssDelta": 278528
+    },
+    {
+      "name": "statement",
+      "ms": 1973.7402000000002,
+      "driverCalls": 33,
+      "bytes": 51208,
+      "heapDelta": 5270712,
+      "rssDelta": 876544
+    },
+    {
+      "name": "statement",
+      "ms": 2067.910200000013,
+      "driverCalls": 33,
+      "bytes": 51208,
+      "heapDelta": 5280072,
+      "rssDelta": 630784
+    },
+    {
+      "name": "statement",
+      "ms": 2013.3692000000156,
+      "driverCalls": 33,
+      "bytes": 51208,
+      "heapDelta": 5265088,
+      "rssDelta": 12288
+    },
+    {
+      "name": "statement",
+      "ms": 2019.0007000000041,
+      "driverCalls": 33,
+      "bytes": 51208,
+      "heapDelta": 5265840,
+      "rssDelta": 1179648
+    },
+    {
+      "name": "statement",
+      "ms": 1956.424400000018,
+      "driverCalls": 33,
+      "bytes": 51208,
+      "heapDelta": -44071280,
+      "rssDelta": -4587520
+    },
+    {
+      "name": "statement",
+      "ms": 2048.6275000000023,
+      "driverCalls": 33,
+      "bytes": 51208,
+      "heapDelta": 5255120,
+      "rssDelta": 372736
+    },
+    {
+      "name": "statement",
+      "ms": 2049.388799999986,
+      "driverCalls": 33,
+      "bytes": 51208,
+      "heapDelta": 5268400,
+      "rssDelta": 360448
+    },
+    {
+      "name": "statement",
+      "ms": 2092.8358000000007,
+      "driverCalls": 33,
+      "bytes": 51208,
+      "heapDelta": 5263704,
+      "rssDelta": 339968
+    },
+    {
+      "name": "collections",
+      "ms": 1972.9756000000052,
+      "driverCalls": 33,
+      "bytes": 88905,
+      "heapDelta": 4130664,
+      "rssDelta": 786432
+    },
+    {
+      "name": "collections",
+      "ms": 2160.6136000000115,
+      "driverCalls": 33,
+      "bytes": 88905,
+      "heapDelta": 4127600,
+      "rssDelta": 843776
+    },
+    {
+      "name": "collections",
+      "ms": 2118.1152,
+      "driverCalls": 33,
+      "bytes": 88905,
+      "heapDelta": 4128744,
+      "rssDelta": 737280
+    },
+    {
+      "name": "collections",
+      "ms": 2041.3678000000073,
+      "driverCalls": 33,
+      "bytes": 88905,
+      "heapDelta": 4133880,
+      "rssDelta": 716800
+    },
+    {
+      "name": "collections",
+      "ms": 2094.922499999986,
+      "driverCalls": 33,
+      "bytes": 88905,
+      "heapDelta": 4161304,
+      "rssDelta": 983040
+    },
+    {
+      "name": "collections",
+      "ms": 2033.2885999999708,
+      "driverCalls": 33,
+      "bytes": 88905,
+      "heapDelta": 4119200,
+      "rssDelta": 212992
+    },
+    {
+      "name": "collections",
+      "ms": 2127.793000000005,
+      "driverCalls": 33,
+      "bytes": 88905,
+      "heapDelta": -52237048,
+      "rssDelta": -5709824
+    },
+    {
+      "name": "collections",
+      "ms": 2094.7158000000054,
+      "driverCalls": 33,
+      "bytes": 88905,
+      "heapDelta": 4177576,
+      "rssDelta": 794624
+    },
+    {
+      "name": "collections",
+      "ms": 2025.8707000000286,
+      "driverCalls": 33,
+      "bytes": 88905,
+      "heapDelta": 4136704,
+      "rssDelta": 860160
+    },
+    {
+      "name": "collections",
+      "ms": 1964.8459000000148,
+      "driverCalls": 33,
+      "bytes": 88905,
+      "heapDelta": 4132112,
+      "rssDelta": 684032
+    },
+    {
+      "name": "payments",
+      "ms": 2394.837600000028,
+      "driverCalls": 34,
+      "bytes": 87085,
+      "heapDelta": 4398832,
+      "rssDelta": 733184
+    },
+    {
+      "name": "payments",
+      "ms": 2333.386200000008,
+      "driverCalls": 34,
+      "bytes": 87085,
+      "heapDelta": 4396880,
+      "rssDelta": 827392
+    },
+    {
+      "name": "payments",
+      "ms": 2392.324900000007,
+      "driverCalls": 34,
+      "bytes": 87085,
+      "heapDelta": 4392760,
+      "rssDelta": 417792
+    },
+    {
+      "name": "payments",
+      "ms": 2423.9678999999887,
+      "driverCalls": 34,
+      "bytes": 87085,
+      "heapDelta": 4391896,
+      "rssDelta": 634880
+    },
+    {
+      "name": "payments",
+      "ms": 2242.487300000037,
+      "driverCalls": 34,
+      "bytes": 87085,
+      "heapDelta": 4394800,
+      "rssDelta": 729088
+    },
+    {
+      "name": "payments",
+      "ms": 2344.786299999978,
+      "driverCalls": 34,
+      "bytes": 87085,
+      "heapDelta": 4396184,
+      "rssDelta": 626688
+    },
+    {
+      "name": "payments",
+      "ms": 2325.1390000000247,
+      "driverCalls": 34,
+      "bytes": 87085,
+      "heapDelta": 4395040,
+      "rssDelta": 696320
+    },
+    {
+      "name": "payments",
+      "ms": 2302.809399999969,
+      "driverCalls": 34,
+      "bytes": 87085,
+      "heapDelta": 4391552,
+      "rssDelta": 831488
+    },
+    {
+      "name": "payments",
+      "ms": 2379.421800000011,
+      "driverCalls": 34,
+      "bytes": 87085,
+      "heapDelta": 4397976,
+      "rssDelta": 745472
+    },
+    {
+      "name": "payments",
+      "ms": 2292.061300000001,
+      "driverCalls": 34,
+      "bytes": 87085,
+      "heapDelta": -52080032,
+      "rssDelta": -8585216
+    },
+    {
+      "name": "pdf",
+      "ms": 30483.39559999999,
+      "driverCalls": 49,
+      "bytes": 213222,
+      "heapDelta": 15477432,
+      "rssDelta": 39120896
+    },
+    {
+      "name": "pdf",
+      "ms": 31573.337100000004,
+      "driverCalls": 38,
+      "bytes": 213109,
+      "heapDelta": 48940112,
+      "rssDelta": 25944064
+    },
+    {
+      "name": "pdf",
+      "ms": 31063.123300000036,
+      "driverCalls": 38,
+      "bytes": 213036,
+      "heapDelta": -14620720,
+      "rssDelta": 1720320
+    },
+    {
+      "name": "pdf",
+      "ms": 32175.185100000002,
+      "driverCalls": 38,
+      "bytes": 213096,
+      "heapDelta": -30451600,
+      "rssDelta": 13643776
+    },
+    {
+      "name": "pdf",
+      "ms": 31419.506600000022,
+      "driverCalls": 38,
+      "bytes": 212941,
+      "heapDelta": 48464,
+      "rssDelta": -20480
+    },
+    {
+      "name": "pdf",
+      "ms": 31654.81150000001,
+      "driverCalls": 38,
+      "bytes": 213043,
+      "heapDelta": 33160,
+      "rssDelta": 3874816
+    },
+    {
+      "name": "pdf",
+      "ms": 32060.353200000012,
+      "driverCalls": 49,
+      "bytes": 213047,
+      "heapDelta": 90824,
+      "rssDelta": -5320704
+    },
+    {
+      "name": "pdf",
+      "ms": 32739.02689999994,
+      "driverCalls": 38,
+      "bytes": 213157,
+      "heapDelta": 65472,
+      "rssDelta": 2326528
+    },
+    {
+      "name": "pdf",
+      "ms": 32463.207499999902,
+      "driverCalls": 38,
+      "bytes": 213073,
+      "heapDelta": 165528,
+      "rssDelta": 180224
+    },
+    {
+      "name": "pdf",
+      "ms": 32094.503799999948,
+      "driverCalls": 38,
+      "bytes": 213163,
+      "heapDelta": 130448,
+      "rssDelta": -1306624
+    },
+    {
+      "name": "xlsx",
+      "ms": 1922.7362999999896,
+      "driverCalls": 38,
+      "bytes": 20846,
+      "heapDelta": 8642752,
+      "rssDelta": 1855488
+    },
+    {
+      "name": "xlsx",
+      "ms": 1629.3366000000387,
+      "driverCalls": 38,
+      "bytes": 20848,
+      "heapDelta": 8406168,
+      "rssDelta": 823296
+    },
+    {
+      "name": "xlsx",
+      "ms": 2088.2118000000482,
+      "driverCalls": 38,
+      "bytes": 20847,
+      "heapDelta": 8139672,
+      "rssDelta": 1097728
+    },
+    {
+      "name": "xlsx",
+      "ms": 2280.374499999918,
+      "driverCalls": 38,
+      "bytes": 20846,
+      "heapDelta": -33567344,
+      "rssDelta": -21299200
+    },
+    {
+      "name": "xlsx",
+      "ms": 1999.402699999977,
+      "driverCalls": 38,
+      "bytes": 20847,
+      "heapDelta": 8153936,
+      "rssDelta": 970752
+    },
+    {
+      "name": "xlsx",
+      "ms": 2101.5655999999726,
+      "driverCalls": 38,
+      "bytes": 20846,
+      "heapDelta": 8151520,
+      "rssDelta": 2166784
+    },
+    {
+      "name": "xlsx",
+      "ms": 1982.4939999999478,
+      "driverCalls": 38,
+      "bytes": 20847,
+      "heapDelta": 8130904,
+      "rssDelta": 1028096
+    },
+    {
+      "name": "xlsx",
+      "ms": 2072.329400000046,
+      "driverCalls": 38,
+      "bytes": 20847,
+      "heapDelta": 8148712,
+      "rssDelta": 1515520
+    },
+    {
+      "name": "xlsx",
+      "ms": 2006.8264999999665,
+      "driverCalls": 38,
+      "bytes": 20847,
+      "heapDelta": 8136952,
+      "rssDelta": 1064960
+    },
+    {
+      "name": "xlsx",
+      "ms": 2059.5167000000365,
+      "driverCalls": 38,
+      "bytes": 20848,
+      "heapDelta": 8139304,
+      "rssDelta": 1036288
+    }
+  ],
+  "internalStoredFunctionSql": "NOT_MEASURED",
+  "production": false
+}

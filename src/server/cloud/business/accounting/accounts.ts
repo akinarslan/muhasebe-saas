@@ -22,6 +22,7 @@ import { cashActivity, financeHistory, requireNonPersonnelScope } from "./ui-rea
 import { requireCompleteEmployeeFinanceScope } from "../employee-finance";
 import { planningQuery } from "@/lib/finance-planning";
 import { financePlanning } from "./planning";
+import { financeReportingRequest } from "./reporting";
 
 export function requireLocalAccounting() {
   try {
@@ -48,6 +49,7 @@ export async function accountingRequest(
   source = identity(),
 ) {
   requireLocalAccounting();
+  if(path[0]==="finance"&&path[1]==="reports")return financeReportingRequest(headers,path,method,query,db,source);
   const c = await contextFor(headers, db, source);
   const s = z
     .object({

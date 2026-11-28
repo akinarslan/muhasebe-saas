@@ -86,6 +86,12 @@ input[type="checkbox"], input[type="radio"] { min-height: 0; }
 }
 /* FINANCE01-B uses the shared UI01 rem/text/density tokens. */
 .finance-workspace { min-width: 0; padding: 1rem; }
+.finance-report-panel { min-width: 0; overflow-wrap: anywhere; }
+.finance-report-company { font-weight: 600; }
+.cloud-scope { min-width: 0; max-width: 100%; }
+.cloud-scope label { min-width: 0; max-width: 100%; flex: 1 1 14rem; }
+.cloud-scope select { width: 100%; min-width: 0; }
+.cloud-kpis article, .cloud-kpis article > div { min-width: 0; overflow-wrap: anywhere; }
 .finance-navigation, .finance-quick-actions, .finance-date-filter, .finance-category-options { display: flex; flex-wrap: wrap; gap: .65rem; margin-block: 1rem; }
 .finance-navigation button { text-align: start; }
 .finance-quick-actions .finance-collect, .finance-collect { background: #147548; color: #fff; }

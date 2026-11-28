@@ -57,6 +57,7 @@ export function CustomerDrawer({
   customer,
   cloud = false,
   onCollect,
+  onFinance,
 }: {
   open: boolean;
   onOpenChange: (v: boolean) => void;
@@ -65,6 +66,7 @@ export function CustomerDrawer({
   customer?: Customer;
   cloud?: boolean;
   onCollect?: () => void;
+  onFinance?: () => void;
 }) {
   const pendingId = useRef(createId());
   const {
@@ -313,6 +315,10 @@ export function CustomerDrawer({
               )}
             </div>
             <footer className="drawer-footer">
+              {onFinance && customer && <Button type="button" variant="outline" onClick={()=>{
+                if(isDirty&&!window.confirm("Kaydedilmemiş düzenlemeler bırakılıp cari finansa geçilsin mi?"))return;
+                onFinance();
+              }}>Cari hesap / ekstre</Button>}
               {onCollect && customer && <Button type="button" className="finance-collect" onClick={() => {
                 if (isDirty && !window.confirm("Kaydedilmemiş müşteri düzenlemeleri bırakılıp tahsilata geçilsin mi?")) return;
                 onCollect();

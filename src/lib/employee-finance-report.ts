@@ -562,6 +562,9 @@ export type ReportSheet = {
   rows: Record<string, string | null>[];
 };
 export type PersonnelReportDocument = {
+  currencyLabel?: string;
+  includeNoticeInCsv?: boolean;
+  repeatColumns?: string[];
   title: string;
   company: string;
   from: string;

@@ -5,8 +5,18 @@ import { HrWorkspace } from "./hr-workspace";
 import { PeoplePanel } from "./people-panel";
 import { DocumentActions } from "./document-actions";
 import { RatePanel } from "./rate-panel";
-import { useEffect, useEffectEvent, useState, useRef, useSyncExternalStore, type FormEvent } from "react";
-import { readNavigationLocation, writeNavigationLocation } from "@/lib/navigation-location";
+import {
+  useEffect,
+  useEffectEvent,
+  useState,
+  useRef,
+  useSyncExternalStore,
+  type FormEvent,
+} from "react";
+import {
+  readNavigationLocation,
+  writeNavigationLocation,
+} from "@/lib/navigation-location";
 import Link from "next/link";
 import * as Dialog from "@radix-ui/react-dialog";
 import {
@@ -35,8 +45,17 @@ import { FinanceDesk } from "./finance-desk";
 import { FinanceQuickActions } from "./finance-quick-actions";
 import type { FinanceEntry } from "@/lib/cloud/finance-ui";
 import { AppearanceMenu } from "./appearance-settings";
-import { useCloudWorkspace, type ListKey, type WorkspaceSeed, type WorkspaceMetadata } from "./use-cloud-workspace";
-import { submitTrackedSale, saleOutcome, salePendingKey } from "@/lib/cloud/tracked-sale";
+import {
+  useCloudWorkspace,
+  type ListKey,
+  type WorkspaceSeed,
+  type WorkspaceMetadata,
+} from "./use-cloud-workspace";
+import {
+  submitTrackedSale,
+  saleOutcome,
+  salePendingKey,
+} from "@/lib/cloud/tracked-sale";
 import { CostCalculator } from "./cost-calculator";
 import { Button } from "./ui/button";
 import { NumericInput } from "./ui/numeric-input";
@@ -153,11 +172,19 @@ const empty: Loaded = {
   sales: [],
 };
 class CloudError extends Error {
-  constructor(public code: string, public status?: number) {
+  constructor(
+    public code: string,
+    public status?: number,
+  ) {
     super(code);
   }
 }
-async function api(path: string, method = "GET", body?: unknown, signal?: AbortSignal) {
+async function api(
+  path: string,
+  method = "GET",
+  body?: unknown,
+  signal?: AbortSignal,
+) {
   const r = await fetch(`/api/cloud/${path}`, {
     method,
     cache: "no-store",
@@ -166,7 +193,8 @@ async function api(path: string, method = "GET", body?: unknown, signal?: AbortS
     ...(body ? { body: JSON.stringify(body) } : {}),
   });
   const value = await r.json();
-  if (!r.ok) throw new CloudError(value.error ?? "SERVICE_UNAVAILABLE", r.status);
+  if (!r.ok)
+    throw new CloudError(value.error ?? "SERVICE_UNAVAILABLE", r.status);
   return value;
 }
 const errorText = (e: unknown) =>
@@ -200,30 +228,64 @@ const modules = [
   { id: "imports", name: "Veri aktarımı", icon: Upload },
 ];
 const subscribeNavigationReady = () => () => {};
-export function CloudDesk({peopleEnabled=false}:{peopleEnabled?:boolean}) {
-  const ready = useSyncExternalStore(subscribeNavigationReady, () => true, () => false);
-  return ready ? <LoadedCloudDesk peopleEnabled={peopleEnabled} /> : <section aria-busy="true" aria-label="Çalışma alanı yükleniyor" />;
+export function CloudDesk({
+  peopleEnabled = false,
+  principal = "session",
+}: {
+  peopleEnabled?: boolean;
+  principal?: string;
+}) {
+  const ready = useSyncExternalStore(
+    subscribeNavigationReady,
+    () => true,
+    () => false,
+  );
+  return ready ? (
+    <LoadedCloudDesk
+      key={principal}
+      peopleEnabled={peopleEnabled}
+      principal={principal}
+    />
+  ) : (
+    <section aria-busy="true" aria-label="Çalışma alanı yükleniyor" />
+  );
 }
-function LoadedCloudDesk({peopleEnabled}:{peopleEnabled:boolean}) {
-  const [initialView] = useState(() => readNavigationLocation("customers", [
-    ...modules.map(m=>m.id), ...internalFinanceNavigation.map(n=>`finance:${n.view}`), ...hrNavigation.map(n=>`hr:${n.id}`),
-  ]));
-  const [financeEntry, setFinanceEntry] = useState<FinanceEntry | undefined>(() => {
-    const entry=internalFinanceNavigation.find(n=>initialView===`finance:${n.view}`);
-    return entry ? {view:entry.view} : undefined;
-  });
-  const [internalExpanded,setInternalExpanded]=useState(false);
-  const [hrExpanded,setHrExpanded]=useState(false);
-  const [salesExpanded,setSalesExpanded]=useState(false);
-  const [operationsExpanded,setOperationsExpanded]=useState(false);
-  const [managementExpanded,setManagementExpanded]=useState(false);
-  const [hrView,setHrView]=useState<HrView|null>(()=>hrNavigation.find(n=>initialView===`hr:${n.id}`)?.id??null);
+function LoadedCloudDesk({
+  peopleEnabled,
+  principal,
+}: {
+  peopleEnabled: boolean;
+  principal: string;
+}) {
+  const [initialView] = useState(() =>
+    readNavigationLocation("customers", [
+      ...modules.map((m) => m.id),
+      ...internalFinanceNavigation.map((n) => `finance:${n.view}`),
+      ...hrNavigation.map((n) => `hr:${n.id}`),
+    ]),
+  );
+  const [financeEntry, setFinanceEntry] = useState<FinanceEntry | undefined>(
+    () => {
+      const entry = internalFinanceNavigation.find(
+        (n) => initialView === `finance:${n.view}`,
+      );
+      return entry ? { view: entry.view } : undefined;
+    },
+  );
+  const [internalExpanded, setInternalExpanded] = useState(false);
+  const [hrExpanded, setHrExpanded] = useState(false);
+  const [salesExpanded, setSalesExpanded] = useState(false);
+  const [operationsExpanded, setOperationsExpanded] = useState(false);
+  const [managementExpanded, setManagementExpanded] = useState(false);
+  const [hrView, setHrView] = useState<HrView | null>(
+    () => hrNavigation.find((n) => initialView === `hr:${n.id}`)?.id ?? null,
+  );
   const [financeEntryRevision, setFinanceEntryRevision] = useState(0);
   const rateGeneration = useRef(0);
   const [salePending, setSalePending] = useState("");
   const [supplierDirty, setSupplierDirty] = useState(false);
   const [purchaseDirty, setPurchaseDirty] = useState(false);
-  const [inventoryDirty,setInventoryDirty]=useState(false);
+  const [inventoryDirty, setInventoryDirty] = useState(false);
   const [editorKey, setEditorKey] = useState(createId);
   const [activityCompany, setActivityCompany] = useState("");
   const [metadataReady, setMetadataReady] = useState(false);
@@ -234,7 +296,13 @@ function LoadedCloudDesk({peopleEnabled}:{peopleEnabled:boolean}) {
     }),
     [company, setCompany] = useState(""),
     [activity, setActivity] = useState(""),
-    [tab, setTab] = useState(initialView.startsWith("finance:") ? "finance" : initialView.startsWith("hr:") ? "customers" : initialView),
+    [tab, setTab] = useState(
+      initialView.startsWith("finance:")
+        ? "finance"
+        : initialView.startsWith("hr:")
+          ? "customers"
+          : initialView,
+    ),
     [revision, setRevision] = useState(0),
     [error, setError] = useState(""),
     [notice, setNotice] = useState(""),
@@ -313,25 +381,72 @@ function LoadedCloudDesk({peopleEnabled}:{peopleEnabled:boolean}) {
     scopeKey = `${company}:${activity}`,
     query = `company=${company}${activity ? `&activity=${activity}` : ""}`;
   const requested: ListKey[] = job
-    ? ["customers", "materials", "products", "expenses", ...(tab === "quotes" ? ["quotes" as const] : ["sales" as const])]
-    : ({ customers: ["customers"], materials: ["materials"], products: ["products"],
-      expenses: ["expenses"], quotes: ["customers", "quotes"], sales: ["customers", "sales"],
-      suppliers: ["materials"], finance: ["customers"] } as Record<string, ListKey[]>)[tab] ?? [];
-  const { data, ready: listsReady, loaded, error: loadError, invalidate, clear, metadata: workspaceMetadata } = useCloudWorkspace<Loaded>(scopeKey, query, company, requested, revision, empty, api, initialSeed);
+    ? [
+        "customers",
+        "materials",
+        "products",
+        "expenses",
+        ...(tab === "quotes" ? ["quotes" as const] : ["sales" as const]),
+      ]
+    : ((
+        {
+          customers: ["customers"],
+          materials: ["materials"],
+          products: ["products"],
+          expenses: ["expenses"],
+          quotes: ["customers", "quotes"],
+          sales: ["customers", "sales"],
+          suppliers: ["materials"],
+          finance: ["customers"],
+        } as Record<string, ListKey[]>
+      )[tab] ?? []);
+  const {
+    data,
+    ready: listsReady,
+    loaded,
+    error: loadError,
+    invalidate,
+    clear,
+    metadata: workspaceMetadata,
+  } = useCloudWorkspace<Loaded>(
+    scopeKey,
+    query,
+    company,
+    requested,
+    revision,
+    empty,
+    api,
+    initialSeed,
+  );
   const ready = listsReady && activityCompany === company;
   const scopeReads = useRef<AbortController | null>(null);
   useEffect(() => {
     const controller = new AbortController();
     scopeReads.current = controller;
-    return () => { controller.abort(); scopeReads.current?.abort(); };
+    return () => {
+      controller.abort();
+      scopeReads.current?.abort();
+    };
   }, [scopeKey]);
-  const
-    can = (action: string) => ready && data.actions.includes(action),
-    loadCount = (resource: ListKey) => loaded.includes(resource) ? data[resource].length : "Henüz yüklenmedi";
+  const can = (action: string) => ready && data.actions.includes(action),
+    loadCount = (resource: ListKey) =>
+      loaded.includes(resource) ? data[resource].length : "Henüz yüklenmedi";
   useEffect(() => {
     let live = true;
-    Promise.resolve().then(() => { if (live) setSalePending(sessionStorage.getItem(salePendingKey({ legalEntityId: company, activityId: activity || null })) || ""); });
-    return () => { live = false; };
+    Promise.resolve().then(() => {
+      if (live)
+        setSalePending(
+          sessionStorage.getItem(
+            salePendingKey({
+              legalEntityId: company,
+              activityId: activity || null,
+            }),
+          ) || "",
+        );
+    });
+    return () => {
+      live = false;
+    };
   }, [company, activity]);
   useEffect(() => {
     let active = true;
@@ -339,11 +454,20 @@ function LoadedCloudDesk({peopleEnabled}:{peopleEnabled:boolean}) {
     api("workspace/bootstrap", "GET", undefined, controller.signal)
       .then((m: WorkspaceMetadata & Pick<Loaded, "actions" | "customers">) => {
         if (active) {
-          const metadata = { companies: m.companies, selectedCompany: m.selectedCompany, activities: m.activities };
+          const metadata = {
+            companies: m.companies,
+            selectedCompany: m.selectedCompany,
+            activities: m.activities,
+          };
           setMetadata(metadata);
           setMetadataReady(true);
           const selected = m.selectedCompany ?? m.companies[0]?.id ?? "";
-          setInitialSeed({ scope: `${selected}:`, actions: m.actions, customers: m.customers, metadata });
+          setInitialSeed({
+            scope: `${selected}:`,
+            actions: m.actions,
+            customers: m.customers,
+            metadata,
+          });
           setActivityCompany(selected);
           setCompany(selected);
         }
@@ -366,7 +490,9 @@ function LoadedCloudDesk({peopleEnabled}:{peopleEnabled:boolean}) {
         setInitialSeed(undefined);
       });
     }
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [workspaceMetadata, company]);
   const reload = () => {
     scopeReads.current?.abort();
@@ -380,7 +506,11 @@ function LoadedCloudDesk({peopleEnabled}:{peopleEnabled:boolean}) {
     try {
       value = await api(path, "GET", undefined, signal);
     } catch (error) {
-      if (!signal?.aborted && error instanceof CloudError && (error.status === 401 || error.status === 403)) {
+      if (
+        !signal?.aborted &&
+        error instanceof CloudError &&
+        (error.status === 401 || error.status === 403)
+      ) {
         clear();
         clearTransient();
       }
@@ -412,8 +542,10 @@ function LoadedCloudDesk({peopleEnabled}:{peopleEnabled:boolean}) {
   }
   function changeScope(nextCompany: string, nextActivity: string) {
     scopeReads.current?.abort();
-    if (nextCompany === company && nextActivity === activity) scopeReads.current = new AbortController();
+    if (nextCompany === company && nextActivity === activity)
+      scopeReads.current = new AbortController();
     clearTransient();
+    if (financeEntry) setFinanceEntry({ view: financeEntry.view });
     setNotice("");
     setError("");
     if (nextCompany !== company) setActivityCompany("");
@@ -429,7 +561,11 @@ function LoadedCloudDesk({peopleEnabled}:{peopleEnabled:boolean}) {
     try {
       await fn();
     } catch (e) {
-      if (signal?.aborted || (e instanceof DOMException && e.name === "AbortError")) return;
+      if (
+        signal?.aborted ||
+        (e instanceof DOMException && e.name === "AbortError")
+      )
+        return;
       if (e instanceof CloudError && (e.status === 401 || e.status === 403)) {
         clear();
         clearTransient();
@@ -447,15 +583,18 @@ function LoadedCloudDesk({peopleEnabled}:{peopleEnabled:boolean}) {
     if (can("exchange.view"))
       try {
         const rates = await readScoped(`workspace/rates?${query}`);
-        if (!signal?.aborted && generation === rateGeneration.current) setManualRates(rates);
+        if (!signal?.aborted && generation === rateGeneration.current)
+          setManualRates(rates);
       } catch {
-        if (!signal?.aborted && generation === rateGeneration.current) setManualRates([]);
+        if (!signal?.aborted && generation === rateGeneration.current)
+          setManualRates([]);
       }
     if (selectedRate !== "tcmb") return;
     try {
-      const r = await fetch("/api/exchange-rate?refresh=1", { cache: "no-store", signal }).then(
-        (r) => r.json(),
-      );
+      const r = await fetch("/api/exchange-rate?refresh=1", {
+        cache: "no-store",
+        signal,
+      }).then((r) => r.json());
       if (!r.rate || r.stale || r.rate.source !== "tcmb") throw new Error();
       if (!signal?.aborted && generation === rateGeneration.current) {
         setRate(r.rate);
@@ -570,10 +709,17 @@ function LoadedCloudDesk({peopleEnabled}:{peopleEnabled:boolean}) {
   });
   useEffect(() => {
     let active = true;
-    if (loadError instanceof CloudError && (loadError.status === 401 || loadError.status === 403)) {
-      void Promise.resolve().then(() => { if (active) clearDeniedView(); });
+    if (
+      loadError instanceof CloudError &&
+      (loadError.status === 401 || loadError.status === 403)
+    ) {
+      void Promise.resolve().then(() => {
+        if (active) clearDeniedView();
+      });
     }
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [loadError]);
   function switchCustomer(value: string) {
     if (value === customerId) return;
@@ -772,7 +918,14 @@ function LoadedCloudDesk({peopleEnabled}:{peopleEnabled:boolean}) {
       setNotice("Kayıt Neon'a kaydedildi.");
       if (e.kind === "activities") {
         reload();
-      } else refreshLists(e.kind === "products" ? "products" : e.kind === "expenses" ? "expenses" : "materials");
+      } else
+        refreshLists(
+          e.kind === "products"
+            ? "products"
+            : e.kind === "expenses"
+              ? "expenses"
+              : "materials",
+        );
     });
   }
   function addJobLine() {
@@ -821,10 +974,25 @@ function LoadedCloudDesk({peopleEnabled}:{peopleEnabled:boolean}) {
       };
       const today = new Date().toISOString().slice(0, 10);
       if (tab === "quotes") {
-        await api("workspace/quotes", "POST", { ...base, title: title || "Yeni teklif", ...(previousId ? { previousId } : {}) });
+        await api("workspace/quotes", "POST", {
+          ...base,
+          title: title || "Yeni teklif",
+          ...(previousId ? { previousId } : {}),
+        });
       } else {
         try {
-          await submitTrackedSale(scope, { ...base, date: today, dueDate, currency: "TRY", notes: title, plans }, setSalePending);
+          await submitTrackedSale(
+            scope,
+            {
+              ...base,
+              date: today,
+              dueDate,
+              currency: "TRY",
+              notes: title,
+              plans,
+            },
+            setSalePending,
+          );
         } catch (e) {
           if (sessionStorage.getItem(salePendingKey(scope))) setJob(false);
           throw e;
@@ -962,27 +1130,64 @@ function LoadedCloudDesk({peopleEnabled}:{peopleEnabled:boolean}) {
   );
   const editorRow = editor?.row;
   const openFinance = (entry: FinanceEntry) => {
-    const localMetadata = peopleEnabled && ((entry.view === "planning" && can("expenseCategories.view")) || (entry.view === "invoices" && can("expenseInvoices.view")));
-    if (!localMetadata && !can("finance.accounts")) { setError("Finans görüntüleme yetkisi gerekli."); return; }
-    if ((supplierDirty || purchaseDirty || inventoryDirty) && !window.confirm("Kaydedilmemiş taslak silinsin mi?")) return;
-    if (job) { setError("Açık taslağı kaydedin veya kapatın."); return; }
+    const localMetadata =
+      peopleEnabled &&
+      ((entry.view === "planning" && can("expenseCategories.view")) ||
+        (entry.view === "invoices" && can("expenseInvoices.view")));
+    if (!localMetadata && !can("finance.accounts")) {
+      setError("Finans görüntüleme yetkisi gerekli.");
+      return;
+    }
+    if (
+      (supplierDirty || purchaseDirty || inventoryDirty) &&
+      !window.confirm("Kaydedilmemiş taslak silinsin mi?")
+    )
+      return;
+    if (job) {
+      setError("Açık taslağı kaydedin veya kapatın.");
+      return;
+    }
     setCustomerOpen(false);
     setHrView(null);
     setFinanceEntry(entry);
     writeNavigationLocation(`finance:${entry.view}`);
-    setFinanceEntryRevision(n => n + 1);
+    setFinanceEntryRevision((n) => n + 1);
     setTab("finance");
     setSearch("");
   };
   const renderModule = (m: (typeof modules)[number]) => (
-    <button key={m.id} className="cloud-nav-button" aria-current={tab === m.id && !hrView ? "page" : undefined} onClick={() => {
-      if ((supplierDirty || purchaseDirty || inventoryDirty) && !window.confirm("Kaydedilmemiş taslak silinsin mi?")) return;
-      if (job) { setError("Açık taslağı kaydedin veya kapatın."); return; }
-      setHrView(null); setTab(m.id); setSearch(""); writeNavigationLocation(m.id);
-    }}><m.icon size={20} />{m.name}</button>
+    <button
+      key={m.id}
+      className="cloud-nav-button"
+      aria-current={tab === m.id && !hrView ? "page" : undefined}
+      onClick={() => {
+        if (
+          (supplierDirty || purchaseDirty || inventoryDirty) &&
+          !window.confirm("Kaydedilmemiş taslak silinsin mi?")
+        )
+          return;
+        if (job) {
+          setError("Açık taslağı kaydedin veya kapatın.");
+          return;
+        }
+        setHrView(null);
+        setTab(m.id);
+        setSearch("");
+        writeNavigationLocation(m.id);
+      }}
+    >
+      <m.icon size={20} />
+      {m.name}
+    </button>
   );
-  const salesModules = modules.filter(m => ["customers", "expenses", "quotes", "sales"].includes(m.id));
-  const operationModules = modules.filter(m => ["suppliers", "receipts", "purchases", "materials", "products"].includes(m.id));
+  const salesModules = modules.filter((m) =>
+    ["customers", "expenses", "quotes", "sales"].includes(m.id),
+  );
+  const operationModules = modules.filter((m) =>
+    ["suppliers", "receipts", "purchases", "materials", "products"].includes(
+      m.id,
+    ),
+  );
   return (
     <div className="cloud-shell">
       <aside className="cloud-sidebar">
@@ -992,25 +1197,112 @@ function LoadedCloudDesk({peopleEnabled}:{peopleEnabled:boolean}) {
             PUSULA<small>BULUT ÇALIŞMA ALANI</small>
           </span>
         </Link>
-        <button className={`nav-group-toggle ${!hrView&&salesModules.some(m=>m.id===tab)?'contains-active':''}`} aria-expanded={salesExpanded} onClick={()=>setSalesExpanded(!salesExpanded)}><Receipt className="nav-group-icon" size={18} aria-hidden="true"/><span>Finans ve Satış</span><ChevronDown size={13} aria-hidden="true"/></button>
+        <button
+          className={`nav-group-toggle ${!hrView && salesModules.some((m) => m.id === tab) ? "contains-active" : ""}`}
+          aria-expanded={salesExpanded}
+          onClick={() => setSalesExpanded(!salesExpanded)}
+        >
+          <Receipt className="nav-group-icon" size={18} aria-hidden="true" />
+          <span>Finans ve Satış</span>
+          <ChevronDown size={13} aria-hidden="true" />
+        </button>
         {salesExpanded && salesModules.map(renderModule)}
-        <button className={`nav-group-toggle ${tab==='finance'&&!hrView?'contains-active':''}`} aria-expanded={internalExpanded} onClick={()=>setInternalExpanded(!internalExpanded)}><Coins className="nav-group-icon" size={18} aria-hidden="true"/><span>Kurum İçi Finans</span><ChevronDown size={13} aria-hidden="true"/></button>
-        {internalExpanded && internalFinanceNavigation.map(n=><button key={n.view} className="cloud-nav-button" aria-current={tab==='finance'&&!hrView&&financeEntry?.view===n.view?'page':undefined} onClick={()=>openFinance({view:n.view})}><n.icon size={19}/>{n.label}</button>)}
-        <button className={`nav-group-toggle ${hrView?'contains-active':''}`} aria-expanded={hrExpanded} onClick={()=>setHrExpanded(!hrExpanded)}><Users className="nav-group-icon" size={18} aria-hidden="true"/><span>Personel Yönetimi</span><ChevronDown size={13} aria-hidden="true"/></button>
-        {hrExpanded && hrNavigation.map(n=><button key={n.id} className="cloud-nav-button" aria-current={hrView===n.id?'page':undefined} onClick={()=>{if((supplierDirty||purchaseDirty||inventoryDirty)&&!window.confirm('Kaydedilmemiş taslak silinsin mi?'))return;if(job){setError('Açık taslağı kaydedin veya kapatın.');return;}setCustomerOpen(false);setHrView(n.id);writeNavigationLocation(`hr:${n.id}`);}}><n.icon size={19}/>{n.name}</button>)}
-        <button className={`nav-group-toggle ${!hrView&&operationModules.some(m=>m.id===tab)?'contains-active':''}`} aria-expanded={operationsExpanded} onClick={()=>setOperationsExpanded(!operationsExpanded)}><Factory className="nav-group-icon" size={18} aria-hidden="true"/><span>Üretim ve Operasyon</span><ChevronDown size={13} aria-hidden="true"/></button>
+        <button
+          className={`nav-group-toggle ${tab === "finance" && !hrView ? "contains-active" : ""}`}
+          aria-expanded={internalExpanded}
+          onClick={() => setInternalExpanded(!internalExpanded)}
+        >
+          <Coins className="nav-group-icon" size={18} aria-hidden="true" />
+          <span>Kurum İçi Finans</span>
+          <ChevronDown size={13} aria-hidden="true" />
+        </button>
+        {internalExpanded &&
+          internalFinanceNavigation.map((n) => (
+            <button
+              key={n.view}
+              className="cloud-nav-button"
+              aria-current={
+                tab === "finance" && !hrView && financeEntry?.view === n.view
+                  ? "page"
+                  : undefined
+              }
+              onClick={() => openFinance({ view: n.view })}
+            >
+              <n.icon size={19} />
+              {n.label}
+            </button>
+          ))}
+        <button
+          className={`nav-group-toggle ${hrView ? "contains-active" : ""}`}
+          aria-expanded={hrExpanded}
+          onClick={() => setHrExpanded(!hrExpanded)}
+        >
+          <Users className="nav-group-icon" size={18} aria-hidden="true" />
+          <span>Personel Yönetimi</span>
+          <ChevronDown size={13} aria-hidden="true" />
+        </button>
+        {hrExpanded &&
+          hrNavigation.map((n) => (
+            <button
+              key={n.id}
+              className="cloud-nav-button"
+              aria-current={hrView === n.id ? "page" : undefined}
+              onClick={() => {
+                if (
+                  (supplierDirty || purchaseDirty || inventoryDirty) &&
+                  !window.confirm("Kaydedilmemiş taslak silinsin mi?")
+                )
+                  return;
+                if (job) {
+                  setError("Açık taslağı kaydedin veya kapatın.");
+                  return;
+                }
+                setCustomerOpen(false);
+                setHrView(n.id);
+                writeNavigationLocation(`hr:${n.id}`);
+              }}
+            >
+              <n.icon size={19} />
+              {n.name}
+            </button>
+          ))}
+        <button
+          className={`nav-group-toggle ${!hrView && operationModules.some((m) => m.id === tab) ? "contains-active" : ""}`}
+          aria-expanded={operationsExpanded}
+          onClick={() => setOperationsExpanded(!operationsExpanded)}
+        >
+          <Factory className="nav-group-icon" size={18} aria-hidden="true" />
+          <span>Üretim ve Operasyon</span>
+          <ChevronDown size={13} aria-hidden="true" />
+        </button>
         {operationsExpanded && operationModules.map(renderModule)}
-        <button className={`nav-group-toggle ${!hrView&&tab==='imports'?'contains-active':''}`} aria-expanded={managementExpanded} onClick={()=>setManagementExpanded(!managementExpanded)}><ShieldCheck className="nav-group-icon" size={18} aria-hidden="true"/><span>Yönetim</span><ChevronDown size={13} aria-hidden="true"/></button>
-        {managementExpanded && <>
-        {modules.filter(m=>m.id==='imports').map(renderModule)}
-        <Link href="/admin/users">
-          <ShieldCheck size={20} />
-          Kullanıcı yönetimi
-        </Link>
-        <Link href="/account/security">Hesap güvenliği</Link>
-        <Link href="/settings/appearance" prefetch={false}>Ayarlar · Görünüm</Link>
-        <Link href="/">Demo alanı</Link>
-        </>}
+        <button
+          className={`nav-group-toggle ${!hrView && tab === "imports" ? "contains-active" : ""}`}
+          aria-expanded={managementExpanded}
+          onClick={() => setManagementExpanded(!managementExpanded)}
+        >
+          <ShieldCheck
+            className="nav-group-icon"
+            size={18}
+            aria-hidden="true"
+          />
+          <span>Yönetim</span>
+          <ChevronDown size={13} aria-hidden="true" />
+        </button>
+        {managementExpanded && (
+          <>
+            {modules.filter((m) => m.id === "imports").map(renderModule)}
+            <Link href="/admin/users">
+              <ShieldCheck size={20} />
+              Kullanıcı yönetimi
+            </Link>
+            <Link href="/account/security">Hesap güvenliği</Link>
+            <Link href="/settings/appearance" prefetch={false}>
+              Ayarlar · Görünüm
+            </Link>
+            <Link href="/">Demo alanı</Link>
+          </>
+        )}
         <div className="cloud-sidebar-foot cloud-business-foot">
           <Cloud size={16} /> Neon PostgreSQL
           <SignOut />
@@ -1021,7 +1313,13 @@ function LoadedCloudDesk({peopleEnabled}:{peopleEnabled:boolean}) {
           <span>
             <Cloud size={16} /> Gerçek bulut kayıtları · Demo verilerinden ayrı
           </span>
-          {can("exchange.view") && <RatePanel rate={rate} onChange={setRate} enabled={selectedRate === "tcmb"} />}
+          {can("exchange.view") && (
+            <RatePanel
+              rate={rate}
+              onChange={setRate}
+              enabled={selectedRate === "tcmb"}
+            />
+          )}
           <AppearanceMenu />
           <Button variant="outline" size="sm" disabled={busy} onClick={reload}>
             <RefreshCw size={15} />
@@ -1031,7 +1329,13 @@ function LoadedCloudDesk({peopleEnabled}:{peopleEnabled:boolean}) {
         <div className="cloud-heading">
           <div>
             <span className="eyebrow">PUSULA / İŞLETME</span>
-            <h1>{hrView ? 'Personel Yönetimi' : tab==='finance'?'Kurum İçi Finans':modules.find((m) => m.id === tab)?.name}</h1>
+            <h1>
+              {hrView
+                ? "Personel Yönetimi"
+                : tab === "finance"
+                  ? "Kurum İçi Finans"
+                  : modules.find((m) => m.id === tab)?.name}
+            </h1>
             <p>
               İşletme kayıtlarınızı güvenli ve yetkili çalışma alanında yönetin.
             </p>
@@ -1080,7 +1384,11 @@ function LoadedCloudDesk({peopleEnabled}:{peopleEnabled:boolean}) {
               >
                 <option value="">Şirket geneli</option>
                 {metadata.activities
-                  .filter((a) => activityCompany === company && a.legalEntityId === company)
+                  .filter(
+                    (a) =>
+                      activityCompany === company &&
+                      a.legalEntityId === company,
+                  )
                   .map((a) => (
                     <option value={a.id} key={a.id}>
                       {a.name}
@@ -1115,9 +1423,31 @@ function LoadedCloudDesk({peopleEnabled}:{peopleEnabled:boolean}) {
           </p>
         )}
         {!ready ? (
-          <div className="cloud-empty">{metadataReady && !company ? "Erişilebilir firma bulunamadı." : "Bulut kayıtları yükleniyor…"}</div>
+          <div className="cloud-empty">
+            {metadataReady && !company
+              ? "Erişilebilir firma bulunamadı."
+              : "Bulut kayıtları yükleniyor…"}
+          </div>
         ) : hrView ? (
-          peopleEnabled ? <PeoplePanel key={`${company}:${activity}:${hrView}`} company={company} activity={activity} view={hrView} onNavigate={view=>{setHrView(view);writeNavigationLocation(`hr:${view}`);}} /> : <HrWorkspace key={hrView} demo={false} view={hrView} onNavigate={setHrView} />
+          peopleEnabled ? (
+            <PeoplePanel
+              key={`${company}:${activity}:${hrView}`}
+              company={company}
+              activity={activity}
+              view={hrView}
+              onNavigate={(view) => {
+                setHrView(view);
+                writeNavigationLocation(`hr:${view}`);
+              }}
+            />
+          ) : (
+            <HrWorkspace
+              key={hrView}
+              demo={false}
+              view={hrView}
+              onNavigate={setHrView}
+            />
+          )
         ) : (
           <>
             <div className="cloud-kpis">
@@ -1161,48 +1491,156 @@ function LoadedCloudDesk({peopleEnabled}:{peopleEnabled:boolean}) {
             <section className="cloud-panel">
               <div className="cloud-toolbar">
                 <h2>{modules.find((m) => m.id === tab)?.name}</h2>
-                {can(`${tab}.create`) && tab !== "imports" && tab !== "suppliers" && tab !== "purchases" && tab !== "receipts" && (
-                  <Button
-                    disabled={busy}
-                    onClick={() => {
-                      if (tab === "customers") {
-                        setEditingCustomer(undefined);
-                        setCustomerOpen(true);
-                      } else if (tab === "quotes" || tab === "sales") {
-                        setJob(true);
-                        setJobKey(createId());
-                        void refreshRate();
-                      } else setEditor({ kind: tab });
-                    }}
-                  >
-                    <Plus size={16} />
-                    Yeni{" "}
-                    {tab === "customers"
-                      ? "müşteri"
-                      : tab === "quotes"
-                        ? "teklif"
-                        : tab === "sales"
-                          ? "satış"
-                          : "kayıt"}
-                  </Button>
-                )}
+                {can(`${tab}.create`) &&
+                  tab !== "imports" &&
+                  tab !== "suppliers" &&
+                  tab !== "purchases" &&
+                  tab !== "receipts" && (
+                    <Button
+                      disabled={busy}
+                      onClick={() => {
+                        if (tab === "customers") {
+                          setEditingCustomer(undefined);
+                          setCustomerOpen(true);
+                        } else if (tab === "quotes" || tab === "sales") {
+                          setJob(true);
+                          setJobKey(createId());
+                          void refreshRate();
+                        } else setEditor({ kind: tab });
+                      }}
+                    >
+                      <Plus size={16} />
+                      Yeni{" "}
+                      {tab === "customers"
+                        ? "müşteri"
+                        : tab === "quotes"
+                          ? "teklif"
+                          : tab === "sales"
+                            ? "satış"
+                            : "kayıt"}
+                    </Button>
+                  )}
               </div>
-              {!(tab === "finance" ? can("finance.accounts") : can(`${tab}.view`)) && (
+              {!(tab === "finance"
+                ? can("finance.accounts")
+                : can(`${tab}.view`)) && (
                 <div className="cloud-empty">
                   Bu modülü görüntüleme yetkiniz yok.
                 </div>
               )}
-              {tab === "finance" && peopleEnabled && ["planning","invoices"].includes(financeEntry?.view??"") ? <PeoplePanel key={`${company}:${activity}:${financeEntry?.view}`} company={company} activity={activity} mode={financeEntry?.view==="invoices"?"invoices":"categories"}/> : tab === "finance" && can("finance.accounts") && <FinanceDesk key={`${company}:${activity}:${financeEntryRevision}`} company={company} activity={activity} actions={data.actions} customers={data.customers} entry={financeEntry} onPersonnel={()=>setHrView("overview")} />}
-              {tab === "sales" && salePending && <div role="status"><p>Bekleyen satış referansı: {salePending}. Yeni satış göndermeden sonucu kontrol edin.</p>
-                <Button disabled={busy} onClick={() => void run(async () => { const result = await saleOutcome(scope, salePending); if (result.state === "SUCCEEDED" || result.state === "CANCELLED") { sessionStorage.removeItem(salePendingKey(scope)); setSalePending(""); resetJob(); refreshLists("sales"); setNotice(result.state === "SUCCEEDED" ? "Satış kaydedilmiş; ikinci kayıt gönderilmedi." : "Satış taslağı kapatılmış."); } else setNotice("Satış kesinleşmemiş. Yeniden sorgulayın veya güvenle kapatın."); })}>Satış sonucunu sorgula</Button>
-                <Button disabled={busy} onClick={() => void run(async () => { await saleOutcome(scope, salePending, true); sessionStorage.removeItem(salePendingKey(scope)); setSalePending(""); resetJob(); setNotice("Kesinleşmemiş satış güvenle kapatıldı. Yeni taslak açabilirsiniz."); })}>Kesinleşmemiş satışı kapat</Button>
-              </div>}
-              {tab === "suppliers" && can("suppliers.view") && (
-                <SupplierDesk key={`${company}:${activity}`} company={company} activity={activity} actions={data.actions} materials={data.materials} onDirtyChange={setSupplierDirty} onPay={id => openFinance({ view: "pay", compose: true, partyId: id })} />
+              {tab === "finance" &&
+              peopleEnabled &&
+              ["planning", "invoices"].includes(financeEntry?.view ?? "") ? (
+                <PeoplePanel
+                  key={`${company}:${activity}:${financeEntry?.view}`}
+                  company={company}
+                  activity={activity}
+                  mode={
+                    financeEntry?.view === "invoices"
+                      ? "invoices"
+                      : "categories"
+                  }
+                />
+              ) : (
+                tab === "finance" &&
+                can("finance.accounts") && (
+                  <FinanceDesk
+                    key={`${company}:${activity}:${financeEntryRevision}`}
+                    principal={principal}
+                    company={company}
+                    activity={activity}
+                    actions={data.actions}
+                    customers={data.customers}
+                    entry={financeEntry}
+                    onPersonnel={() => setHrView("overview")}
+                  />
+                )
               )}
-              {tab === "receipts" && (can("receipts.view") || can("stock.view")) && (<InventoryDesk key={`${company}:${activity}`} company={company} activity={activity} actions={data.actions} onDirtyChange={setInventoryDirty}/>)}
+              {tab === "sales" && salePending && (
+                <div role="status">
+                  <p>
+                    Bekleyen satış referansı: {salePending}. Yeni satış
+                    göndermeden sonucu kontrol edin.
+                  </p>
+                  <Button
+                    disabled={busy}
+                    onClick={() =>
+                      void run(async () => {
+                        const result = await saleOutcome(scope, salePending);
+                        if (
+                          result.state === "SUCCEEDED" ||
+                          result.state === "CANCELLED"
+                        ) {
+                          sessionStorage.removeItem(salePendingKey(scope));
+                          setSalePending("");
+                          resetJob();
+                          refreshLists("sales");
+                          setNotice(
+                            result.state === "SUCCEEDED"
+                              ? "Satış kaydedilmiş; ikinci kayıt gönderilmedi."
+                              : "Satış taslağı kapatılmış.",
+                          );
+                        } else
+                          setNotice(
+                            "Satış kesinleşmemiş. Yeniden sorgulayın veya güvenle kapatın.",
+                          );
+                      })
+                    }
+                  >
+                    Satış sonucunu sorgula
+                  </Button>
+                  <Button
+                    disabled={busy}
+                    onClick={() =>
+                      void run(async () => {
+                        await saleOutcome(scope, salePending, true);
+                        sessionStorage.removeItem(salePendingKey(scope));
+                        setSalePending("");
+                        resetJob();
+                        setNotice(
+                          "Kesinleşmemiş satış güvenle kapatıldı. Yeni taslak açabilirsiniz.",
+                        );
+                      })
+                    }
+                  >
+                    Kesinleşmemiş satışı kapat
+                  </Button>
+                </div>
+              )}
+              {tab === "suppliers" && can("suppliers.view") && (
+                <SupplierDesk
+                  key={`${company}:${activity}`}
+                  company={company}
+                  activity={activity}
+                  actions={data.actions}
+                  materials={data.materials}
+                  onDirtyChange={setSupplierDirty}
+                  onPay={(id) =>
+                    openFinance({ view: "pay", compose: true, partyId: id })
+                  }
+                  onFinance={(id) =>
+                    openFinance({ view: "payables", partyId: id })
+                  }
+                />
+              )}
+              {tab === "receipts" &&
+                (can("receipts.view") || can("stock.view")) && (
+                  <InventoryDesk
+                    key={`${company}:${activity}`}
+                    company={company}
+                    activity={activity}
+                    actions={data.actions}
+                    onDirtyChange={setInventoryDirty}
+                  />
+                )}
               {tab === "purchases" && can("purchases.view") && (
-                <PurchaseDesk key={`${company}:${activity}`} company={company} activity={activity} actions={data.actions} onDirtyChange={setPurchaseDirty} />
+                <PurchaseDesk
+                  key={`${company}:${activity}`}
+                  company={company}
+                  activity={activity}
+                  actions={data.actions}
+                  onDirtyChange={setPurchaseDirty}
+                />
               )}
               {tab === "customers" && can("customers.view") && (
                 <>
@@ -1501,7 +1939,17 @@ function LoadedCloudDesk({peopleEnabled}:{peopleEnabled:boolean}) {
                                 >
                                   Detay
                                 </Button>
-                                <DocumentActions source={{cloud:{kind:tab==='quotes'?'quotes':'sales',id:d.id,company,activity}}}/>
+                                <DocumentActions
+                                  source={{
+                                    cloud: {
+                                      kind:
+                                        tab === "quotes" ? "quotes" : "sales",
+                                      id: d.id,
+                                      company,
+                                      activity,
+                                    },
+                                  }}
+                                />
                                 {tab === "quotes" && can("quotes.create") && (
                                   <Button
                                     size="sm"
@@ -1686,7 +2134,25 @@ function LoadedCloudDesk({peopleEnabled}:{peopleEnabled:boolean}) {
         customer={editingCustomer}
         customers={data.customers}
         onSave={saveCustomer}
-        onCollect={editingCustomer && can("finance.accounts") && can("finance.collect") ? () => openFinance({ view: "collect", compose: true, partyId: editingCustomer.id }) : undefined}
+        onCollect={
+          editingCustomer && can("finance.accounts") && can("finance.collect")
+            ? () =>
+                openFinance({
+                  view: "collect",
+                  compose: true,
+                  partyId: editingCustomer.id,
+                })
+            : undefined
+        }
+        onFinance={
+          editingCustomer && can("finance.accounts") && can("reports.finance")
+            ? () =>
+                openFinance({
+                  view: "receivables",
+                  partyId: editingCustomer.id,
+                })
+            : undefined
+        }
       />
       <Dialog.Root
         open={!!editor}
@@ -2015,442 +2481,456 @@ function LoadedCloudDesk({peopleEnabled}:{peopleEnabled:boolean}) {
                 <X />
               </Button>
             </header>
-            {!ready ? <p role="status">Belge için gerekli kayıtlar yükleniyor…</p> : <div className="cloud-user-body">
-              <div className="cloud-field-grid">
-                <label>
-                  Müşteri
-                  <select
-                    value={customerId}
-                    onChange={(e) => switchCustomer(e.target.value)}
-                  >
-                    <option value="">Müşteri seçin</option>
-                    {data.customers
-                      .filter((c) => c.active)
-                      .map((c) => (
-                        <option key={c.id} value={c.id}>
-                          {c.name}
-                        </option>
-                      ))}
-                  </select>
-                </label>
-                <Button
-                  variant="outline"
-                  onClick={() => {
-                    setEditingCustomer(undefined);
-                    setCustomerOpen(true);
-                  }}
-                  disabled={!can("customers.create")}
-                >
-                  <Plus size={15} />
-                  Yeni müşteri
-                </Button>
-                <label>
-                  Başlık / Açıklama
-                  <input
-                    value={title}
-                    onChange={(e) => setTitle(e.target.value)}
-                  />
-                </label>
-              </div>
-              <div className="cloud-rate">
-                <label>
-                  Kullanılacak kur
-                  <select
-                    value={selectedRate}
-                    onChange={(e) => {
-                      setSelectedRate(e.target.value);
-                      rateGeneration.current++;
-                      setSnapshot(null);
-                      if (e.target.value === "tcmb") {
-                        setRate(null);
-                        setRateError("TCMB kontrol ediliyor.");
-                      } else {
-                        const r = manualRates.find(
-                          (r) => r.id === e.target.value,
-                        )!;
-                        setRate({
-                          source: "manual",
-                          value: Number(r.usdTry),
-                          publishedAt: r.publishedAt.slice(0, 10),
-                          fetchedAt: r.createdAt,
-                          reason: r.reason,
-                        });
-                        setRateError("");
-                      }
-                    }}
-                  >
-                    <option value="tcmb">TCMB son yayımlanan gösterge</option>
-                    {manualRates.map((r) => (
-                      <option key={r.id} value={r.id}>
-                        Yetkili manuel: {r.usdTry} TL · {r.reason}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <b>
-                  {rate?.source === "manual"
-                    ? "Yetkili manuel USD/TRY"
-                    : "TCMB USD döviz satış"}
-                </b>{" "}
-                {can("exchange.manual") && can("exchange.view") && (
+            {!ready ? (
+              <p role="status">Belge için gerekli kayıtlar yükleniyor…</p>
+            ) : (
+              <div className="cloud-user-body">
+                <div className="cloud-field-grid">
+                  <label>
+                    Müşteri
+                    <select
+                      value={customerId}
+                      onChange={(e) => switchCustomer(e.target.value)}
+                    >
+                      <option value="">Müşteri seçin</option>
+                      {data.customers
+                        .filter((c) => c.active)
+                        .map((c) => (
+                          <option key={c.id} value={c.id}>
+                            {c.name}
+                          </option>
+                        ))}
+                    </select>
+                  </label>
                   <Button
                     variant="outline"
-                    size="sm"
-                    onClick={() => setEditor({ kind: "rate" })}
-                  >
-                    Yetkili manuel kur ekle
-                  </Button>
-                )}
-                {rate
-                  ? `${rate.value} TL · Yayın ${rate.publishedAt} · Çekilme ${new Date(rate.fetchedAt).toLocaleString("tr")}`
-                  : "Kur bekleniyor"}
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => void refreshRate()}
-                >
-                  Kuru yenile
-                </Button>
-                <small>
-                  Son yayımlanan gösterge kurudur. Gerçek zamanlı piyasa kuru
-                  değildir.
-                </small>
-                {rateError && <p className="error">{rateError}</p>}
-              </div>
-              <div className="cloud-field-grid">
-                <label>
-                  Ürün
-                  <select
-                    value={productId}
-                    onChange={(e) => {
-                      setProductId(e.target.value);
-                      setSnapshot(null);
+                    onClick={() => {
+                      setEditingCustomer(undefined);
+                      setCustomerOpen(true);
                     }}
+                    disabled={!can("customers.create")}
                   >
-                    <option value="">Ürün seçin</option>
-                    {data.products
-                      .filter((p) => p.active)
-                      .map((p) => (
-                        <option key={p.id} value={p.id}>
-                          {p.name}
+                    <Plus size={15} />
+                    Yeni müşteri
+                  </Button>
+                  <label>
+                    Başlık / Açıklama
+                    <input
+                      value={title}
+                      onChange={(e) => setTitle(e.target.value)}
+                    />
+                  </label>
+                </div>
+                <div className="cloud-rate">
+                  <label>
+                    Kullanılacak kur
+                    <select
+                      value={selectedRate}
+                      onChange={(e) => {
+                        setSelectedRate(e.target.value);
+                        rateGeneration.current++;
+                        setSnapshot(null);
+                        if (e.target.value === "tcmb") {
+                          setRate(null);
+                          setRateError("TCMB kontrol ediliyor.");
+                        } else {
+                          const r = manualRates.find(
+                            (r) => r.id === e.target.value,
+                          )!;
+                          setRate({
+                            source: "manual",
+                            value: Number(r.usdTry),
+                            publishedAt: r.publishedAt.slice(0, 10),
+                            fetchedAt: r.createdAt,
+                            reason: r.reason,
+                          });
+                          setRateError("");
+                        }
+                      }}
+                    >
+                      <option value="tcmb">TCMB son yayımlanan gösterge</option>
+                      {manualRates.map((r) => (
+                        <option key={r.id} value={r.id}>
+                          Yetkili manuel: {r.usdTry} TL · {r.reason}
                         </option>
                       ))}
-                  </select>
-                </label>
-                <label>
-                  En (cm)
-                  <NumericInput
-                    min={0.01}
-                    value={width}
-                    onChange={(e) => {
-                      setWidth(numericValue(e.target.value));
-                      setSnapshot(null);
-                    }}
-                  />
-                </label>
-                <label>
-                  Boy (cm)
-                  <NumericInput
-                    min={0.01}
-                    value={height}
-                    onChange={(e) => {
-                      setHeight(numericValue(e.target.value));
-                      setSnapshot(null);
-                    }}
-                  />
-                </label>
-                <label>
-                  Adet
-                  <NumericInput
-                    min={0.01}
-                    value={quantity}
-                    onChange={(e) => {
-                      setQuantity(numericValue(e.target.value));
-                      setSnapshot(null);
-                    }}
-                  />
-                </label>
-              </div>
-              {data.products.find((p) => p.id === productId)?.kind ===
-                "service" &&
-                can("materials.costView") && (
-                  <label>
-                    <input
-                      type="checkbox"
-                      checked={zeroCostConfirmed}
-                      onChange={(e) => setZeroCostConfirmed(e.target.checked)}
-                    />
-                    Bu hizmetin malzeme ve gider maliyeti olmadığını onaylıyorum
+                    </select>
                   </label>
-                )}
-              {productId && can("materials.costView") && (
-                <CostCalculator
-                  key={`${productId}:${width}:${height}:${quantity}:${rate?.fetchedAt}`}
-                  catalogReadOnly
-                  catalog={catalog}
-                  onCatalogChange={() => {}}
-                  rate={rate}
-                  onApply={setSnapshot}
-                  width={width}
-                  height={height}
-                  quantity={quantity}
-                />
-              )}
-              {!can("materials.costView") && (
-                <div className="cloud-preview">
-                  <p>
-                    Maliyetler gizlidir. Satış fiyatını elle girin; tüketim
-                    maliyeti sunucuda hesaplanır.
-                  </p>
-                  <div className="cloud-field-grid">
-                    <label>
-                      Malzeme
-                      <select
-                        value={manualMaterial}
-                        onChange={(e) => {
-                          setManualMaterial(e.target.value);
-                          setManualVariant("");
-                        }}
-                      >
-                        <option value="">Malzeme seçin</option>
-                        {data.materials
-                          .filter((m) => m.active)
-                          .map((m) => (
-                            <option key={m.id} value={m.id}>
-                              {m.name}
-                            </option>
-                          ))}
-                      </select>
-                    </label>
-                    <label>
-                      Varyant
-                      <select
-                        value={manualVariant}
-                        onChange={(e) => setManualVariant(e.target.value)}
-                      >
-                        <option value="">Varyant seçin</option>
-                        {data.materials
-                          .find((m) => m.id === manualMaterial)
-                          ?.variants.filter((v) => v.active && v.inStock)
-                          .map((v) => (
-                            <option key={v.id} value={v.id}>
-                              {v.name} · {v.widthCm} cm
-                            </option>
-                          ))}
-                      </select>
-                    </label>
-                    <label>
-                      Manuel net satış (USD, kalem toplamı)
-                      <NumericInput
-                        min={0.01}
-                        value={manualPrice}
-                        onChange={(e) => setManualPrice(e.target.value)}
-                      />
-                    </label>
-                  </div>
-                  {data.products.find((p) => p.id === productId)?.kind ===
-                    "service" && (
+                  <b>
+                    {rate?.source === "manual"
+                      ? "Yetkili manuel USD/TRY"
+                      : "TCMB USD döviz satış"}
+                  </b>{" "}
+                  {can("exchange.manual") && can("exchange.view") && (
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setEditor({ kind: "rate" })}
+                    >
+                      Yetkili manuel kur ekle
+                    </Button>
+                  )}
+                  {rate
+                    ? `${rate.value} TL · Yayın ${rate.publishedAt} · Çekilme ${new Date(rate.fetchedAt).toLocaleString("tr")}`
+                    : "Kur bekleniyor"}
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => void refreshRate()}
+                  >
+                    Kuru yenile
+                  </Button>
+                  <small>
+                    Son yayımlanan gösterge kurudur. Gerçek zamanlı piyasa kuru
+                    değildir.
+                  </small>
+                  {rateError && <p className="error">{rateError}</p>}
+                </div>
+                <div className="cloud-field-grid">
+                  <label>
+                    Ürün
+                    <select
+                      value={productId}
+                      onChange={(e) => {
+                        setProductId(e.target.value);
+                        setSnapshot(null);
+                      }}
+                    >
+                      <option value="">Ürün seçin</option>
+                      {data.products
+                        .filter((p) => p.active)
+                        .map((p) => (
+                          <option key={p.id} value={p.id}>
+                            {p.name}
+                          </option>
+                        ))}
+                    </select>
+                  </label>
+                  <label>
+                    En (cm)
+                    <NumericInput
+                      min={0.01}
+                      value={width}
+                      onChange={(e) => {
+                        setWidth(numericValue(e.target.value));
+                        setSnapshot(null);
+                      }}
+                    />
+                  </label>
+                  <label>
+                    Boy (cm)
+                    <NumericInput
+                      min={0.01}
+                      value={height}
+                      onChange={(e) => {
+                        setHeight(numericValue(e.target.value));
+                        setSnapshot(null);
+                      }}
+                    />
+                  </label>
+                  <label>
+                    Adet
+                    <NumericInput
+                      min={0.01}
+                      value={quantity}
+                      onChange={(e) => {
+                        setQuantity(numericValue(e.target.value));
+                        setSnapshot(null);
+                      }}
+                    />
+                  </label>
+                </div>
+                {data.products.find((p) => p.id === productId)?.kind ===
+                  "service" &&
+                  can("materials.costView") && (
                     <label>
                       <input
                         type="checkbox"
                         checked={zeroCostConfirmed}
                         onChange={(e) => setZeroCostConfirmed(e.target.checked)}
                       />
-                      Bu hizmette malzeme ve gider maliyeti bulunmadığını
+                      Bu hizmetin malzeme ve gider maliyeti olmadığını
                       onaylıyorum
                     </label>
                   )}
-                  <Button
-                    disabled={
-                      !productId ||
-                      !Number(manualPrice) ||
-                      (!manualVariant && !zeroCostConfirmed)
-                    }
-                    onClick={() => {
-                      const m = data.materials.find(
-                          (m) => m.id === manualMaterial,
-                        ),
-                        materials =
-                          m && manualVariant
-                            ? [
-                                {
-                                  id: createId(),
-                                  materialId: m.id,
-                                  variantId: manualVariant,
-                                  widthCm: width,
-                                  heightCm: height,
-                                  quantity,
-                                  left: m.margins.left,
-                                  right: m.margins.right,
-                                  top: m.margins.top,
-                                  bottom: m.margins.bottom,
-                                  reusableM2: 0,
-                                },
-                              ]
-                            : [];
-                      setJobLines([
-                        ...jobLines,
-                        {
-                          productId,
-                          description:
-                            data.products.find((p) => p.id === productId)
-                              ?.name ?? "",
-                          quantity,
-                          widthCm: width,
-                          heightCm: height,
-                          discount: 0,
-                          vat: 20,
-                          zeroCostConfirmed,
-                          costing: {
-                            materials,
-                            expenses: [],
-                            method: "margin",
-                            targetPercent: 0,
-                            manualNetUsd: Number(manualPrice),
-                            vat: 20,
-                          },
-                        },
-                      ]);
-                      setManualPrice("");
-                      setManualMaterial("");
-                      setManualVariant("");
-                      setProductId("");
-                      setZeroCostConfirmed(false);
-                    }}
-                  >
-                    Manuel fiyatlı kalemi ekle
-                  </Button>
-                </div>
-              )}
-              {snapshot && (
-                <div className="cloud-preview">
-                  Malzeme ve gider maliyeti: <b>{snapshot.totalCostUsd} USD</b>{" "}
-                  · Seçilen fiyat <b>{snapshot.chosenNetUsd} USD</b>
-                  <Button onClick={addJobLine}>Kalemi ekle</Button>
-                </div>
-              )}
-              <h3>Belge kalemleri ({jobLines.length})</h3>
-              {jobLines.map((l, i) => (
-                <div className="label-row" key={i}>
-                  <b>{l.description}</b>
-                  <span>
-                    {l.widthCm} × {l.heightCm} cm · {l.quantity} adet
-                  </span>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    onClick={() =>
-                      setJobLines(jobLines.filter((_, n) => n !== i))
-                    }
-                  >
-                    Kaldır
-                  </Button>
-                </div>
-              ))}
-              {tab === "sales" && (
-                <div>
-                  <p className="cloud-note">
-                    Tahsilat kaydı oluşturulmaz. Ödeme planları ayrı veri
-                    modelinde saklanır.
-                  </p>
-                  <label>
-                    Satış vadesi
-                    <input
-                      type="date"
-                      value={dueDate}
-                      onChange={(e) => setDueDate(e.target.value)}
-                    />
-                  </label>
-                  {plans.map((p, i) => (
-                    <div className="cloud-field-grid" key={i}>
+                {productId && can("materials.costView") && (
+                  <CostCalculator
+                    key={`${productId}:${width}:${height}:${quantity}:${rate?.fetchedAt}`}
+                    catalogReadOnly
+                    catalog={catalog}
+                    onCatalogChange={() => {}}
+                    rate={rate}
+                    onApply={setSnapshot}
+                    width={width}
+                    height={height}
+                    quantity={quantity}
+                  />
+                )}
+                {!can("materials.costView") && (
+                  <div className="cloud-preview">
+                    <p>
+                      Maliyetler gizlidir. Satış fiyatını elle girin; tüketim
+                      maliyeti sunucuda hesaplanır.
+                    </p>
+                    <div className="cloud-field-grid">
                       <label>
-                        Plan tarihi
-                        <input
-                          type="date"
-                          value={p.dueDate}
-                          onChange={(e) =>
-                            setPlans(
-                              plans.map((r, n) =>
-                                n === i ? { ...r, dueDate: e.target.value } : r,
-                              ),
-                            )
-                          }
-                        />
-                      </label>
-                      <label>
-                        Yöntem
+                        Malzeme
                         <select
-                          value={p.method}
-                          onChange={(e) =>
-                            setPlans(
-                              plans.map((r, n) =>
-                                n === i ? { ...r, method: e.target.value } : r,
-                              ),
-                            )
-                          }
+                          value={manualMaterial}
+                          onChange={(e) => {
+                            setManualMaterial(e.target.value);
+                            setManualVariant("");
+                          }}
                         >
-                          {[
-                            "Nakit",
-                            "Havale/EFT",
-                            "Kredi kartı",
-                            "Mail order",
-                            "Çek",
-                            "Senet",
-                          ].map((m) => (
-                            <option key={m}>{m}</option>
-                          ))}
+                          <option value="">Malzeme seçin</option>
+                          {data.materials
+                            .filter((m) => m.active)
+                            .map((m) => (
+                              <option key={m.id} value={m.id}>
+                                {m.name}
+                              </option>
+                            ))}
                         </select>
                       </label>
                       <label>
-                        Plan tutarı (TL)
+                        Varyant
+                        <select
+                          value={manualVariant}
+                          onChange={(e) => setManualVariant(e.target.value)}
+                        >
+                          <option value="">Varyant seçin</option>
+                          {data.materials
+                            .find((m) => m.id === manualMaterial)
+                            ?.variants.filter((v) => v.active && v.inStock)
+                            .map((v) => (
+                              <option key={v.id} value={v.id}>
+                                {v.name} · {v.widthCm} cm
+                              </option>
+                            ))}
+                        </select>
+                      </label>
+                      <label>
+                        Manuel net satış (USD, kalem toplamı)
                         <NumericInput
                           min={0.01}
-                          value={p.amount}
-                          onChange={(e) =>
-                            setPlans(
-                              plans.map((r, n) =>
-                                n === i ? { ...r, amount: e.target.value } : r,
-                              ),
-                            )
-                          }
+                          value={manualPrice}
+                          onChange={(e) => setManualPrice(e.target.value)}
                         />
                       </label>
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        onClick={() =>
-                          setPlans(plans.filter((_, n) => n !== i))
-                        }
-                      >
-                        Planı kaldır
-                      </Button>
                     </div>
-                  ))}
-                  <Button
-                    variant="outline"
-                    onClick={() =>
-                      setPlans([
-                        ...plans,
-                        { dueDate, method: "Havale/EFT", amount: "" },
-                      ])
-                    }
-                  >
-                    Ödeme planı ekle
-                  </Button>
-                </div>
-              )}
-              {error && (
-                <p role="alert" className="error">
-                  {error}
-                </p>
-              )}
-              <Button
-                disabled={busy || !jobLines.length || !customerId || !rate}
-                onClick={() => void saveDocument()}
-              >
-                {busy ? "Sunucuda doğrulanıyor…" : "Belgeyi Neon'a kaydet"}
-              </Button>
-            </div>}
+                    {data.products.find((p) => p.id === productId)?.kind ===
+                      "service" && (
+                      <label>
+                        <input
+                          type="checkbox"
+                          checked={zeroCostConfirmed}
+                          onChange={(e) =>
+                            setZeroCostConfirmed(e.target.checked)
+                          }
+                        />
+                        Bu hizmette malzeme ve gider maliyeti bulunmadığını
+                        onaylıyorum
+                      </label>
+                    )}
+                    <Button
+                      disabled={
+                        !productId ||
+                        !Number(manualPrice) ||
+                        (!manualVariant && !zeroCostConfirmed)
+                      }
+                      onClick={() => {
+                        const m = data.materials.find(
+                            (m) => m.id === manualMaterial,
+                          ),
+                          materials =
+                            m && manualVariant
+                              ? [
+                                  {
+                                    id: createId(),
+                                    materialId: m.id,
+                                    variantId: manualVariant,
+                                    widthCm: width,
+                                    heightCm: height,
+                                    quantity,
+                                    left: m.margins.left,
+                                    right: m.margins.right,
+                                    top: m.margins.top,
+                                    bottom: m.margins.bottom,
+                                    reusableM2: 0,
+                                  },
+                                ]
+                              : [];
+                        setJobLines([
+                          ...jobLines,
+                          {
+                            productId,
+                            description:
+                              data.products.find((p) => p.id === productId)
+                                ?.name ?? "",
+                            quantity,
+                            widthCm: width,
+                            heightCm: height,
+                            discount: 0,
+                            vat: 20,
+                            zeroCostConfirmed,
+                            costing: {
+                              materials,
+                              expenses: [],
+                              method: "margin",
+                              targetPercent: 0,
+                              manualNetUsd: Number(manualPrice),
+                              vat: 20,
+                            },
+                          },
+                        ]);
+                        setManualPrice("");
+                        setManualMaterial("");
+                        setManualVariant("");
+                        setProductId("");
+                        setZeroCostConfirmed(false);
+                      }}
+                    >
+                      Manuel fiyatlı kalemi ekle
+                    </Button>
+                  </div>
+                )}
+                {snapshot && (
+                  <div className="cloud-preview">
+                    Malzeme ve gider maliyeti:{" "}
+                    <b>{snapshot.totalCostUsd} USD</b> · Seçilen fiyat{" "}
+                    <b>{snapshot.chosenNetUsd} USD</b>
+                    <Button onClick={addJobLine}>Kalemi ekle</Button>
+                  </div>
+                )}
+                <h3>Belge kalemleri ({jobLines.length})</h3>
+                {jobLines.map((l, i) => (
+                  <div className="label-row" key={i}>
+                    <b>{l.description}</b>
+                    <span>
+                      {l.widthCm} × {l.heightCm} cm · {l.quantity} adet
+                    </span>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() =>
+                        setJobLines(jobLines.filter((_, n) => n !== i))
+                      }
+                    >
+                      Kaldır
+                    </Button>
+                  </div>
+                ))}
+                {tab === "sales" && (
+                  <div>
+                    <p className="cloud-note">
+                      Tahsilat kaydı oluşturulmaz. Ödeme planları ayrı veri
+                      modelinde saklanır.
+                    </p>
+                    <label>
+                      Satış vadesi
+                      <input
+                        type="date"
+                        value={dueDate}
+                        onChange={(e) => setDueDate(e.target.value)}
+                      />
+                    </label>
+                    {plans.map((p, i) => (
+                      <div className="cloud-field-grid" key={i}>
+                        <label>
+                          Plan tarihi
+                          <input
+                            type="date"
+                            value={p.dueDate}
+                            onChange={(e) =>
+                              setPlans(
+                                plans.map((r, n) =>
+                                  n === i
+                                    ? { ...r, dueDate: e.target.value }
+                                    : r,
+                                ),
+                              )
+                            }
+                          />
+                        </label>
+                        <label>
+                          Yöntem
+                          <select
+                            value={p.method}
+                            onChange={(e) =>
+                              setPlans(
+                                plans.map((r, n) =>
+                                  n === i
+                                    ? { ...r, method: e.target.value }
+                                    : r,
+                                ),
+                              )
+                            }
+                          >
+                            {[
+                              "Nakit",
+                              "Havale/EFT",
+                              "Kredi kartı",
+                              "Mail order",
+                              "Çek",
+                              "Senet",
+                            ].map((m) => (
+                              <option key={m}>{m}</option>
+                            ))}
+                          </select>
+                        </label>
+                        <label>
+                          Plan tutarı (TL)
+                          <NumericInput
+                            min={0.01}
+                            value={p.amount}
+                            onChange={(e) =>
+                              setPlans(
+                                plans.map((r, n) =>
+                                  n === i
+                                    ? { ...r, amount: e.target.value }
+                                    : r,
+                                ),
+                              )
+                            }
+                          />
+                        </label>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() =>
+                            setPlans(plans.filter((_, n) => n !== i))
+                          }
+                        >
+                          Planı kaldır
+                        </Button>
+                      </div>
+                    ))}
+                    <Button
+                      variant="outline"
+                      onClick={() =>
+                        setPlans([
+                          ...plans,
+                          { dueDate, method: "Havale/EFT", amount: "" },
+                        ])
+                      }
+                    >
+                      Ödeme planı ekle
+                    </Button>
+                  </div>
+                )}
+                {error && (
+                  <p role="alert" className="error">
+                    {error}
+                  </p>
+                )}
+                <Button
+                  disabled={busy || !jobLines.length || !customerId || !rate}
+                  onClick={() => void saveDocument()}
+                >
+                  {busy ? "Sunucuda doğrulanıyor…" : "Belgeyi Neon'a kaydet"}
+                </Button>
+              </div>
+            )}
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>

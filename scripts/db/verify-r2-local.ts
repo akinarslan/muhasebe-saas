@@ -18,7 +18,8 @@ import { verifyDb02 } from "./verify-db02";
 import { verifyPeopleApp } from "./verify-people-app";
 import { verifyHrLedger } from "./verify-hr-ledger";
 const finance02 = process.argv.includes("--finance02");
-const hrLedger02 = process.argv.includes("--hr-ledger02");
+const finance02A = process.argv.includes("--finance02-a");
+const hrLedger02 = process.argv.includes("--hr-ledger02") || finance02A;
 const hrLedger = process.argv.includes("--hr-ledger") || hrLedger02;
 const db02 = process.argv.includes("--db02") || hrLedger;
 
@@ -683,6 +684,15 @@ async function runScenario(scenario: string, start: 15 | 16 | 17 | 18) {
           try{result.checks.push(...await verifyHrLedger(admin,target,ids,false));}finally{delete process.env.PUSULA_HR_LEDGER02_FIXTURE;}
           const history20=await realR2History(admin);assert.equal(history20.length,20);await setupLocalR2(target,20);assert.deepEqual(await realR2History(admin),history20);result.checks.push("20-real-prisma-history-idempotent");
           result.history=history20.map(row=>({name:row.migration_name,checksum:row.checksum}));
+          if(finance02A) {
+            const {verifyFinance02A}=await import("./verify-finance02-a");
+            result.checks.push(...await verifyFinance02A(admin,target,ids,async()=>{
+              await admin!.end();
+              tool("pg_ctl",["-D",data,"stop","-m","fast","-w"],true);started=false;
+              tool("pg_ctl",["-D",data,"-l",join(directory,"postgres.log"),"start","-w"],true);started=true;
+              admin=new Client({host:"127.0.0.1",port,user:"fixture_admin",database});await admin.connect();return admin;
+            }));
+          }
         }
       }
       result.status = "PASS";
@@ -785,7 +795,7 @@ async function main() {
   mkdirSync(root, { recursive: true });
   if(localR2Workspace()!==process.cwd())process.env.TEMP=process.env.TMP=join(localR2Workspace(),"temp");
   const hashes = sqlHashes();
-  for (const [name, phase] of finance02 ? ([["finance02",17]] as const) : db02
+  for (const [name, phase] of finance02A ? ([["db02fresh",18]] as const) : finance02 ? ([["finance02",17]] as const) : db02
     ? ([
         ["db02", 17],
         ["db02fresh", 18],
@@ -799,7 +809,7 @@ async function main() {
     if (!process.argv.includes("--hr-smoke") || name === "db02") await runScenario(name, phase);
   assert.deepEqual(sqlHashes(), hashes);
   writeFileSync(
-    finance02 ? "reports/PUSULA_FINANCE02_POSTGRES_20261128.json" : hrLedger02 ? "reports/PUSULA_HR_LEDGER02_POSTGRES_20261127.json" : hrLedger ? "reports/PUSULA_HR_LEDGER01_POSTGRES_20261127.json" : db02
+    finance02A ? "reports/PUSULA_FINANCE02_A_POSTGRES_20261128.json" : finance02 ? "reports/PUSULA_FINANCE02_POSTGRES_20261128.json" : hrLedger02 ? "reports/PUSULA_HR_LEDGER02_POSTGRES_20261127.json" : hrLedger ? "reports/PUSULA_HR_LEDGER01_POSTGRES_20261127.json" : db02
       ? "reports/PUSULA_DB02_POSTGRES_20261127.json"
       : process.argv.includes("--hr-ledger02-regression") ? "reports/PUSULA_HR_LEDGER02_LEGACY_POSTGRES_20261127.json" : process.argv.includes("--hr-regression") ? "reports/PUSULA_HR_LEDGER01_LEGACY_POSTGRES_20261127.json" : process.argv.includes("--db02-regression")
         ? "reports/PUSULA_DB01_R2_REGRESSION_20261127.json"

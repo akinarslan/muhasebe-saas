@@ -179,6 +179,7 @@ export function SupplierDesk({
   materials,
   onDirtyChange,
   onPay,
+  onFinance,
 }: {
   company: string;
   activity: string;
@@ -186,6 +187,7 @@ export function SupplierDesk({
   materials: Material[];
   onDirtyChange: (dirty: boolean) => void;
   onPay?: (id: string) => void;
+  onFinance?: (id:string)=>void;
 }) {
   const scopedFetch = useScopedFetch(`${company}:${activity}`);
   const request = useCallback(<T,>(path: string, method = "GET", body?: unknown) => rawRequest<T>(path, method, body, scopedFetch), [scopedFetch]);
@@ -702,6 +704,7 @@ export function SupplierDesk({
         <section className="supplier-detail" aria-label="Tedarikçi detayı">
           <div className="cloud-toolbar">
             <h3>{selected.name}</h3>
+            {onFinance && can("finance.accounts") && can("reports.finance") && <Button variant="outline" onClick={()=>onFinance(selected.id)}>Cari hesap / ekstre</Button>}
             {onPay && can("finance.pay") && can("finance.accounts") && can("finance.payables") && <Button className="finance-pay" onClick={() => onPay(selected.id)}>Ödeme yap</Button>}
             {can("suppliers.edit") && (
               <Button

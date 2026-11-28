@@ -37,9 +37,13 @@ export async function renderPersonnelPdf(document: PersonnelReportDocument) {
   const printableSheets = document.sheets.flatMap((sheet) => {
     if (sheet.columns.length <= 9) return [sheet];
     const identifiers = sheet.columns[1]?.type === "text" ? 2 : 1;
-    const fixed = sheet.columns.slice(0, identifiers),
-      remaining = sheet.columns.slice(identifiers),
-      capacity = 9 - identifiers;
+    const fixed = document.repeatColumns
+        ? sheet.columns
+            .filter((c) => document.repeatColumns!.includes(c.key))
+            .slice(0, 3)
+        : sheet.columns.slice(0, identifiers),
+      remaining = sheet.columns.filter((c) => !fixed.includes(c)),
+      capacity = 9 - fixed.length;
     return Array.from(
       { length: Math.ceil(remaining.length / capacity) },
       (_, index) => ({
@@ -91,7 +95,13 @@ export async function renderPersonnelPdf(document: PersonnelReportDocument) {
       }
       y -= 3;
       for (const line of wrap(
-        document.from + " / " + document.through + " · TRY · " + document.scope,
+        document.from +
+          " / " +
+          document.through +
+          " · " +
+          (document.currencyLabel ?? "TRY") +
+          " · " +
+          document.scope,
         usable,
         8,
       )) {
@@ -140,6 +150,7 @@ export async function renderPersonnelPdf(document: PersonnelReportDocument) {
       if (y - height < 40) {
         page = pdf.addPage([w, h]);
         header();
+        if (y - height < 40) throw Error("PDF_ROW_TOO_LARGE");
       }
       let x = left;
       lines.forEach((cell, i) => {

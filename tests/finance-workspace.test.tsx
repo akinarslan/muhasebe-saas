@@ -17,6 +17,7 @@ import {
 } from "../src/lib/cloud/finance-ui";
 import { treasuryOperation } from "../src/lib/cloud/treasury-contracts";
 import { expenseCreate } from "../src/lib/cloud/expense-contracts";
+import {buildFinanceReport,financeReportQuery} from "../src/lib/finance-reports";
 vi.mock("../src/components/step-up-verification", () => ({
   StepUpVerification: () => <p>Step-up fixture</p>,
 }));
@@ -63,6 +64,7 @@ beforeEach(() => {
       calls.push({ path, method, body });
       let result: unknown = [];
       if (method === "GET") {
+        if(path==="finance/reports/view")result=buildFinanceReport({company:"Synthetic Company",accounts:[{id,partyId:id,kind:"CUSTOMER",name:"Synthetic Customer",number:id,segment:"Reklamcı",city:"İstanbul",district:"Kadıköy",currency:"TRY"}],settlements:[],entries:[{id:source,accountId:id,bookedOn:"2026-11-26",recordedAt:"2026-11-26T00:00:00Z",dueOn:null,debit:"0",credit:"50.00",kind:"COLLECT",effectiveKind:"COLLECT",saleId:null,reference:"REF-01",reason:"Synthetic collection",actor:id,fundId:fund,fund:"Synthetic Cash",method:"CASH",reversesId:null,reversalId:null,sourceJournalId:id,amount:"50.00",allocations:[]}]},financeReportQuery.parse({report:"history",from:"2026-01-01",through:"2026-12-31"}));
         if (path === "finance/b-funds")
           result = [
             {
@@ -191,7 +193,7 @@ it.each([
     const form = await fill(kind, amount);
     fireEvent.submit(form);
     await screen.findByText(
-      "İşlem sunucuda kaydedildi. Gerçek bakiyeler yeniden okunuyor.",
+      /İşlem sunucuda kaydedildi\. Referans:/,
     );
     await waitFor(() =>
       expect(
@@ -274,11 +276,11 @@ it("reconciles a lost response without blindly sending a second economic command
   );
   expect(calls.filter((c) => c.path === "finance/collect")).toHaveLength(1);
 });
-it("shows history with explicit server window warning", async () => {
+it("shows paged history from the current report endpoint", async () => {
   render(<FinanceDesk {...base} entry={{ view: "collect" }} />);
   await screen.findByText(/REF-01/);
-  expect(screen.getByText(/200 kayıt sınırı:/)).toBeTruthy();
-  expect(calls.map((c) => c.path)).toEqual(["finance/history"]);
+  expect(screen.getByText(/Filtrelenmiş: 1 kayıt/)).toBeTruthy();
+  expect(calls.map((c) => c.path)).toEqual(["finance/reports/view"]);
 });
 it("shows guard failures instead of fake zero balances", async () => {
   vi.stubGlobal(
@@ -351,7 +353,7 @@ it.each(['BANK', 'CARD'] as const)('keeps %s method and fund contract distinct',
   fireEvent.change(screen.getByLabelText('Belge / banka referansı'), {target:{value:'METHOD-01'}});
   if(method === 'BANK') {
     fireEvent.submit(form);
-    await screen.findByText('İşlem sunucuda kaydedildi. Gerçek bakiyeler yeniden okunuyor.');
+    await screen.findByText(/İşlem sunucuda kaydedildi\. Referans:/);
     const body=calls.find(c=>c.path==='finance/collect')!.body!;
     expect(body.method).toBe('BANK');expect(body.fundAccountId).toBe(source);
   } else {

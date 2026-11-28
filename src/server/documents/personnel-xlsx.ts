@@ -151,6 +151,7 @@ export function renderPersonnelCsv(document: PersonnelReportDocument) {
         document.from + " / " + document.through + " — " + document.scope,
         "text",
       ),
+      ...(document.includeNoticeInCsv ? [quote(document.notice,"text")] : []),
       ...document.sheets.flatMap((sheet) => [
         quote(sheet.name, "text"),
         sheet.columns.map((c) => quote(c.label, "text")).join(";"),

@@ -27,3 +27,19 @@ Push öncesinde GitHub Actions ve otomatik deployment bağlantılarını incele.
 Force push, git reset --hard, kullanıcı değişikliği silme, kontrolsüz merge/rebase, canlı Neon migration/deployment/credential değişikliği ve R2/backup/restore operasyonları yasaktır.
 
 Genel raporda depo, branch, commit mesajı/SHA, push sonucu, uzak branch doğrulaması, aktarılan/hariç tutulan dosyalar, commit edilmemiş kalan değişiklikler ve otomatik deployment kontrolünü belirt. Başarısız push'u başarılı sayma. Sonraki geliştirme görevine kullanıcı onayı olmadan başlama.
+
+## SOURCE01 ve FINANCE02-A kalıcı kuralları
+
+Kirli ana dizini güncel main kabul etme. Her yeni işte gerçek remote/branch/HEAD ve worktree durumunu doğrula; kullanıcı değişikliklerini sınıflandırmadan silme veya taşıma. Güvenli eşleştirme yoksa doğrulanmış main worktree'sini kullan ve kullanıcıya VS Code/çalıştırma dizinini açık yaz. Node_modules, .next ve PostgreSQL cluster'larını gereksiz kopyalama.
+
+Cari rapor ve bakiyeler yalnız FinanceJournal/Posting/Operation/Allocation otoritesinden türetilir. Kaynak, gelir/gider ve ödeme aynı ekonomik olay gibi tekrar sayılmaz. Tarihsel hesapta sonraki ödemeyi veya ters kaydı geçmiş kapanışa uygulama; dövizleri netleştirme. Tam ekstre bakiyeleri, görüntülenen satır filtrelerinden ve sayfa boyundan bağımsızdır. Ayrı sayfa isteklerinin sabit snapshot garantisi yoksa bunu açık göster.
+
+Eksik OWN/DENY/personel/fon kapsamını genel toplam gibi sunma. Rapor ve export'ta oturum/üyelik/scope/izinleri sunucuda tekrar değerlendir; export step-up, no-store ve hassas state temizliğini koru. Güvenli okuma/çıktı sınırında sessiz kesme yapma. Gerçek M020, ekonomik servis ve Chrome kabulünü sentetik bileşen testleriyle eşitleme; başarısız tekrarları ve önceki kanıtları koru. M001–M020 migration byte'larını değiştirme.
+
+FINANCE02-A/B/C/D, FIN01–FIN12 ve FINANCE02.1–02.16'nın tamamlayıcı iş paketleridir; aynı sonucu iki kez sayma. Yerel kabul cloud gate'i veya canlı finans kullanımını açmaz. Sonraki aşamayı kullanıcı onayı olmadan başlatma.
+
+## HANDOVER01 — Devir ve Sonraki Aşama Protokolü
+
+Her geliştirme teslimatının sonunda `TASK_STATE.md` güncel tutulur. Bu dosya; aktif görev, worktree yolu, branch, başlangıç/bitiş SHA'sı, tamamlanan ve kalan kapsam, değişen dosyalar, test/kabul sonuçları ve önerilen sonraki adımı içerir. Devir alan ajan önce gerçek `git remote -v`, `git ls-remote origin refs/heads/main`, `git status`, `git rev-parse HEAD` ve worktree durumunu doğrular; önceki rapor ve kanıtları silmez veya yeniden adlandırmaz.
+
+Devirde kaynak kabulü yalnız doğrulanmış worktree ve uzak `main` SHA'sına dayanır; kirli ana dizin veya eski `.data` kopyası kaynak sayılmaz. Yeni aşama (FINANCE02-B/C/D) kullanıcı açık onayı olmadan başlatılmaz. Devir raporunda en az şunlar bulunur: teslim edilen commit/SHA ve push sonucu, yerel/uzak SHA eşitliği, aktarılan ve hariç tutulan dosyalar, commit edilmemiş kalan değişiklikler, bilinen sınırlamalar (ör. PDF export süresi, pg8 eşzamanlılık uyarısı, canlı/human kabul NOT_RUN), migration byte bütünlüğü ve otomatik deployment tetikleyici kontrolü. Yerel kabul canlı finans, üretim performansı veya PUSULA'nın bütünüyle tamamlandığı anlamına gelmez; bu ayrım devir metninde açıkça korunur.

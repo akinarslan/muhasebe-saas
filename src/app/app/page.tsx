@@ -7,8 +7,10 @@ import { SignOut } from "@/components/auth-form";
 import { peopleLocalEnabled } from "@/server/db/people-local";
 export const dynamic = "force-dynamic";
 export default async function CloudWorkspace() {
+  let principal = "";
   try {
-    await contextFor(await headers());
+    const context = await contextFor(await headers());
+    principal = `${context.tenantId}:${context.userId}`;
   } catch (error) {
     if (error instanceof AccessError) {
       if (error.status === 401) redirect("/login");
@@ -34,5 +36,7 @@ export default async function CloudWorkspace() {
       </main>
     );
   }
-  return <CloudDesk peopleEnabled={peopleLocalEnabled()} />;
+  return (
+    <CloudDesk peopleEnabled={peopleLocalEnabled()} principal={principal} />
+  );
 }

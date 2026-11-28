@@ -1,118 +1,112 @@
-# PUSULA — FINANCE02 konsolide teknik sonuç raporu
+# PUSULA — FINANCE02-A konsolide teknik sonuç raporu
 
-28.11.2026 · **Genel sonuç: PARTIAL.** FINANCE02'nin tamamı uygulanmadı. Doğrulanmış teslimat, canonical ledger üzerinden çalışan ticari vade takvimi ve sınırlı nakit senaryosudur. Tam finans ürünü, gerçek Chrome ve canlı kullanım kabulü değildir.
+28.11.2026 — **Genel sonuç: STABLE (yerel kapsam).** FINANCE02-A'nın müşteri alacakları, tedarikçi borçları, tahsilat/ödeme geçmişi, cari hesap kartı, tarihsel sayfalı ekstre, PDF/XLSX/CSV export, yetkilendirme ve gerçek M020 PostgreSQL/Chrome/restart kabulü tamamlandı. **FINANCE02 bütünü PARTIAL'dir**; canlı Neon/deployment, gerçek müşteri verisi, üretim performansı, insan/WCAG kabulü ve FINANCE02-B/C/D açıktır. Yerel STABLE sonucu canlı finans kullanımı veya bütün PUSULA tamamlanması değildir.
 
-## Başlangıç ve kaynak seçimi
+## Kaynak seçimi ve çalışma ortamı
 
-Depo: https://github.com/akinarslan/muhasebe-saas; remote: origin; hedef: main. Uzak başlangıç SHA'sı salt okunur doğrulandı: `12148bab0bdbb8735ea94117a8c039f01fc28156`.
+- Depo: https://github.com/akinarslan/muhasebe-saas
+- Remote: `origin`; hedef: `main`
+- Başlangıç SHA: `07697c87f50abb8f1fcadf6f9e59b8723642b0f3` (origin/main ile eşit doğrulandı)
+- Worktree: `C:\Users\tb\Desktop\muhasebe-saas\.data\finance02`
+- Branch: `feat/finance02-a-20261128`
+- Ana dizin `C:\Users\tb\Desktop\muhasebe-saas` kirli ve farklı branch'te olduğu için kaynak kabul edilmedi; kullanıcı değişiklikleri silinmedi, stash/merge/rebase/reset yapılmadı.
+- Önceki raporlar ve kanıtlar korundu; eski `LAST_REPORT.md` `reports/PUSULA_LAST_REPORT_BEFORE_FINANCE02_A_FINAL_20261128.md` olarak arşivlendi.
 
-Ana dizin `feat/pusula-v030-neon-cloud`, HEAD `eb8cec8bf702f163a8f8036bb24c8826888f2e9f` üzerindeydi ve çok sayıda mevcut değişiklik içeriyordu. Bunlar silinmedi, stash/merge/rebase yapılmadı. Temiz GIT01 delivery worktree'si aynı uzak başlangıçtaydı. Yeni çalışma `.data/finance02` altında, doğrulanmış main'den oluşturulan `feat/finance02-20261128` dalında yapıldı. Diğer worktree'ler değiştirilmedi. Ana dizine yalnız rapor/kural/roadmap güncellemeleri yansıtıldı; yeni uygulama kaynakları izole worktree ve GitHub'dadır.
+## Tamamlanan kapsam (FIN02-A.1 – A.9)
 
-AGENTS, ROADMAP, önceki LAST_REPORT, package/lockfile, Prisma şeması ve migration'lar; FINANCE01 A/B/C, DB02, HR-LEDGER01/02 raporları ve GIT01 manifesti incelendi. Next.js'in kurulu use-client/Route Handlers belgeleri ve agent dosyası üreticisi okundu. Tarihsel başarılar bu görevin yeni kabulü olarak sayılmadı.
-
-## FINANCE02.1–02.16 durumu
-
-| Kod | Başlangıç sınıfı | Güncel sonuç ve kalan kapsam |
+| Kod | Kapsam | Sonuç |
 |---|---|---|
-| 02.1 Müşteri alacakları | Mevcut fakat eksik | PARTIAL. Onaylı satış journal'ları planlamaya bağlandı; segment/konum/son tahsilat ve zengin alacak filtreleri tamamlanmadı. |
-| 02.2 İşletme borçları | Mevcut fakat eksik | PARTIAL. Mevcut DEBT/EXPENSE kaynakları tarihsel kalanlarıyla okunur. Otomatik stok/malzeme/hizmet alış bağı geliştirilmedi. |
-| 02.3 Ödeme yönetimi | Mevcut fakat eksik | PARTIAL. PAY motoru korundu; gerçek PG'de 50.000/20.000/30.000 senaryosu geçti. Zengin geçmiş, actor/allocation alanları ve geçmiş sayfalaması açık. |
-| 02.4 Tahsilat yönetimi | Mevcut fakat eksik | PARTIAL. COLLECT/POS altyapısı ve regresyonları korundu. Yeni 100.000/30.000/20.000 gerçek satış-tahsilat kabulü NOT_RUN. |
-| 02.5 Günlük finans | Mevcut fakat eksik | PARTIAL. Mevcut günlük ekran korundu; yeni nakit görünümünde fon bazlı açılış/giriş/çıkış/kapanış var. İstenen bütün günlük ekonomik kırılımlar tamamlanmadı. |
-| 02.6 Vade takvimi | Yeni geliştirme gerekli | PARTIAL. Yeni gün/hafta/ay görünümü, açık ticari kaynaklar, yön/vade filtresi ve 100+1 keyset sayfalama. Personel/çek/senet/taksit vadeleri kapsam dışı. |
-| 02.7 Finansal uyarılar | Mevcut fakat eksik | PARTIAL. Bugün/gecikmiş/bekleyen/vadesiz durumları ve gecikmiş toplamlar eklendi. Ayrı 3/7/30 gün kısayolları yok; bildirim/scheduler çalıştırılmadı. |
-| 02.8 Çek/senet/taksit | Ekonomik sözleşme bağımlılığı | PARTIAL. Yeni domain/yaşam döngüsü uygulanmadı. Teslimin nakit olmadığı açıklaması korundu; kesin borçtan kurtulma politikası belirlenmedi. |
-| 02.9 Kasa/banka | Mevcut fakat eksik | PARTIAL. CASH/BANK posting bakiyeleri tarihsel hesaplanır; POS hariçtir. Genel transfer, aktif/pasif fon yaşam döngüsü ve çoklu fon ürün kabulü açık. |
-| 02.10 Nakit akışı | Yeni geliştirme gerekli | PARTIAL. Gerçek fon bakiyesi ile beklenen ticari tahsilat/ödeme ayrı gösterilir. Bütün şirket yükümlülüklerini içeren tahmin değildir. |
-| 02.11 Gider/fatura | Mevcut fakat eksik | PARTIAL. DB02 kategori/metadata ve K4 akışları korundu. Metadata→ekonomik onay, dönemsel aylık tablo ve tekrarlayan gider iş akışları bu görevde tamamlanmadı. |
-| 02.12 Hızlı işlemler | Mevcut fakat eksik | PARTIAL. Ortak mevcut hızlı panel korundu. Yeni güvenli transfer ve tüm istenen kısayollar tamamlanmadı. |
-| 02.13 Cari ekstre | Mevcut fakat eksik | PARTIAL. Mevcut tarihsel ekstre korundu. Yeni sayfalı açılış/satır bakiyesi ve genel finans PDF/XLSX/CSV tamamlanmadı. |
-| 02.14 Yetkilendirme | Mevcut fakat eksik | PARTIAL. Yeni endpoint kapsam genelinde izin ister; revoke ve STAFF ret regresyonları geçti. Yeni yüzeyin gerçek HR020/OWN/DENY/MFA Chrome matrisi NOT_RUN. |
-| 02.15 Ekonomik mutabakat/PG | Mevcut fakat eksik | PARTIAL. Yeni gerçek M017 fixture kabulü 34 kontrol PASS. FINANCE02'nin bütün ekonomik senaryoları ve yeni M020 gerçek kabulü NOT_RUN. |
-| 02.16 Tarayıcı/performans/regresyon | Mevcut fakat eksik | PARTIAL. 55 dosya/413 test, generate/tsc/lint/build PASS; yerel performans ölçüldü. Gerçek Chrome ve 16 görünüm matrisi NOT_RUN. |
+| FIN02-A.1 | Müşteri alacakları; canonical satış journal'ı, segment/şehir/ilçe filtreleri, tarihsel kalan | STABLE — yerel |
+| FIN02-A.2 | Tedarikçi/işletme borçları; DEBT/EXPENSE, tarihsel kalan, vade | STABLE — yerel |
+| FIN02-A.3 | Tahsilat geçmişi; allocation, actor, operation ve sunucu sayfalaması | STABLE — yerel |
+| FIN02-A.4 | Ödeme geçmişi; allocation, actor, operation ve sunucu sayfalaması | STABLE — yerel |
+| FIN02-A.5 | Cari hesap kartı; açık/kapalı kaynak, geçmiş, ekstre ve belge referansı geçişi | STABLE — yerel |
+| FIN02-A.6 | Tarihsel sayfalı ekstre; tam hesap bakiyesi filtre ve sayfa boyundan bağımsız | STABLE — yerel |
+| FIN02-A.7 | PDF/XLSX/CSV export; altı rapor türü, tüm izinli kapsam, sunucu yetkisi, step-up | STABLE — yerel |
+| FIN02-A.8 | Yetkilendirme; OWN/DENY fail-closed, legacy STAFF ret, HR hassas kapsam reddi, revoke | STABLE — yerel |
+| FIN02-A.9 | M020 PostgreSQL, gerçek Chrome, restart, performans ve regresyon kabulü | STABLE — yerel |
 
-## FIN01–FIN12 ile eşleştirme
+## Muhasebe ve veri otoritesi sınırları
 
-| Mevcut görev | Güncel durum |
-|---|---|
-| FIN01 | PARTIAL — mevcut AR/COLLECT; 02.1/02.4/02.13 ile ilişkilidir. |
-| FIN02 | PARTIAL — mevcut AP/DEBT/EXPENSE; otomatik alış ve diğer alacaklı kapsamı açık. |
-| FIN03 | PARTIAL — mevcut ödeme geçmişi; zengin filtre/sayfalama açık. |
-| FIN04 | PARTIAL — mevcut tahsilat geçmişi; çoklu allocation ve yeni yöntemler açık. |
-| FIN05 | PARTIAL — mevcut günlük özet; tam gün sonu paneli açık. |
-| FIN06 | PARTIAL — bu görevde ticari takvim eklendi; diğer vade kaynakları açık. |
-| FIN07 | PARTIAL — uygulama içi durum/uyarı; kapsamlı hatırlatmalar açık. |
-| FIN08 | PARTIAL — çek/senet/taksit ekonomik yaşam döngüsü açık. |
-| FIN09 | PARTIAL — mevcut fon/POS ve yeni tarihsel okuma; transfer/çoklu fon açık. |
-| FIN10 | PARTIAL — yeni ticari senaryo; tam şirket tahmini açık. |
-| FIN11 | PARTIAL — DB02/K4 altyapısı korunur; tam gider/fatura ürün kapsamı açık. |
-| FIN12 | PARTIAL — mevcut ortak hızlı işlemler korunur; bütün kısayollar tamamlanmadı. |
+Cari rapor, bakiye, ekstre ve export yalnız canonical `FinanceJournal` / `FinancePosting` / `FinanceOperation` / `FinanceAllocation` verisinden türetilir. Taslak satış, fatura metadata'sı, çek teslimi veya taksit planı ikinci bir ekonomik olay oluşturmaz. Tarihsel kalan yalnız hesaplama tarihine kadarki gerçek ödeme ve ters kayıtlarla azaltılır; sonraki tarihli işlem geçmiş kapanışı değiştirmez. Para birimleri ayrı tutulur, netleştirme yapılmaz. Tam ekstre bakiyesi görüntülenen satır filtresinden ve sayfa boyundan bağımsızdır; ayrı sayfa istekleri arasında sabit snapshot garantisi yoktur ve bu UI/export'ta açıkça belirtilir. Eksik OWN/DENY/personel/fon kapsamı genel toplam gibi sunulmaz; güvenli olmayan kapsam fail-closed reddedilir. Yeni tablo, ikinci ledger, migration veya ekonomik komut eklenmedi.
 
-Bu eşleştirmeler ikinci bağımsız geliştirme başarısı olarak sayılmadı. Eski roadmap satırları silinmedi. GIT02 branch protection/zorunlu CI önerisi eklendi; depo ayarları değiştirilmedi.
+## Doğrulama sonuçları
 
-## Yeni davranış ve muhasebe sınırları
+| Kontrol | Komut | Sonuç |
+|---|---|---|
+| TypeScript | `validate-finance02-a.mjs tsc` | PASS (code 0) |
+| ESLint | `validate-finance02-a.mjs lint` | PASS (code 0) |
+| Regresyon | `validate-finance02-a.mjs test` | PASS — 57 dosya / 427 test, 0 hata |
+| Prisma generate | `validate-finance02-a.mjs generate` | PASS — 7.10.1, env/datasource yok |
+| Production build | `validate-finance02-a.mjs build` | PASS — Next 16.4.6 webpack |
+| M020 PostgreSQL | `validate-finance02-a.mjs postgres-reentry` | PASS — 42/42 kontrol, `stopped=true` |
+| Gerçek Chrome | `verify-finance02-a-browser.ts` | PASS — 19 işlevsel kontrol, 128 görünüm, 0 hata, 0 retry |
+| Restart | Chrome harness | PASS — PostgreSQL ve Next süreç restart sonrası kalıcılık |
+| Dependency audit | `npm audit [--omit=dev] --json` | Tam 0, production 0 bulgu |
+| Migration bütünlüğü | `git diff 07697c8 -- prisma/migrations` | Boş; 20 migration byte-eşit |
 
-Yeni salt okunur `finance/planning` endpoint'i FinanceJournal, FinancePosting ve FinanceAllocation kullanır. Bir kaynak journal tek yükümlülüktür; metadata/plan ikinci borç oluşturmaz. Kaynaklar onaylı müşteri satışları ve tedarikçi DEBT/EXPENSE kayıtlarıdır; taslak satışlardan gelir/alacak üretilmez. Yeni tablo, bakiye otoritesi, ekonomik komut veya migration yoktur. Önceki 20 migration'ın tamamı byte düzeyinde kaynakla eşit; checksum'lar doğrulama JSON'undadır. M001–M019 değişmedi. Bu görevde gerçek PG'ye M001–M017 uygulandı; önceki M018–M020 kabulü tarihsel kanıttır.
+### Gerçek M020 PostgreSQL kabulü (42/42)
 
-Kalan tutar yalnız hesaplama tarihine kadar gerçekleşen allocation'larla azaltılır. Sonraki tarihli kaynak ters kaydı veya ödeme/ters ödeme geçmiş bakiyeyi değiştirmez. Tam kapanan kaynak açık listeden çıkar. Tarihsiz vadeler sahte tarihe konmaz. Liste UUID cursor ile 100 satırdır; toplamlar tüm kaynaklardan sunucuda hesaplanır. Satır filtreleri toplamları değiştirmez ve bu durum ekranda açıklanır. Eşzamanlı değişen veri için sayfalar arası sabit snapshot garantisi eklenmedi.
+Gerçek parola/TOTP/step-up ile bypass'sız kimlik doğrulama; canonical satış–vergi–gelir–allocation–fon hareketi ve dengeli journal mutabakatı; 100.000 TL satışta 30.000 + 20.000 tahsilatla 50.000 kalan; 50.000 DEBT'te 20.000 + 30.000 ödemeyle tam kapanış; Kasım/Aralık tarihsel AR/AP açık-kapanış; replay/payload çakışması ve sıfır aşırı ödeme reddi; eşzamanlı tahsilat serileştirme ve ters kayıt; tahsilatın gelir/gider yazmaması; bağımlı satış ters kaydının reddi; eşzamanlı PAY/ödeme ters kaydı ve tam kapanış; negatif/yanlış para birimi/fon/party/şirket reddi ve kısmi journal oluşmaması; allocation'sız kaynak ters kaydı ve iptal toplamı; 205+ gerçek hareketle sayfa taşıma ve tekrar yokluğu; tarihsel ve yükümlülük sunucu sayfalaması; canonical müşteri segment/konum ve filtreli toplamlar; altı rapor türünün PDF/XLSX/CSV sunucu yetkili tam kapsam üretimi; on örnek × beş okuma ve PDF/XLSX; yeni export step-up süre dolumu/red ve gerçek TOTP yenileme; revoke export DENY/OWN/kısmi toplam fail-closed/çapraz şirket; yeni genel geçmiş export'ta HR hassas kapsam fail-closed; kabul sonrası 20 geçmiş kaydının ve yeni Prisma bağlantısının kalıcılığı.
 
-Fon açılışı seçilen dönem başlangıcı ile bakiye tarihinin erken olanından öncedir. Açılış + giriş − çıkış = hesaplama tarihi kapanışı. Giriş/çıkış açılış ve fon hareketlerini içerebilir; gelir/gider değildir. Genel transfer motoru eklenmedi. POS nakit toplamına katılmaz.
+### Gerçek Chrome ve restart kabulü
 
-Ticari senaryo = aynı para birimindeki tarihsel CASH/BANK kapanışı + tarihli beklenen ticari tahsilat − tarihli beklenen ticari ödeme. Gecikmiş ve vadesiz tutarlar ayrıca gösterilir, senaryoya eklenmez. Personel vadeleri, çek/senet ve taksitler dahil değildir; sonuç bütün şirketin tahmini banka bakiyesi diye sunulmaz. 100.000 + 80.000 − 140.000 = 40.000 TL hesabı test edildi.
+Gerçek parola/TOTP girişi; canonical segment/şehir/ilçe filtreli alacaklar; müşteri finans kartı; gerçek kısmi tahsilat 5.000 − 1.000 = 4.000; gerçek kısmi ödeme 5.000 − 1.000 = 4.000; tedarikçi finans kartı; tarihsel ekstre sayfalaması; UI/API/PDF/XLSX/CSV bağımsız posting mutabakatı; gerçek dosya indirmeleri; export revoke sonrası eski oturum reddi; yetkisiz ekonomik istek reddi; tahsilat ve ödeme geçmişi; 9.876.543.210,99 TL büyük DEBT görsel kabulü; 1366/1920/2560/390 çözünürlük, açık/koyu tema, normal/büyük font ve %100/%150 ölçekte 128 responsive görünüm; şirket değişiminde hassas rapor temizliği; reload sonrası aktif görünüm ve beş grubun kapalı kalması; PostgreSQL restart ve Next süreç restart sonrası kalıcılık.
 
-Parasal hesaplamalar PostgreSQL numeric/Decimal ve decimal string ile yapılır. TRY/USD/EUR ayrı gruplanır; kur dönüşümü ve tarihsel kur güncellemesi yoktur. Ekonomik komutlar mevcut TRY kısıtında kalır. CARD mevcut POS anlamındadır; mail order/çek/senet için yeni ekonomik destek açılmadı. Fazla tahsilat/ödeme ve çoklu dağıtım davranışları yeniden geliştirilmedi; mevcut tek-source motoru korunur. Desteklenmeyen çoklu allocation tamamlandı sayılmaz.
+## Export ve performans
 
-## Güvenlik ve doğrulama
+Altı rapor türü × üç format = 18 gerçek dosya; ek örneklerle toplam 21 PDF/XLSX/CSV örneği `reports/samples/finance02-a/` altında, 17 seçilmiş görünüm `reports/screenshots/finance02-a/` altında saklandı. PDF gerçek A4, Türkçe font, firma/cari/rapor/dönem, sayfa numarası ve tekrar eden başlık içerir; sığmayan aşırı uzun satır sessizce kesilmez, açık 422 döner. XLSX gerçek OOXML'dir; sayısal hücre, format, filtre ve frozen header içerir. CSV formül enjeksiyonuna karşı korunur. Export step-up, no-store ve hassas state temizliği korunur.
 
-Yeni endpoint mevcut kimlik/context, tenant/firma/faaliyet transaction'ı ve local-only accounting kapısından geçer. reports.finance, finance.accounts, finance.approve, finance.payables, finance.cash, finance.bank, sales.view ve materials.costView kapsam genelinde aranır; OWN alt kümesi tam toplam diye sunulmaz. finance.approve gereksinimi, kısıtlı fon erişiminin eksik bakiye üretmesini engellemek için bilinçli olarak koruyucudur. Her istekte izinler yeniden değerlendirilir. STAFF ve mevcut HR tam-kapsam kontrolleri korunur. MFA/RLS/cloud guard kaldırılmadı.
+Loopback sentetik M020 handler ölçümü (production değil):
 
-Yeni panel yalnız açıldığında veri ister; scope/izin/filtre değişiminde eski veri görünmez, geç yanıt yeni state'i ezmez. Uçtan uca bütün firma değişimi/revoke senaryolarının Chrome kabulü yapılmadı. Yeni export endpoint'i yoktur; genel finans PDF/XLSX/CSV, üretim süreleri ve gerçek çıktı kabulü NOT_RUN. Mevcut HR PDF/XLSX/CSV ve DOC PDF regresyonları geçti; bunlar genel finans export başarısı sayılmaz.
+| Görünüm | Örnek | Aralık |
+|---|---|---|
+| Alacaklar | 10 | ~1,92–2,09 sn |
+| Borçlar | 10 | ~2,14–2,35 sn |
+| Ekstre | 10 | ~1,96–2,09 sn |
+| Tahsilatlar | 10 | ~1,96–2,16 sn |
+| Ödemeler | 10 | ~2,24–2,42 sn |
+| XLSX | 10 | ~1,63–2,28 sn |
+| PDF (tüm kapsam) | 10 | ~30,48–32,74 sn |
 
-| Kontrol | Bu görevde sonuç |
-|---|---|
-| Güvenli regresyon | 55 dosya / 413 test PASS; 0 başarısız. Önceki 397 + 16 yeni kontrol. |
-| Son ilgili finans tekrarı | 4 dosya / 40 test PASS; 413'e eklenmez. |
-| TypeScript | PASS. |
-| ESLint | PASS, son çalıştırmada 0 hata/uyarı. |
-| Offline Prisma generate | PASS; 7.10.1, datasource/env yüklenmedi. |
-| Secretsiz production build | PASS; Next.js 16.4.6 webpack, tek worker, dış ağ engelli. |
-| Dependency audit | Tam 0; production 0 bulgu. Effect 3.22.1 exact override korundu; advisory saldırı girdisi regresyonu PASS. Paket/lock değişmedi. |
-| Gerçek PostgreSQL | İlk fixture 33, genişletilmiş fixture 34 kontrol PASS; ikisi de stopped=true. Kontroller birbirine eklenmez. |
-| Idempotency | Gerçek OPEN/DEBT/PAY komutlarının aynı payload tekrarı aynı id döndürdü. |
-| Tarihsel mutabakat | 50.000 borç; 20.000 ödeme sonrası Kasım kalan 30.000 ve kasa 80.000; Aralık tam ödeme sonrası borç 0 ve kasa 50.000. Sonraki ters kayıt eski kapanışı değiştirmedi. |
-| Sayfalama | 101 gerçek açık borçta 100+1 satır, kesilmeyen 101 TL dönem toplamı, sayfalar arası tekil kayıtlar PASS. |
-| İzolasyon / read-only | Gerçek non-owner/NOBYPASSRLS runtime, tenant/firma izolasyonu ve raporun journal üretmemesi PASS. |
-| Regresyon güvenliği | Mevcut auth/MFA/OWN/DENY, HR sözleşme/rapor/export, legacy STAFF, FX, DOC ve GET bütçe testleri PASS. Yeni tam HR020 gerçek kabulü NOT_RUN. |
-| Eşzamanlı yeni ekonomik akış | NOT_RUN; yeni ekonomik komut/locking/multi-allocation geliştirilmedi. |
-| Chrome / görünüm matrisi / restart | NOT_RUN; screenshot üretilmedi. Yeni Prisma bağlantısı/scope regresyonu uygulama restart kabulü yerine sayılmaz. |
-| İnsan / WCAG / canlı Neon / üretim yükü | NOT_RUN. |
+`internalStoredFunctionSql: NOT_MEASURED`. Whole-scope PDF süresi (~30,5–32,7 sn) ve pg8 eşzamanlı `client.query` deprecation uyarısı bilinen sınırlamalardır. `src/server/db/client.ts` pool `max: 3`; ağır sentetik yük altında geçici Prisma `P2028` 503 görülebilir. Kabul harness'ı sayfa geri dönüşü ve sınırlı/şeffaf yeniden deneme ile bunu karşılar; kalıcı hata yine FAIL'dir.
 
-Yerel plan raporu 101 sentetik kaynakla 10 kez ölçüldü: yaklaşık 289,18–757,72 ms; medyan 327,47 ms; her örnekte 2 driver çağrısı ve 26.057 byte. Transaction/scope dahil yerel servis ölçümüdür; HTTP handler/Frankfurt/Neon ölçümü değildir. İç SQL/plan sayısı NOT_MEASURED; heap/RSS farkları performans JSON'undadır. PDF/XLSX ölçümü NOT_RUN. Sentetik başlangıç/müşteri güncelleme/firma değişimi GET bütçeleri 1/1/1 regresyonları korundu. SQL planı, büyük hacim, soğuk başlangıç ve N+1 plan analizi tamamlandı sayılmaz.
+## Güvenlik ve yetkilendirme
 
-## Ortam ve başarısız denemeler
+View tam kapsamda `finance.accounts/approve/cash/bank/reports.finance` ve ilgili müşteri/satış veya tedarikçi/borç izinlerini gerektirir. Export ayrıca `reports.export` ve gerçek beş dakikalık parola/TOTP step-up ister. Her istekte oturum, aktif üyelik ve izinler yeniden okunur; transaction içinde DB permission completeness kontrolü yapılır. OWN ve uygulanabilir alt kapsam DENY eksik snapshot doğuracaksa fail-closed kalır. Legacy STAFF retleri ve HR complete-scope/hassas kapsam reddi korunur. RLS/FORCE RLS, non-owner NOBYPASSRLS runtime, MFA/step-up ve explicit DENY > ALLOW değiştirilmedi. No-store/private, Cookie Vary ve nosniff kullanılır; salary/IBAN/advance gibi hassas alanlar rapora sızmaz.
 
-Başlangıç ölçümü: C: 22.593.306.624 byte, D: 6.704.459.776 byte boş; RAM 1.354.518.528 / 16.911.687.680 byte boş/toplam. Son kabul ölçümü: C: 22.033.219.584 byte, D: 6.704.459.776 byte; RAM 2.478.485.504 / 16.911.687.680 byte. Hiçbir disk 3 GB eşiğinin altına inmedi. Test/build sıralı çalıştı; node_modules kopyalanmadı, mevcut bağımlılığa junction kullanıldı. Fixture'lar silinmedi. Avast/TEMP/pagefile sistem ayarları değiştirilmedi.
+## Migration, bağımlılık ve build bütünlüğü
 
-İlk Git ağ denemesi sandbox proxy'sinde başarısızdı; yetkili salt okunur denemeyle düzeldi. Worktree yazımı ve generate alt süreçleri sandbox izni nedeniyle ilk denemede çalışmadı; izinli çalıştırmada geçti. CIM RAM okuması erişim reddi verdi; Node işletim sistemi ölçümü kullanıldı. npm.ps1 execution policy nedeniyle, ardından npm.cmd TLS sertifika zinciri nedeniyle başarısızdı; sistem CA deposuyla TLS doğrulaması korunarak audit geçti. İlk ESLint hook uyarısı düzeltildi; son kontrol temiz. Bunlar PASS diye sayılmadı. ENOSPC veya bellek tahsis hatası gözlenmedi. Eski CLI'ye yeni server-only test modülü yüklenmemesi için FINANCE02 verifier import'u lazy tutuldu.
+M001–M020 canonical migration byte'ları değişmedi; `git diff 07697c8 -- prisma/migrations` boş, 20 migration'ın SHA-256 değerleri `reports/PUSULA_FINANCE02_A_VALIDATION_20261128.json` içinde listelendi. `.gitattributes` `prisma/migrations/**/migration.sql -text` kuralını korur. Effect 3.22.1 exact override ve Prisma 7.10.1 korunur; yeni spreadsheet paketi veya package/lock değişikliği yoktur. Tam ve production dependency audit 0 bulgu verdi.
 
-## GitHub teslimatı ve dosyalar
+## GitHub Actions ve otomatik deployment
 
-Kaynak commit: `cf8efb6ee8133dcdd41284059cf51d4738c4a5db`.
-Mesaj: `feat(finance): add ledger-backed planning and cash scenarios`.
-Kaynak push: PASS — origin/main'e güvenli fast-forward. Push sonrası bağımsız ls-remote sonucu aynı SHA; yerel/uzak kaynak SHA eşitliği PASS. Bu, dar kaynak paketinin teslimatıdır; FINANCE02 tam kabulü değildir. Raporların sonraki teslimat commit SHA'sı nihai console teyidinde ayrıca verilir.
+Depoda tek workflow `pusula-close-only.yml` vardır ve yalnız `workflow_dispatch` ile çalışır; push tetikleyicisi yoktur. Public API'de 0 deployment kaydı görüldü; harici otomatik deploy olmadığına ilişkin önceki GIT01 kullanıcı teyidi korunur. Bu API bütün harici hosting bağlantılarının envanteri değildir. Push canlı deployment, migration veya yetkisiz operasyon tetiklemez.
 
-Kaynak commit'inde açık listeyle aktarılan 13 dosya: AGENTS.md; scripts/db/verify-finance02.ts; scripts/db/verify-r2-local.ts; scripts/testing/validate-finance02.mjs; src/app/appearance.css; src/components/finance-desk.tsx; src/components/finance-planning-panel.tsx; src/lib/finance-planning.ts; src/server/cloud/business/accounting/accounts.ts; src/server/cloud/business/accounting/planning.ts; tests/finance-ui-reads.test.ts; tests/finance-planning-panel.test.tsx; tests/finance-planning.test.ts.
+## Teslimat
 
-Rapor paketi: ROADMAP.md, LAST_REPORT.md, bu teknik rapor, FINANCE02_VALIDATION/PERFORMANCE/POSTGRES/POSTGRES_ATTEMPT01/DELIVERY_MANIFEST JSON'ları ve önceki LAST_REPORT arşivleri. Önceki rapor/kanıtlar korunur. Ana dizin ve main başlangıcının önceki LAST_REPORT içerikleri ayrı arşivlendi. Ana dizinin raporlama sonrası 243 Git status girdisi ve izole worktree'nin rapor commit'i öncesi durumu DELIVERY_MANIFEST içinde dosya adlarıyla kayıtlıdır; bunların tamamı otomatik stage edilmedi.
+- Branch: `feat/finance02-a-20261128`
+- Başlangıç: `07697c87f50abb8f1fcadf6f9e59b8723642b0f3`
+- Teslimat commit'i: bu raporun bağlı olduğu kaynak teslimat commit'i; gerçek SHA, push sonucu ve origin/main eşitliği push sonrası bu bölümde ve nihai console yanıtında doğrulanır.
+- Yöntem: açık dosya listesiyle stage (kontrolsüz `git add .` yok), secrets/whitespace ve kapsam kontrolü, açıklayıcı commit, origin/main'e fast-forward push, bağımsız `git ls-remote` karşılaştırması.
+- Hariç tutulanlar: `.env`/credential/parola/token/DSN, gerçek müşteri/personel/finans verisi, PostgreSQL data directory, `node_modules`, `.next`, geçici test ortamı, hassas log ve büyük gereksiz test dosyaları.
+- Commit sonrası kalan değişiklikler: teslimat kapsamı dışındaki mevcut worktree durumu ayrıca raporlanır; kullanıcı işi silinmez.
 
-Aktarım dışı: tüm env/credential/DSN, gerçek veriler, PostgreSQL data directory, node_modules junction, .next, geçici runner/loglar; ana dizindeki kullanıcıya ait bütün önceki değişiklikler ve incelenmemiş backup/closer dosyaları. İzole testlerin ürettiği eski tarihli PUSULA_PHASE1_B_20261126.json ve PUSULA_PHASE2_B_20261126.json yerelde untracked bırakıldı, FINANCE02 kanıtı olarak gönderilmedi. Kontrolsüz git add ., force push, reset, merge veya rebase kullanılmadı. Stage kapsamı, eklenen satırlarda sır örüntüleri ve diff whitespace kontrolü geçti; bu tarama bütün uygulamanın güvenlik sertifikasyonu değildir.
+## Açık kapsam ve sonraki adım
 
-Otomatik deployment kontrolü: güncel GitHub API'de 1 workflow, 0 deployment kaydı; mevcut workflow yalnız workflow_dispatch. Push tetikleyicisi görülmedi; dispatch yapılmadı. Harici otomatik deployment olmadığına ilişkin önceki GIT01 kullanıcı teyidi korundu. Public deployment API bütün harici hosting bağlantılarının envanteri değildir. Canlı migration/deployment, Neon credential, GİB, gerçek transfer, SMS/e-posta/WhatsApp ve R2/backup/restore operasyonu yapılmadı.
+FINANCE02-B/C/D kullanıcı onayı olmadan başlatılmaz. Açık kalanlar: fatura/gider ekonomik onayı, genel fon transferi, çek/senet/taksit, yeni POS/mail order, avans, çoklu borç allocation, tam şirket nakit tahmini; HR11, DOC02/08/09, USR01, RPT01–03, FX01, PERF02, GIT02, BCK01 ve canlı Neon/R2 kabulü. Devir `TASK_STATE.md` ve AGENTS.md HANDOVER01 protokolüyle yapılır.
 
-## Açık kalanlar
+## Kanıt dosyaları
 
-Gerçek satış/tahsilat yeni kabulü; stok/vergi/maliyetle onaylı alış bağı; zengin AR/AP/geçmiş filtreleri ve actor/allocation alanları; çok borca atomik dağıtım; avans ekonomik sözleşmeleri; tam günlük kırılımlar; personel/çek/senet/taksit takvimi; genel fon transferi; çek/senet/taksit yaşam döngüsü; fatura ekonomik onayı/dönemsel gider/tekrarlayan plan; sayfalı cari ekstre; genel finans PDF/XLSX/CSV ve Chrome/restart/HR020 kabulü tamamlanmadı. Bu eksikler yalnız rapor yazılarak kapatılmadı; genel sonuç bu nedenle PARTIAL.
-
-HR11, DOC02/08/09, USR01, RPT01–03, FX01 kalan kabulü, P03/P06–P11, PERF02, GIT02, UI insan/WCAG, BCK01, canlı Neon/deployment, R2 offsite backup/restore ve v0.7–v1.0 ürün kapıları açık kalır. Yerel kabul bütün PUSULA'nın tamamlandığı anlamına gelmez.
-
-Sonraki önerilen çalışma, aynı FINANCE02 kapsamının açık geçmiş/ekstre/export ve gerçek tarayıcı kabulünü tamamlamaktır. Yeni bağımsız geliştirme başlatılmadı.
+- `reports/PUSULA_FINANCE02_A_IMPLEMENTATION_20261128.md`
+- `reports/PUSULA_FINANCE02_A_VALIDATION_20261128.json`
+- `reports/PUSULA_FINANCE02_A_REENTRY_20261128.json`
+- `reports/PUSULA_FINANCE02_A_BROWSER_20261128.json`
+- `reports/PUSULA_FINANCE02_A_PERFORMANCE_20261128.json`
+- `reports/PUSULA_FINANCE02_A_SERVICE_20261128.json`
+- `reports/PUSULA_FINANCE02_A_SERVICE_PROGRESS_20261128.json`
+- `reports/PUSULA_FINANCE02_A_GET_BUDGETS_PHASE1_20261128.json`
+- `reports/PUSULA_FINANCE02_A_GET_BUDGETS_PHASE2_20261128.json`
+- `reports/samples/finance02-a/` (21 gerçek PDF/XLSX/CSV)
+- `reports/screenshots/finance02-a/` (17 seçilmiş görünüm)
+- `reports/PUSULA_LAST_REPORT_BEFORE_FINANCE02_A_FINAL_20261128.md` (önceki rapor arşivi)

@@ -26,13 +26,14 @@ export async function scoped<T>(
   operation: (tx: Prisma.TransactionClient) => Promise<T>,
   db: PrismaClient = database(),
   entityId?: string,
+  options?: { isolationLevel: "RepeatableRead" },
 ) {
   return db.$transaction(
     async (tx) => {
       await tx.$queryRaw`SELECT set_config('app.user_id',${context.userId},true),set_config('app.tenant_id',${context.tenantId},true),set_config('app.legal_entity_id',${entityId ?? ""},true)`;
       return operation(tx);
     },
-    { maxWait: 8000, timeout: 15000 },
+      { maxWait: 8000, timeout: 15000, ...options },
   );
 }
 export async function contextFor(

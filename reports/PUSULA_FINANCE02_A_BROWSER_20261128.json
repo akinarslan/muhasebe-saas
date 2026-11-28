@@ -1,0 +1,1056 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Chrome-real-password-TOTP-login",
+    "Chrome-real-receivables-canonical-segment-city-district-filter",
+    "Chrome-customer-finance-card",
+    "Chrome-real-partial-collect-5000-minus1000-leaves4000",
+    "Chrome-real-partial-pay-5000-minus1000-leaves4000",
+    "Chrome-supplier-finance-card",
+    "Chrome-historical-statement-pagination",
+    "Chrome-UI-API-PDF-XLSX-CSV-independent-posting-reconciliation",
+    "Chrome-PDF-XLSX-CSV-real-downloads",
+    "Chrome-export-revoke-old-session-denied",
+    "Chrome-session-unauthorized-economic-request-denied",
+    "Chrome-collection-history",
+    "Chrome-payment-history",
+    "Chrome-real-DEBT-large-9876543210.99-for-visual-acceptance",
+    "Chrome-128-responsive-report-card-form-views-four-resolutions-themes-fonts",
+    "Chrome-company-switch-clears-sensitive-report",
+    "Chrome-reload-keeps-active-view-and-five-groups-collapsed",
+    "Chrome-real-PostgreSQL-restart-persistence",
+    "Chrome-real-Next-process-restart-persistence"
+  ],
+  "views": [
+    {
+      "name": "receivables-1366-light-normal",
+      "width": 1366,
+      "height": 768,
+      "theme": "light",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "receivables-1366-light-large",
+      "width": 1366,
+      "height": 768,
+      "theme": "light",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "receivables-1366-dark-normal",
+      "width": 1366,
+      "height": 768,
+      "theme": "dark",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "receivables-1366-dark-large",
+      "width": 1366,
+      "height": 768,
+      "theme": "dark",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "receivables-1920-light-normal",
+      "width": 1920,
+      "height": 1080,
+      "theme": "light",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "receivables-1920-light-large",
+      "width": 1920,
+      "height": 1080,
+      "theme": "light",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "receivables-1920-dark-normal",
+      "width": 1920,
+      "height": 1080,
+      "theme": "dark",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "receivables-1920-dark-large",
+      "width": 1920,
+      "height": 1080,
+      "theme": "dark",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "receivables-2560-light-normal",
+      "width": 2560,
+      "height": 1440,
+      "theme": "light",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "receivables-2560-light-large",
+      "width": 2560,
+      "height": 1440,
+      "theme": "light",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "receivables-2560-dark-normal",
+      "width": 2560,
+      "height": 1440,
+      "theme": "dark",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "receivables-2560-dark-large",
+      "width": 2560,
+      "height": 1440,
+      "theme": "dark",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "receivables-390-light-normal",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "receivables-390-light-large",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "receivables-390-dark-normal",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "receivables-390-dark-large",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "payables-1366-light-normal",
+      "width": 1366,
+      "height": 768,
+      "theme": "light",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "payables-1366-light-large",
+      "width": 1366,
+      "height": 768,
+      "theme": "light",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "payables-1366-dark-normal",
+      "width": 1366,
+      "height": 768,
+      "theme": "dark",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "payables-1366-dark-large",
+      "width": 1366,
+      "height": 768,
+      "theme": "dark",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "payables-1920-light-normal",
+      "width": 1920,
+      "height": 1080,
+      "theme": "light",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "payables-1920-light-large",
+      "width": 1920,
+      "height": 1080,
+      "theme": "light",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "payables-1920-dark-normal",
+      "width": 1920,
+      "height": 1080,
+      "theme": "dark",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "payables-1920-dark-large",
+      "width": 1920,
+      "height": 1080,
+      "theme": "dark",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "payables-2560-light-normal",
+      "width": 2560,
+      "height": 1440,
+      "theme": "light",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "payables-2560-light-large",
+      "width": 2560,
+      "height": 1440,
+      "theme": "light",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "payables-2560-dark-normal",
+      "width": 2560,
+      "height": 1440,
+      "theme": "dark",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "payables-2560-dark-large",
+      "width": 2560,
+      "height": 1440,
+      "theme": "dark",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "payables-390-light-normal",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "payables-390-light-large",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "payables-390-dark-normal",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "payables-390-dark-large",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "statement-1366-light-normal",
+      "width": 1366,
+      "height": 768,
+      "theme": "light",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "statement-1366-light-large",
+      "width": 1366,
+      "height": 768,
+      "theme": "light",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "statement-1366-dark-normal",
+      "width": 1366,
+      "height": 768,
+      "theme": "dark",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "statement-1366-dark-large",
+      "width": 1366,
+      "height": 768,
+      "theme": "dark",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "statement-1920-light-normal",
+      "width": 1920,
+      "height": 1080,
+      "theme": "light",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "statement-1920-light-large",
+      "width": 1920,
+      "height": 1080,
+      "theme": "light",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "statement-1920-dark-normal",
+      "width": 1920,
+      "height": 1080,
+      "theme": "dark",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "statement-1920-dark-large",
+      "width": 1920,
+      "height": 1080,
+      "theme": "dark",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "statement-2560-light-normal",
+      "width": 2560,
+      "height": 1440,
+      "theme": "light",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "statement-2560-light-large",
+      "width": 2560,
+      "height": 1440,
+      "theme": "light",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "statement-2560-dark-normal",
+      "width": 2560,
+      "height": 1440,
+      "theme": "dark",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "statement-2560-dark-large",
+      "width": 2560,
+      "height": 1440,
+      "theme": "dark",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "statement-390-light-normal",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "statement-390-light-large",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "statement-390-dark-normal",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "statement-390-dark-large",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "collect-1366-light-normal",
+      "width": 1366,
+      "height": 768,
+      "theme": "light",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "collect-1366-light-large",
+      "width": 1366,
+      "height": 768,
+      "theme": "light",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "collect-1366-dark-normal",
+      "width": 1366,
+      "height": 768,
+      "theme": "dark",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "collect-1366-dark-large",
+      "width": 1366,
+      "height": 768,
+      "theme": "dark",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "collect-1920-light-normal",
+      "width": 1920,
+      "height": 1080,
+      "theme": "light",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "collect-1920-light-large",
+      "width": 1920,
+      "height": 1080,
+      "theme": "light",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "collect-1920-dark-normal",
+      "width": 1920,
+      "height": 1080,
+      "theme": "dark",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "collect-1920-dark-large",
+      "width": 1920,
+      "height": 1080,
+      "theme": "dark",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "collect-2560-light-normal",
+      "width": 2560,
+      "height": 1440,
+      "theme": "light",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "collect-2560-light-large",
+      "width": 2560,
+      "height": 1440,
+      "theme": "light",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "collect-2560-dark-normal",
+      "width": 2560,
+      "height": 1440,
+      "theme": "dark",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "collect-2560-dark-large",
+      "width": 2560,
+      "height": 1440,
+      "theme": "dark",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "collect-390-light-normal",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "collect-390-light-large",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "collect-390-dark-normal",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "collect-390-dark-large",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "pay-1366-light-normal",
+      "width": 1366,
+      "height": 768,
+      "theme": "light",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "pay-1366-light-large",
+      "width": 1366,
+      "height": 768,
+      "theme": "light",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "pay-1366-dark-normal",
+      "width": 1366,
+      "height": 768,
+      "theme": "dark",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "pay-1366-dark-large",
+      "width": 1366,
+      "height": 768,
+      "theme": "dark",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "pay-1920-light-normal",
+      "width": 1920,
+      "height": 1080,
+      "theme": "light",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "pay-1920-light-large",
+      "width": 1920,
+      "height": 1080,
+      "theme": "light",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "pay-1920-dark-normal",
+      "width": 1920,
+      "height": 1080,
+      "theme": "dark",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "pay-1920-dark-large",
+      "width": 1920,
+      "height": 1080,
+      "theme": "dark",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "pay-2560-light-normal",
+      "width": 2560,
+      "height": 1440,
+      "theme": "light",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "pay-2560-light-large",
+      "width": 2560,
+      "height": 1440,
+      "theme": "light",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "pay-2560-dark-normal",
+      "width": 2560,
+      "height": 1440,
+      "theme": "dark",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "pay-2560-dark-large",
+      "width": 2560,
+      "height": 1440,
+      "theme": "dark",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "pay-390-light-normal",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "pay-390-light-large",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "pay-390-dark-normal",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "pay-390-dark-large",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "card-1366-light-normal",
+      "width": 1366,
+      "height": 768,
+      "theme": "light",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "card-1366-light-large",
+      "width": 1366,
+      "height": 768,
+      "theme": "light",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "card-1366-dark-normal",
+      "width": 1366,
+      "height": 768,
+      "theme": "dark",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "card-1366-dark-large",
+      "width": 1366,
+      "height": 768,
+      "theme": "dark",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "card-1920-light-normal",
+      "width": 1920,
+      "height": 1080,
+      "theme": "light",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "card-1920-light-large",
+      "width": 1920,
+      "height": 1080,
+      "theme": "light",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "card-1920-dark-normal",
+      "width": 1920,
+      "height": 1080,
+      "theme": "dark",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "card-1920-dark-large",
+      "width": 1920,
+      "height": 1080,
+      "theme": "dark",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "card-2560-light-normal",
+      "width": 2560,
+      "height": 1440,
+      "theme": "light",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "card-2560-light-large",
+      "width": 2560,
+      "height": 1440,
+      "theme": "light",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "card-2560-dark-normal",
+      "width": 2560,
+      "height": 1440,
+      "theme": "dark",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "card-2560-dark-large",
+      "width": 2560,
+      "height": 1440,
+      "theme": "dark",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "card-390-light-normal",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "card-390-light-large",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "card-390-dark-normal",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "card-390-dark-large",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "collect-form-1366-light-normal",
+      "width": 1366,
+      "height": 768,
+      "theme": "light",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "collect-form-1366-light-large",
+      "width": 1366,
+      "height": 768,
+      "theme": "light",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "collect-form-1366-dark-normal",
+      "width": 1366,
+      "height": 768,
+      "theme": "dark",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "collect-form-1366-dark-large",
+      "width": 1366,
+      "height": 768,
+      "theme": "dark",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "collect-form-1920-light-normal",
+      "width": 1920,
+      "height": 1080,
+      "theme": "light",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "collect-form-1920-light-large",
+      "width": 1920,
+      "height": 1080,
+      "theme": "light",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "collect-form-1920-dark-normal",
+      "width": 1920,
+      "height": 1080,
+      "theme": "dark",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "collect-form-1920-dark-large",
+      "width": 1920,
+      "height": 1080,
+      "theme": "dark",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "collect-form-2560-light-normal",
+      "width": 2560,
+      "height": 1440,
+      "theme": "light",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "collect-form-2560-light-large",
+      "width": 2560,
+      "height": 1440,
+      "theme": "light",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "collect-form-2560-dark-normal",
+      "width": 2560,
+      "height": 1440,
+      "theme": "dark",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "collect-form-2560-dark-large",
+      "width": 2560,
+      "height": 1440,
+      "theme": "dark",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "collect-form-390-light-normal",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "collect-form-390-light-large",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "collect-form-390-dark-normal",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "collect-form-390-dark-large",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "pay-form-1366-light-normal",
+      "width": 1366,
+      "height": 768,
+      "theme": "light",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "pay-form-1366-light-large",
+      "width": 1366,
+      "height": 768,
+      "theme": "light",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "pay-form-1366-dark-normal",
+      "width": 1366,
+      "height": 768,
+      "theme": "dark",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "pay-form-1366-dark-large",
+      "width": 1366,
+      "height": 768,
+      "theme": "dark",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "pay-form-1920-light-normal",
+      "width": 1920,
+      "height": 1080,
+      "theme": "light",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "pay-form-1920-light-large",
+      "width": 1920,
+      "height": 1080,
+      "theme": "light",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "pay-form-1920-dark-normal",
+      "width": 1920,
+      "height": 1080,
+      "theme": "dark",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "pay-form-1920-dark-large",
+      "width": 1920,
+      "height": 1080,
+      "theme": "dark",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "pay-form-2560-light-normal",
+      "width": 2560,
+      "height": 1440,
+      "theme": "light",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "pay-form-2560-light-large",
+      "width": 2560,
+      "height": 1440,
+      "theme": "light",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "pay-form-2560-dark-normal",
+      "width": 2560,
+      "height": 1440,
+      "theme": "dark",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "pay-form-2560-dark-large",
+      "width": 2560,
+      "height": 1440,
+      "theme": "dark",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "pay-form-390-light-normal",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "pay-form-390-light-large",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "font": 20,
+      "scale": 150
+    },
+    {
+      "name": "pay-form-390-dark-normal",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "font": 16,
+      "scale": 100
+    },
+    {
+      "name": "pay-form-390-dark-large",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "font": 20,
+      "scale": 150
+    }
+  ],
+  "errors": [],
+  "retries": [],
+  "realChrome": true,
+  "authBypass": false,
+  "visualOnly": false,
+  "functionalOnly": false
+}
