@@ -713,3 +713,31 @@ Güncel SEC02-A.1 sonucu: STABLE — kontrollü yerel override kabulü. Prisma 7
 ## 27.11.2026 — GIT01 — GitHub Sürümleme ve Teslimat Standardı
 
 Durum: STABLE (origin/main delivery verified: 84664db). Kalıcı kural AGENTS.md içine eklendi. Depo `akinarslan/muhasebe-saas`, remote `origin`, hedef `main`. Doğrulanmış kaynak teslimatları ek onay beklemeden açık dosya listesiyle commit/push edilir; TypeScript, ESLint, build, ilgili regresyon, güvenlik/veri sızıntısı, deployment tetikleyicileri ve uzak SHA kontrolü zorunludur. Başarısız kabul veya güvenli olmayan aktarımda push yapılmaz. Force push ve kontrolsüz merge/rebase yasaktır. Önce HR-LEDGER02 kurtarma/kabulü, ardından birikmiş çalışmaların incelemesi ve uygun commit ayrımı tamamlanır. Sonraki geliştirme kendiliğinden başlatılmaz.
+
+
+## FINANCE02 — 28 Kasım 2026
+
+Genel sonuç PARTIAL. Doğrulanmış main başlangıcından izole geliştirme; eski FIN01–FIN12 görevleri korunur ve aşağıdaki eşleştirmeler ikinci bağımsız başarı sayılmaz. Kanıt: reports/PUSULA_FINANCE02_IMPLEMENTATION_20261128.md ve FINANCE02_VALIDATION/POSTGRES/PERFORMANCE_20261128.json.
+
+| Kod | Görev / mevcut bağlantı | Sonuç |
+|---|---|---|
+| FINANCE02.1 | Müşteri alacakları → FIN01 | PARTIAL; satış kaynakları mevcut, zengin filtreler açık. |
+| FINANCE02.2 | Tedarikçi/işletme borçları → FIN02 | PARTIAL; DEBT/EXPENSE mevcut, otomatik alış bağı açık. |
+| FINANCE02.3 | Ödeme/geçmiş → FIN03 | PARTIAL; mevcut PAY, zengin geçmiş açık. |
+| FINANCE02.4 | Tahsilat/geçmiş → FIN04 | PARTIAL; mevcut COLLECT/POS, yeni gerçek satış kabulü açık. |
+| FINANCE02.5 | Günlük finans → FIN05 | PARTIAL; mevcut özet ve yeni tarihsel fon okuması, tam kırılımlar açık. |
+| FINANCE02.6 | Vade takvimi → FIN06 | PARTIAL; yeni ticari gün/hafta/ay + keyset; HR/instrument/taksit açık. |
+| FINANCE02.7 | Finansal uyarılar → FIN07 | PARTIAL; yeni gecikmiş/bekleyen/vadesiz durumları; 3/7/30 kısayolları açık. |
+| FINANCE02.8 | Çek/senet/taksit → FIN08 | PARTIAL; güvenli ekonomik yaşam döngüsü uygulanmadı. |
+| FINANCE02.9 | Kasa/banka → FIN09 | PARTIAL; tarihsel posting bakiyesi; genel transfer/çoklu fon açık. |
+| FINANCE02.10 | Nakit akışı → FIN10 | PARTIAL; yeni sınırlı ticari senaryo, tam şirket tahmini değil. |
+| FINANCE02.11 | Gider/fatura → FIN11 | PARTIAL; DB02/K4 korunur; ekonomik onay/dönem/tekrarlayan kapsam açık. |
+| FINANCE02.12 | Hızlı işlemler → FIN12 | PARTIAL; mevcut ortak panel, bütün kısayollar açık. |
+| FINANCE02.13 | Cari ekstre → FIN01/02/RPT01 | PARTIAL; mevcut ekstre, genel finans export/sayfalama açık. |
+| FINANCE02.14 | Yetkilendirme → HR-LEDGER02/SEC | PARTIAL; kapsam geneli guard/revoke testleri; yeni tam gerçek HR020 matrisi açık. |
+| FINANCE02.15 | Ekonomik mutabakat/PG → DB02 | PARTIAL; yeni 34 kontrol PASS/M017; tüm FINANCE02 senaryoları açık. |
+| FINANCE02.16 | Tarayıcı/performans/regresyon → PERF02/UI | PARTIAL; 55 dosya/413 test PASS; Chrome/restart/16 görünüm NOT_RUN. |
+
+Yeni modeller/migration yok; 20 canonical migration byte'ları korunur. Önceki HR-LEDGER02 yerel STABLE kabulü genişletilmedi. Canlı kapılar kapalıdır; hesaplama para birimleri ayrıdır. İnsan/WCAG, canlı Neon/deployment, R2 ve v0.7–v1.0 kapıları açık kalır.
+
+GIT02 önerisi: main branch protection, zorunlu PR incelemesi ve secretsiz tsc/lint/build/regresyon CI tasarımı. Bu görevde depo ayarı değiştirilmedi. Tek manuel workflow ve 0 deployment kaydı kontrol edildi. GIT01 kaynak teslimatı cf8efb6ee8133dcdd41284059cf51d4738c4a5db ile doğrulandı; FINANCE02 bütünü tamamlandı sayılmaz.

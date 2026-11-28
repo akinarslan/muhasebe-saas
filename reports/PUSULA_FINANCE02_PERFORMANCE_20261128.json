@@ -1,0 +1,78 @@
+{
+  "environment": "local-loopback-synthetic",
+  "samples": [
+    {
+      "ms": 289.1799000000028,
+      "driverCalls": 2,
+      "bytes": 26057,
+      "heapDelta": 357072,
+      "rssDelta": 4096
+    },
+    {
+      "ms": 304.42509999999675,
+      "driverCalls": 2,
+      "bytes": 26057,
+      "heapDelta": 347944,
+      "rssDelta": 0
+    },
+    {
+      "ms": 290.48959999999715,
+      "driverCalls": 2,
+      "bytes": 26057,
+      "heapDelta": 347816,
+      "rssDelta": 0
+    },
+    {
+      "ms": 441.8248999999996,
+      "driverCalls": 2,
+      "bytes": 26057,
+      "heapDelta": 348520,
+      "rssDelta": 4096
+    },
+    {
+      "ms": 757.7177999999985,
+      "driverCalls": 2,
+      "bytes": 26057,
+      "heapDelta": 355744,
+      "rssDelta": 4096
+    },
+    {
+      "ms": 497.67129999999815,
+      "driverCalls": 2,
+      "bytes": 26057,
+      "heapDelta": 349080,
+      "rssDelta": 4096
+    },
+    {
+      "ms": 463.19880000000194,
+      "driverCalls": 2,
+      "bytes": 26057,
+      "heapDelta": 348720,
+      "rssDelta": 0
+    },
+    {
+      "ms": 350.52230000000054,
+      "driverCalls": 2,
+      "bytes": 26057,
+      "heapDelta": 347672,
+      "rssDelta": 4096
+    },
+    {
+      "ms": 293.3323999999993,
+      "driverCalls": 2,
+      "bytes": 26057,
+      "heapDelta": 348592,
+      "rssDelta": 20480
+    },
+    {
+      "ms": 301.15220000000045,
+      "driverCalls": 2,
+      "bytes": 26057,
+      "heapDelta": 348848,
+      "rssDelta": 4096
+    }
+  ],
+  "storedFunctionInternalSql": "NOT_MEASURED",
+  "http": "NOT_MEASURED",
+  "productionLoad": "NOT_RUN"
+}
