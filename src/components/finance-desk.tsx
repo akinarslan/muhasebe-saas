@@ -22,6 +22,7 @@ import {
 } from "@/lib/cloud/finance-ui";
 import { ExpenseDesk } from "./expense-desk";
 import { FinanceQuickActions } from "./finance-quick-actions";
+import { FinancePlanningPanel } from "./finance-planning-panel";
 
 type Fund = { id: string; kind: string; label: string; balance: string };
 type Doc = {
@@ -515,7 +516,8 @@ function FinanceWorkspace({
       ) : (
         <>
           {["planning","invoices"].includes(view) && <ExpensePlanning key={view} section={view} onPersonnel={onPersonnel} onExpense={()=>open({view:"expenses"})} />}
-          {["calendar","instruments","cashflow"].includes(view) && <p role="status">Bu özellik henüz uygulanmadı; finansal işlem oluşturulmaz.</p>}
+          {(view === "calendar" || view === "cashflow") && <FinancePlanningPanel key={`${principal}:${company}:${activity}:${actions.join(",")}:${view}`} scopeKey={`${principal}:${company}:${activity}:${actions.join(",")}`} revision={revision} mode={view} call={call} />}
+          {view === "instruments" && <p role="status">Çek, senet ve taksit yaşam döngüsü henüz uygulanmadı. Belge teslimi kasa/banka tahsilatı değildir; bu ekranda finansal işlem oluşturulmaz.</p>}
           {["kitchen", "personnel", "other"].includes(view) ? (
             <div className="finance-unavailable">
               <h4>

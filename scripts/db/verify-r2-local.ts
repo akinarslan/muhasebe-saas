@@ -17,6 +17,7 @@ import { verifyR2Prisma } from "./verify-r2-prisma";
 import { verifyDb02 } from "./verify-db02";
 import { verifyPeopleApp } from "./verify-people-app";
 import { verifyHrLedger } from "./verify-hr-ledger";
+const finance02 = process.argv.includes("--finance02");
 const hrLedger02 = process.argv.includes("--hr-ledger02");
 const hrLedger = process.argv.includes("--hr-ledger") || hrLedger02;
 const db02 = process.argv.includes("--db02") || hrLedger;
@@ -731,6 +732,10 @@ async function runScenario(scenario: string, start: 15 | 16 | 17 | 18) {
     result.checks.push("repeat-setup-idempotent-17-history");
     await security(admin, target, result.checks);
     result.checks.push(...(await verifyR2Prisma(target, ids)));
+    if (finance02) {
+      const { verifyFinance02 } = await import("./verify-finance02");
+      result.checks.push(...await verifyFinance02(admin, target, ids));
+    }
     const financialBefore = await snapshot(admin);
     await setupLocalR2(target, 17);
     const financialAfter = await snapshot(admin);
@@ -780,7 +785,7 @@ async function main() {
   mkdirSync(root, { recursive: true });
   if(localR2Workspace()!==process.cwd())process.env.TEMP=process.env.TMP=join(localR2Workspace(),"temp");
   const hashes = sqlHashes();
-  for (const [name, phase] of db02
+  for (const [name, phase] of finance02 ? ([["finance02",17]] as const) : db02
     ? ([
         ["db02", 17],
         ["db02fresh", 18],
@@ -794,7 +799,7 @@ async function main() {
     if (!process.argv.includes("--hr-smoke") || name === "db02") await runScenario(name, phase);
   assert.deepEqual(sqlHashes(), hashes);
   writeFileSync(
-    hrLedger02 ? "reports/PUSULA_HR_LEDGER02_POSTGRES_20261127.json" : hrLedger ? "reports/PUSULA_HR_LEDGER01_POSTGRES_20261127.json" : db02
+    finance02 ? "reports/PUSULA_FINANCE02_POSTGRES_20261128.json" : hrLedger02 ? "reports/PUSULA_HR_LEDGER02_POSTGRES_20261127.json" : hrLedger ? "reports/PUSULA_HR_LEDGER01_POSTGRES_20261127.json" : db02
       ? "reports/PUSULA_DB02_POSTGRES_20261127.json"
       : process.argv.includes("--hr-ledger02-regression") ? "reports/PUSULA_HR_LEDGER02_LEGACY_POSTGRES_20261127.json" : process.argv.includes("--hr-regression") ? "reports/PUSULA_HR_LEDGER01_LEGACY_POSTGRES_20261127.json" : process.argv.includes("--db02-regression")
         ? "reports/PUSULA_DB01_R2_REGRESSION_20261127.json"

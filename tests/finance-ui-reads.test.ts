@@ -100,13 +100,13 @@ it("minimizes the new fund DTO before sending any old movement detail", async ()
     { id: companyId(), kind: "CASH", label: "Cash", balance: "100.00" },
   ]);
 });
-it.each(["daily-summary", "b-documents", "history"])(
+it.each(["daily-summary", "b-documents", "history", "planning"])(
   "closes %s when visible personnel records exist",
   async (id) => {
     const f = fixture();
     staff = true;
     await expect(
-      read(f, id, id === "b-documents" ? "&party=SUPPLIER" : "&kind=PAY"),
+      read(f, id, id === "planning" ? "&asOf=2026-11-26" : id === "b-documents" ? "&party=SUPPLIER" : "&kind=PAY"),
     ).rejects.toMatchObject({
       status: 403,
       reason: "PERSONNEL_FINANCE_REVIEW_REQUIRED",
@@ -116,6 +116,12 @@ it.each(["daily-summary", "b-documents", "history"])(
     ).toBe(false);
   },
 );
+it.each(["reports.finance", "finance.approve", "finance.cash", "finance.bank", "finance.payables"])("denies planning after %s revocation", async permission => {
+  const f=fixture();
+  f.grants.splice(f.grants.findIndex(g=>g.permissionId===permission),1);
+  await expect(read(f,"planning","&asOf=2026-11-26")).rejects.toMatchObject({status:403});
+  expect(f.seen.some(q=>q.sql.includes("WITH sources"))).toBe(false);
+});
 it("rejects STAFF and fake office aliases before the existing mutation", async () => {
   const f = fixture();
   const body = {

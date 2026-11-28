@@ -10,6 +10,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## PUSULA raporlama standardı
 
+FINANCE02: Finans planları ve vade takvimi yalnız canonical journal/posting/allocation verisinden türetilir; taslak, fatura metadata, çek teslimi ve taksit planı ikinci bir ekonomik olay oluşturmaz. Tarihsel kalan tutar için yalnız hesaplama tarihine kadarki ödeme ve ters kayıtlar kullanılır. Para birimleri ayrı tutulur. Eksik personel/fon kapsamı şirket toplamı gibi sunulmaz; desteklenmeyen ekonomik yöntemler açıkça kısıtlanır. Yerel kabul canlı finans kullanımını açmaz.
+
 Her PUSULA geliştirme görevinin sonunda ayrıntılı teknik raporları `reports/` klasörüne kaydet; görevin bütün sonuçlarını konsolide bir genel raporda birleştir ve kökteki `LAST_REPORT.md` dosyasını güncelle. Genel raporun eksiksiz içeriğini nihai console yanıtında da göster; yalnız dosya yolu veya kısa özet verme. Önceki raporları koru. Credential, parola, token, DSN ve hassas verileri raporlara yazma; yerel kabulü canlı kabulden ayır.
 
 ## GIT01 — GitHub Sürümleme ve Teslimat Standardı

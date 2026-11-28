@@ -20,6 +20,8 @@ import { expenseCreate, financeRange } from "@/lib/cloud/expense-contracts";
 import { createExpense, expenseList, financeSummary } from "./expenses";
 import { cashActivity, financeHistory, requireNonPersonnelScope } from "./ui-reads";
 import { requireCompleteEmployeeFinanceScope } from "../employee-finance";
+import { planningQuery } from "@/lib/finance-planning";
+import { financePlanning } from "./planning";
 
 export function requireLocalAccounting() {
   try {
@@ -78,6 +80,19 @@ export async function accountingRequest(
         await validateScope(tx, c, s);
         if (method === "GET") await requireCompleteEmployeeFinanceScope(tx);
         if (kind !== "finance") throw new AccessError(404, "NOT_FOUND");
+        if (method === "GET" && id === "planning" && path.length === 2) {
+          // This report combines cash, sales and liabilities. OWN subsets cannot
+          // be presented as complete balances. Re-evaluate grants on every read.
+          for (const permission of ["reports.finance", "finance.accounts", "finance.approve", "finance.payables", "finance.cash", "finance.bank", "sales.view", "materials.costView"]) {
+            authorize(c, permission, r);
+            authorize(c, permission, { ...r, createdById: undefined });
+          }
+          const data = planningQuery.parse({
+            asOf: query.get("asOf"), from: query.get("from"), through: query.get("through"),
+            direction: query.get("direction") || "ALL", status: query.get("status") || "ALL", after: query.get("after"),
+          });
+          return financePlanning(tx, data);
+        }
         if (path.length === 2 && ["expenses", "summary", "office-expenses", "daily-summary"].includes(id)) {
           authorize(c, "finance.payables", r);
           if (method === "POST" && ["expenses", "office-expenses"].includes(id)) {
