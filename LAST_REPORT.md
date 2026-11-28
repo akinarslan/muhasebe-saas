@@ -151,7 +151,7 @@ FINANCE02-B/C/D kullanıcı onayı olmadan başlatılmaz. Açık kalanlar: fatur
 - Depo `akinarslan/muhasebe-saas`; branch `feat/finance02-a-20261128`; hedef `origin/main`.
 - Mevcut kaynak teslimatı `6cafbdef593e802efb3f62bbc0cad5c6767d038e` (`feat(finance02-a): add canonical current accounts, statements and exports`).
 - GitHub Actions: yalnız `pusula-close-only` aktif ve `workflow_dispatch` ile sınırlı; push tetikleyicisi yok. Public deployments API `[]` döndürdü. Push canlı deployment/migration çalıştırmaz.
-- HANDOVER03 rapor ve roadmap değişiklikleri açık dosya listesiyle commit/push edilir; yerel ve uzak SHA doğrulaması aşağıdaki commit bilgisine eklenecektir.
+- HANDOVER03 rapor/roadmap commit'i `839fef0ab7c20e274391091c894fd628a14d4ad2` (`docs(pusula): record FINANCE02-A handover revalidation`) `6cafbde..839fef0` fast-forward ile origin/main'e push edildi. Commit sonrasında yerel ve uzak `main` SHA'sı eşitti. Bu SHA'yı içeren son durum senkronizasyonu ayrı bir docs commit'i olarak push edilir; son tip SHA nihai console çıktısında yer alır.
 - Hariç: `.env`/credential/token/DSN, gerçek müşteri/personel/finans verisi, PostgreSQL data directory, `node_modules`, `.next`, test fixture/runtime, hassas loglar ve iki yinelenen arşiv. Mevcut ana-checkout kullanıcı/operasyon değişiklikleri ayrı bırakıldı.
 
 VS Code/chat başlangıç çalışma dizini depo kökü `C:\Users\tb\Desktop\muhasebe-saas` olarak kaldı; uygulama ve doğrulama dizini `C:\Users\tb\Desktop\muhasebe-saas\.data\finance02`:

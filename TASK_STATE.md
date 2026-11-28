@@ -15,6 +15,7 @@ Son güncelleme: 28.11.2026
 - Worktree: `C:\Users\tb\Desktop\muhasebe-saas\.data\finance02`
 - Branch: `feat/finance02-a-20261128`
 - Devralma anı HEAD = `origin/main`: `6cafbdef593e802efb3f62bbc0cad5c6767d038e`
+- HANDOVER03 rapor/kanıt commit'i: `839fef0ab7c20e274391091c894fd628a14d4ad2` (`docs(pusula): record FINANCE02-A handover revalidation`); fast-forward push PASS. Bu commit sonrası `git ls-remote origin refs/heads/main` yerel HEAD ile eşitti.
 - Ana checkout `C:\Users\tb\Desktop\muhasebe-saas`, branch `feat/pusula-v030-neon-cloud`, ayrı ve kirli durumdadır; dosyaları değiştirilmedi, taşınmadı veya temizlenmedi.
 - `node_modules` finance worktree'de ana checkout'a tek junction'dır; yeni kopya kurulmadı. FINANCE02-A test/fixture/runtime çıktıları ignore edilen `.data\finance02-a` altında tutulur.
 - Başlangıçta C: boş alanı yaklaşık 10,26 GB, boş RAM yaklaşık 3,61 GB; test öncesi/sonrası hiçbir aşamada 3 GB disk eşiği aşılmadı.
@@ -57,6 +58,7 @@ Son güncelleme: 28.11.2026
 - Bu devam işinde uygulama/Prisma/migration kaynak kodu değiştirilmedi. Güncellenen dosyalar: `AGENTS.md`, `ROADMAP.md`, `TASK_STATE.md`, `LAST_REPORT.md`, `reports/PUSULA_FINANCE02_A_IMPLEMENTATION_20261128.md`, `reports/PUSULA_FINANCE02_A_GET_BUDGETS_PHASE1_20261128.json`, `reports/PUSULA_FINANCE02_A_GET_BUDGETS_PHASE2_20261128.json`.
 - İki yinelenen `PUSULA_LAST_REPORT_BEFORE_FINANCE02_A_{MAIN,ROOT}_20261128.md` arşivi ve iki `PUSULA_PHASE{1,2}_B_20261126.json` dosyası stage edilmez; korunur. Ana checkout'taki kirli kullanıcı/operasyon çalışmaları da bu teslimata dahil edilmez.
 - Push öncesi GitHub kontrolü: bir aktif workflow `pusula-close-only`, yalnız `workflow_dispatch`; `push` tetikleyicisi yok. Public deployments API boş liste verdi. Push/migration/deployment tetiklenmez.
+- Son durum raporu senkronizasyonu bu kaydı origin/main'e ekler; final tip SHA/eşitliği teslimat console çıktısında doğrulanır.
 
 ## Uygulamayı çalıştırma
 
@@ -78,4 +80,4 @@ Yerel app çalıştırma komutu live acceptance değildir; uygun yerel yapıland
 
 ## Sonraki adım
 
-FINANCE02-A devrini bu teslimatla kapat. Rapor/doküman commit ve `origin/main` fast-forward push SHA'sını, son `git ls-remote` eşitliğiyle nihai console teslimatında kaydet. Daha sonra FINANCE02-B/C/D için yalnız kullanıcı onayı verilirse yeni worktree ve ayrı kabul aç.
+FINANCE02-A devrini bu teslimatla kapat. Source ve HANDOVER03 commit/push sonuçları raporlandı. Son rapor senkronizasyonu sonrası `git ls-remote` ile nihai branch SHA eşitliğini doğrula; bundan sonra FINANCE02-B/C/D için yalnız kullanıcı onayı verilirse yeni worktree ve ayrı kabul aç.

@@ -760,7 +760,7 @@ Devir HANDOVER03 ile yeniden doğrulandı. Worktree `.data/finance02`, branch `f
 | FINANCE02-A.9 | OWN/DENY/revoke, RLS/MFA, legacy STAFF ve HR hassas kapsamı | PASS — yerel |
 | FINANCE02-A.10 | Disposable gerçek M020 PostgreSQL; canonical ledger mutabakatı, checksum ve test sonunda stop | PASS — 42/42 |
 | FINANCE02-A.11 | Gerçek Chrome; ekonomik akışlar, dosya indirme, 128 responsive görünüm, PostgreSQL/Next restart | PASS — 19 kontrol, 0 hata/retry |
-| FINANCE02-A.12 | Performans/regresyon/GitHub teslimatı; GET bütçesi, 413 regresyonu, tsc/lint/test/generate/build/audit ve güvenli push | PASS — kaynak commit 6cafbde origin/main'de; HANDOVER03 rapor push'u ayrıca doğrulanır |
+| FINANCE02-A.12 | Performans/regresyon/GitHub teslimatı; GET bütçesi, 413 regresyonu, tsc/lint/test/generate/build/audit ve güvenli push | PASS — kaynak commit 6cafbde; HANDOVER03 commit 839fef0 fast-forward ile origin/main'e push edilip eşitliği doğrulandı |
 
 Güncel doğrulama: TypeScript, ESLint, 57 dosya/427 test, offline Prisma generate 7.10.1, Next 16.4.6 webpack production build ve tam/production dependency audit PASS; audit bulgusu 0. `tests/document-system.test.ts` 413 regresyonu PASS. GET açılış/refresh/şirket değişimi bütçeleri 1/1/1. Güncel loopback-sentetik performans 10 örnek/görünüm: alacak 1,44–1,50 sn; borç 1,62–1,66 sn; ekstre 1,43–1,62 sn; tahsilat 1,43–1,46 sn; ödeme 1,63–1,72 sn; XLSX 1,50–1,83 sn; PDF 20,11–22,42 sn. Bu production ölçümü değildir; `internalStoredFunctionSql` ölçülmedi. pg8 `client.query()` deprecation uyarısı raporlanır.
 
