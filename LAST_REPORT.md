@@ -1,6 +1,6 @@
 # PUSULA — FINANCE02-A konsolide teknik sonuç raporu
 
-28.11.2026 — **Genel sonuç: STABLE (yerel kapsam).** FINANCE02-A'nın müşteri alacakları, tedarikçi borçları, tahsilat/ödeme geçmişi, cari hesap kartı, tarihsel sayfalı ekstre, PDF/XLSX/CSV export, yetkilendirme ve gerçek M020 PostgreSQL/Chrome/restart kabulü tamamlandı. **FINANCE02 bütünü PARTIAL'dir**; canlı Neon/deployment, gerçek müşteri verisi, üretim performansı, insan/WCAG kabulü ve FINANCE02-B/C/D açıktır. Yerel STABLE sonucu canlı finans kullanımı veya bütün PUSULA tamamlanması değildir.
+28.11.2026 — **HANDOVER03 güncel yeniden kabul: STABLE (yalnız yerel kapsam).** FINANCE02-A.0–A.12 güncel worktree'de yeniden doğrulandı; ayrı sonuç tablosu ve kanıtlar bu raporun son bölümündedir. **FINANCE02 bütünü PARTIAL'dir**; canlı Neon/deployment, gerçek müşteri verisi, üretim performansı, insan/WCAG kabulü ve FINANCE02-B/C/D açıktır. Yerel STABLE sonucu canlı finans kullanımı veya bütün PUSULA tamamlanması değildir.
 
 ## Kaynak seçimi ve çalışma ortamı
 
@@ -87,10 +87,13 @@ Depoda tek workflow `pusula-close-only.yml` vardır ve yalnız `workflow_dispatc
 
 - Branch: `feat/finance02-a-20261128`
 - Başlangıç: `07697c87f50abb8f1fcadf6f9e59b8723642b0f3`
-- Teslimat commit'i: bu raporun bağlı olduğu kaynak teslimat commit'i; gerçek SHA, push sonucu ve origin/main eşitliği push sonrası bu bölümde ve nihai console yanıtında doğrulanır.
+- Kaynak teslimat commit: `6cafbdef593e802efb3f62bbc0cad5c6767d038e` (`feat(finance02-a): add canonical current accounts, statements and exports`)
+- Push: `git push origin HEAD:main` → `07697c8..6cafbde`, fast-forward, çıkış kodu 0.
+- Uzak doğrulama: `git ls-remote origin refs/heads/main` = `6cafbdef593e802efb3f62bbc0cad5c6767d038e`; yerel HEAD ile eşit.
+- Rapor doğrulama commit: bu teslimat bölümünü güncelleyen dokümantasyon commit'i; nihai SHA nihai console yanıtında ve `git log` ile doğrulanır.
 - Yöntem: açık dosya listesiyle stage (kontrolsüz `git add .` yok), secrets/whitespace ve kapsam kontrolü, açıklayıcı commit, origin/main'e fast-forward push, bağımsız `git ls-remote` karşılaştırması.
 - Hariç tutulanlar: `.env`/credential/parola/token/DSN, gerçek müşteri/personel/finans verisi, PostgreSQL data directory, `node_modules`, `.next`, geçici test ortamı, hassas log ve büyük gereksiz test dosyaları.
-- Commit sonrası kalan değişiklikler: teslimat kapsamı dışındaki mevcut worktree durumu ayrıca raporlanır; kullanıcı işi silinmez.
+- Commit sonrası kalan değişiklikler: yalnız teslimat kapsamı dışındaki 4 üretilebilir artifact untracked kaldı — iki yinelenen eski `LAST_REPORT` arşivi (`..._MAIN_...`, `..._ROOT_...`) ve test çalıştırmasının yeniden ürettiği iki PHASE bütçe JSON'u. Kanonik arşiv `..._FINAL_20261128.md` olarak commit edildi; kullanıcı işi silinmedi.
 
 ## Açık kapsam ve sonraki adım
 
@@ -110,3 +113,52 @@ FINANCE02-B/C/D kullanıcı onayı olmadan başlatılmaz. Açık kalanlar: fatur
 - `reports/samples/finance02-a/` (21 gerçek PDF/XLSX/CSV)
 - `reports/screenshots/finance02-a/` (17 seçilmiş görünüm)
 - `reports/PUSULA_LAST_REPORT_BEFORE_FINANCE02_A_FINAL_20261128.md` (önceki rapor arşivi)
+
+## HANDOVER03 — güncel kabul ve teslimat
+
+### FINANCE02-A.0–A.12
+
+| Kod | Kapsam | Sonuç |
+|---|---|---|
+| FINANCE02-A.0 | Doğru kaynak/worktree, branch/HEAD, ana checkout izolasyonu | PASS |
+| FINANCE02-A.1 | Müşteri alacakları, canonical sales ve tarihsel kalan | PASS — yerel |
+| FINANCE02-A.2 | Tedarikçi borçları, DEBT/EXPENSE ve tarihsel kalan | PASS — yerel |
+| FINANCE02-A.3 | Gerçek tahsilat, idempotency/eşzamanlılık/reversal | PASS — yerel |
+| FINANCE02-A.4 | Gerçek ödeme, idempotency/eşzamanlılık/reversal | PASS — yerel |
+| FINANCE02-A.5 | Tahsilat ve ödeme geçmişleri | PASS — yerel |
+| FINANCE02-A.6 | Müşteri/tedarikçi cari hesap kartları | PASS — yerel |
+| FINANCE02-A.7 | Tarihsel, sayfalı cari ekstre | PASS — yerel |
+| FINANCE02-A.8 | Gerçek PDF/XLSX/CSV | PASS — yerel |
+| FINANCE02-A.9 | OWN/DENY/revoke, RLS/MFA, legacy STAFF, HR hassas veri | PASS — yerel |
+| FINANCE02-A.10 | Gerçek M020 PostgreSQL, canonical ledger ve migration checksum | PASS — 42/42 |
+| FINANCE02-A.11 | Gerçek Chrome, gerçek ekonomik akışlar ve restart | PASS — 19 kontrol, 128 görünüm |
+| FINANCE02-A.12 | Performans, regresyon, GET bütçesi ve GitHub teslimatı | Yerel doğrulamalar PASS; dokümantasyon commit/push aşağıda |
+
+### HANDOVER03 güncel test kanıtı
+
+- `node scripts/testing/validate-finance02-a.mjs postgres-reentry`: PASS, 42/42; M020 migration history 20 checksum byte-eşit; PostgreSQL test sonunda durduruldu.
+- Gerçek Chrome: 19 işlevsel kontrol, 128 responsive görünüm, 0 hata, 0 retry; PostgreSQL ve Next restart kalıcılığı PASS.
+- `tsc`, ESLint, `test` (57 dosya/427 test), offline Prisma 7.10.1 generate ve Next 16.4.6 webpack secretsiz production build PASS.
+- Tam ve production `npm audit` exit 0; iki raporda da 0 bulgu.
+- 413 oversized-request regresyonu `tests/document-system.test.ts` içinde full suite ile PASS.
+- GET budget: app opening 1 GET, refresh 1 GET, company switch 1 GET. Bu jsdom/sentetik kontroldür.
+- Taze loopback-synthetic M020 ölçümü, 10 örnek/görünüm: receivables 1.440–1.495 ms; payables 1.623–1.664 ms; statement 1.433–1.623 ms; collections 1.432–1.461 ms; payments 1.626–1.716 ms; PDF 20.108–22.416 ms; XLSX 1.497–1.831 ms. Production performansı değildir; `internalStoredFunctionSql` NOT_MEASURED.
+- 20 migration değişmedi; `git diff origin/main -- prisma/migrations` boş. pg8 `client.query()` deprecation uyarısı raporlandı.
+- Source01: finans worktree HEAD/origin/main `6cafbdef593e802efb3f62bbc0cad5c6767d038e`; ana checkout'ta 328 status girdisi vardı ve değiştirilmedi. Disk test süresince 3 GB güvenli eşiğinin üstünde kaldı; node_modules kopyalanmadı.
+
+### Handover03 GitHub durumu
+
+- Depo `akinarslan/muhasebe-saas`; branch `feat/finance02-a-20261128`; hedef `origin/main`.
+- Mevcut kaynak teslimatı `6cafbdef593e802efb3f62bbc0cad5c6767d038e` (`feat(finance02-a): add canonical current accounts, statements and exports`).
+- GitHub Actions: yalnız `pusula-close-only` aktif ve `workflow_dispatch` ile sınırlı; push tetikleyicisi yok. Public deployments API `[]` döndürdü. Push canlı deployment/migration çalıştırmaz.
+- HANDOVER03 rapor ve roadmap değişiklikleri açık dosya listesiyle commit/push edilir; yerel ve uzak SHA doğrulaması aşağıdaki commit bilgisine eklenecektir.
+- Hariç: `.env`/credential/token/DSN, gerçek müşteri/personel/finans verisi, PostgreSQL data directory, `node_modules`, `.next`, test fixture/runtime, hassas loglar ve iki yinelenen arşiv. Mevcut ana-checkout kullanıcı/operasyon değişiklikleri ayrı bırakıldı.
+
+VS Code/chat başlangıç çalışma dizini depo kökü `C:\Users\tb\Desktop\muhasebe-saas` olarak kaldı; uygulama ve doğrulama dizini `C:\Users\tb\Desktop\muhasebe-saas\.data\finance02`:
+
+```powershell
+Set-Location 'C:\Users\tb\Desktop\muhasebe-saas\.data\finance02'
+npm.cmd run dev
+```
+
+Production build sonrası `npm.cmd run start` kullanılır. Yerel başlatma canlı finans kabulü değildir. Canlı Neon, deployment/migration, R2/backup/restore, gerçek işletme verisi, production performansı ve insan/WCAG **NOT_RUN**. FINANCE02-B/C/D kullanıcı onayı olmadan başlatılmaz.

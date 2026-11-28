@@ -4,14 +4,14 @@
   "sql": "not measured",
   "runs": [
     {
-      "openingMs": 340.53460000000007,
-      "updateMs": 218.90509999999995,
+      "openingMs": 375.24860000000035,
+      "updateMs": 220.06259999999975,
       "opening": [
         {
           "resource": "bootstrap",
           "method": "GET",
           "status": 200,
-          "durationMs": 26.61830000000009,
+          "durationMs": 33.37990000000036,
           "responseBytes": 632
         }
       ],
@@ -20,27 +20,27 @@
           "resource": "customers",
           "method": "PATCH",
           "status": 200,
-          "durationMs": 32.81880000000001,
+          "durationMs": 34.74400000000014,
           "responseBytes": 17
         },
         {
           "resource": "customers",
           "method": "GET",
           "status": 200,
-          "durationMs": 15.088100000000168,
+          "durationMs": 19.84400000000005,
           "responseBytes": 271
         }
       ]
     },
     {
-      "openingMs": 262.99670000000015,
-      "updateMs": 141.2364,
+      "openingMs": 273.3582999999999,
+      "updateMs": 133.3694000000005,
       "opening": [
         {
           "resource": "bootstrap",
           "method": "GET",
           "status": 200,
-          "durationMs": 16.77040000000011,
+          "durationMs": 16.631800000000112,
           "responseBytes": 632
         }
       ],
@@ -49,27 +49,27 @@
           "resource": "customers",
           "method": "PATCH",
           "status": 200,
-          "durationMs": 31.509300000000167,
+          "durationMs": 20.489400000000387,
           "responseBytes": 17
         },
         {
           "resource": "customers",
           "method": "GET",
           "status": 200,
-          "durationMs": 6.067700000000059,
+          "durationMs": 6.791999999999462,
           "responseBytes": 271
         }
       ]
     },
     {
-      "openingMs": 209.84379999999987,
-      "updateMs": 210.80089999999973,
+      "openingMs": 276.1715000000004,
+      "updateMs": 196.40230000000065,
       "opening": [
         {
           "resource": "bootstrap",
           "method": "GET",
           "status": 200,
-          "durationMs": 10.816900000000032,
+          "durationMs": 19.80959999999959,
           "responseBytes": 632
         }
       ],
@@ -78,27 +78,27 @@
           "resource": "customers",
           "method": "PATCH",
           "status": 200,
-          "durationMs": 41.0619999999999,
+          "durationMs": 36.13290000000052,
           "responseBytes": 17
         },
         {
           "resource": "customers",
           "method": "GET",
           "status": 200,
-          "durationMs": 15.065200000000004,
+          "durationMs": 15.933600000000297,
           "responseBytes": 271
         }
       ]
     },
     {
-      "openingMs": 255.90290000000005,
-      "updateMs": 162.42350000000033,
+      "openingMs": 261.6331,
+      "updateMs": 127.46360000000004,
       "opening": [
         {
           "resource": "bootstrap",
           "method": "GET",
           "status": 200,
-          "durationMs": 20.157200000000103,
+          "durationMs": 16.38510000000042,
           "responseBytes": 632
         }
       ],
@@ -107,27 +107,27 @@
           "resource": "customers",
           "method": "PATCH",
           "status": 200,
-          "durationMs": 43.322400000000016,
+          "durationMs": 18.040899999999965,
           "responseBytes": 17
         },
         {
           "resource": "customers",
           "method": "GET",
           "status": 200,
-          "durationMs": 7.740400000000136,
+          "durationMs": 6.889100000000326,
           "responseBytes": 271
         }
       ]
     },
     {
-      "openingMs": 142.4333999999999,
-      "updateMs": 309.47040000000015,
+      "openingMs": 164.3122000000003,
+      "updateMs": 213.28669999999966,
       "opening": [
         {
           "resource": "bootstrap",
           "method": "GET",
           "status": 200,
-          "durationMs": 10.6850000000004,
+          "durationMs": 10.455200000000332,
           "responseBytes": 632
         }
       ],
@@ -136,27 +136,27 @@
           "resource": "customers",
           "method": "PATCH",
           "status": 200,
-          "durationMs": 66.16349999999966,
+          "durationMs": 44.66440000000057,
           "responseBytes": 17
         },
         {
           "resource": "customers",
           "method": "GET",
           "status": 200,
-          "durationMs": 17.386699999999564,
+          "durationMs": 22.36490000000049,
           "responseBytes": 271
         }
       ]
     },
     {
-      "openingMs": 346.1563000000001,
-      "updateMs": 323.24540000000025,
+      "openingMs": 267.41359999999986,
+      "updateMs": 205.11019999999917,
       "opening": [
         {
           "resource": "bootstrap",
           "method": "GET",
           "status": 200,
-          "durationMs": 12.087399999999889,
+          "durationMs": 20.63289999999961,
           "responseBytes": 632
         }
       ],
@@ -165,27 +165,27 @@
           "resource": "customers",
           "method": "PATCH",
           "status": 200,
-          "durationMs": 65.94029999999975,
+          "durationMs": 35.17239999999947,
           "responseBytes": 17
         },
         {
           "resource": "customers",
           "method": "GET",
           "status": 200,
-          "durationMs": 14.143599999999878,
+          "durationMs": 15.88630000000012,
           "responseBytes": 271
         }
       ]
     },
     {
-      "openingMs": 347.69299999999976,
-      "updateMs": 319.6852999999992,
+      "openingMs": 150.27439999999933,
+      "updateMs": 130.73460000000068,
       "opening": [
         {
           "resource": "bootstrap",
           "method": "GET",
           "status": 200,
-          "durationMs": 10.625900000000001,
+          "durationMs": 11.57629999999972,
           "responseBytes": 632
         }
       ],
@@ -194,27 +194,27 @@
           "resource": "customers",
           "method": "PATCH",
           "status": 200,
-          "durationMs": 63.760699999999815,
+          "durationMs": 26.0661999999993,
           "responseBytes": 17
         },
         {
           "resource": "customers",
           "method": "GET",
           "status": 200,
-          "durationMs": 23.6863000000003,
+          "durationMs": 6.551099999999678,
           "responseBytes": 271
         }
       ]
     },
     {
-      "openingMs": 409.1291999999994,
-      "updateMs": 295.33359999999993,
+      "openingMs": 248.35130000000026,
+      "updateMs": 193.38940000000002,
       "opening": [
         {
           "resource": "bootstrap",
           "method": "GET",
           "status": 200,
-          "durationMs": 14.220999999999549,
+          "durationMs": 11.78690000000006,
           "responseBytes": 632
         }
       ],
@@ -223,27 +223,27 @@
           "resource": "customers",
           "method": "PATCH",
           "status": 200,
-          "durationMs": 54.23790000000008,
+          "durationMs": 39.20789999999943,
           "responseBytes": 17
         },
         {
           "resource": "customers",
           "method": "GET",
           "status": 200,
-          "durationMs": 23.554699999999684,
+          "durationMs": 14.224100000000362,
           "responseBytes": 271
         }
       ]
     },
     {
-      "openingMs": 415.625,
-      "updateMs": 361.15689999999995,
+      "openingMs": 259.9847000000009,
+      "updateMs": 132.96690000000035,
       "opening": [
         {
           "resource": "bootstrap",
           "method": "GET",
           "status": 200,
-          "durationMs": 11.421000000000276,
+          "durationMs": 20.061799999999494,
           "responseBytes": 632
         }
       ],
@@ -252,27 +252,27 @@
           "resource": "customers",
           "method": "PATCH",
           "status": 200,
-          "durationMs": 55.41360000000077,
+          "durationMs": 16.632700000000114,
           "responseBytes": 17
         },
         {
           "resource": "customers",
           "method": "GET",
           "status": 200,
-          "durationMs": 24.860999999999876,
+          "durationMs": 7.295799999999872,
           "responseBytes": 271
         }
       ]
     },
     {
-      "openingMs": 390.95960000000014,
-      "updateMs": 248.41610000000037,
+      "openingMs": 142.48469999999998,
+      "updateMs": 204.17190000000028,
       "opening": [
         {
           "resource": "bootstrap",
           "method": "GET",
           "status": 200,
-          "durationMs": 20.634100000000217,
+          "durationMs": 10.665799999999763,
           "responseBytes": 632
         }
       ],
@@ -281,14 +281,14 @@
           "resource": "customers",
           "method": "PATCH",
           "status": 200,
-          "durationMs": 37.61449999999968,
+          "durationMs": 33.982600000000275,
           "responseBytes": 17
         },
         {
           "resource": "customers",
           "method": "GET",
           "status": 200,
-          "durationMs": 17.195400000000518,
+          "durationMs": 15.66820000000007,
           "responseBytes": 271
         }
       ]
@@ -297,19 +297,19 @@
   "statistics": {
     "openingMs": {
       "n": 10,
-      "mean": 312.12744999999995,
-      "median": 343.3454500000001,
-      "min": 142.4333999999999,
-      "max": 415.625,
-      "p95": 415.625
+      "mean": 241.92324000000013,
+      "median": 260.80890000000045,
+      "min": 142.48469999999998,
+      "max": 375.24860000000035,
+      "p95": 375.24860000000035
     },
     "customerUpdateMs": {
       "n": 10,
-      "mean": 259.06736,
-      "median": 271.87485000000015,
-      "min": 141.2364,
-      "max": 361.15689999999995,
-      "p95": 361.15689999999995
+      "mean": 175.69576000000012,
+      "median": 194.89585000000034,
+      "min": 127.46360000000004,
+      "max": 220.06259999999975,
+      "p95": 220.06259999999975
     },
     "openingGET": {
       "n": 10,

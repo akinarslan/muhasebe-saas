@@ -86,3 +86,42 @@ Performans (loopback sentetik M020 handler, production değil): receivables ~1,9
 Kanıt dosyaları: `reports/PUSULA_FINANCE02_A_REENTRY_20261128.json`, `reports/PUSULA_FINANCE02_A_BROWSER_20261128.json`, `reports/PUSULA_FINANCE02_A_PERFORMANCE_20261128.json`, `reports/PUSULA_FINANCE02_A_SERVICE_20261128.json`, `reports/PUSULA_FINANCE02_A_SERVICE_PROGRESS_20261128.json`, `reports/PUSULA_FINANCE02_A_GET_BUDGETS_PHASE1_20261128.json`, `reports/PUSULA_FINANCE02_A_GET_BUDGETS_PHASE2_20261128.json`, `reports/PUSULA_FINANCE02_A_VALIDATION_20261128.json`, `reports/samples/finance02-a/`, `reports/screenshots/finance02-a/`.
 
 Yerel kabul canlı finans kullanımını, üretim performansını, insan/WCAG kabulünü veya FINANCE02 bütününün tamamlandığını göstermez. FINANCE02-B/C/D kullanıcı onayı olmadan başlatılmaz.
+
+## HANDOVER03 — güncel kabul ve çalışma dizini (28.11.2026)
+
+Devir worktree'si `C:\Users\tb\Desktop\muhasebe-saas\.data\finance02`, branch `feat/finance02-a-20261128` olarak doğrulandı. Devralma anında HEAD `6cafbdef593e802efb3f62bbc0cad5c6767d038e` idi ve `origin/main` ile eşitti. Kirli ana checkout `feat/pusula-v030-neon-cloud` ayrı bırakıldı. Source01 izolasyon çıktısı kök checkout'ta 328 status girdisi ve staged değişiklik olmadığını kaydetti. `node_modules` yalnızca köke junction; yeni kopya yok.
+
+| Kod | Handover03 kabulü | Güncel sonuç |
+|---|---|---|
+| FINANCE02-A.0 | Kaynak dizini / worktree tutarlılığı | PASS — worktree, branch ve remote HEAD doğrulandı; kirli ana checkout değiştirilmedi. |
+| FINANCE02-A.1 | Müşteri alacakları | PASS — gerçek M020 canonical sales, filtreler ve tarihsel bakiye. |
+| FINANCE02-A.2 | Tedarikçi borçları | PASS — gerçek DEBT/EXPENSE kaynağı, vade ve tarihsel bakiye. |
+| FINANCE02-A.3 | Tahsilat | PASS — gerçek kısmi/tam, allocation, idempotency, concurrency/reversal; Chrome 5.000-1.000=4.000. |
+| FINANCE02-A.4 | Ödeme | PASS — gerçek kısmi/tam, allocation, concurrency/reversal; Chrome 5.000-1.000=4.000. |
+| FINANCE02-A.5 | Tahsilat/ödeme geçmişi | PASS — actor/operation ve sunucu sayfalaması. |
+| FINANCE02-A.6 | Cari hesap kartı | PASS — gerçek Chrome müşteri/tedarikçi kartı ve kaynak geçişi. |
+| FINANCE02-A.7 | Tarihsel sayfalı ekstre | PASS — 205+ hareket, tekrar yok, tam bakiye filtre/sayfa boyundan bağımsız. |
+| FINANCE02-A.8 | PDF/XLSX/CSV | PASS — altı rapor türü × üç gerçek format; API/UI/ledger mutabakatı. |
+| FINANCE02-A.9 | Yetki ve hassasiyet | PASS — OWN/DENY/revoke, RLS/MFA, legacy STAFF ve HR hassas veri fail-closed. |
+| FINANCE02-A.10 | M020 PostgreSQL | PASS — `postgres-reentry`, 42/42; M001–M020 checksum eşleşti; `stopped=true`. |
+| FINANCE02-A.11 | Chrome/restart | PASS — 19 işlevsel kontrol, 128 responsive görünüm, 0 hata/0 retry; PostgreSQL ve Next restart kalıcılığı. |
+| FINANCE02-A.12 | Performans, regresyon, GitHub | PASS — güncel yerel test/audit/perf kanıtı; push SHA teslimat kaydında doğrulanır. |
+
+Güncel worktree üzerinde seri doğrulama:
+
+| Kontrol | Sonuç |
+|---|---|
+| TypeScript / ESLint | PASS / PASS |
+| Regresyon | PASS — 57 test dosyası, 427 test |
+| 413 regresyonu | PASS — `tests/document-system.test.ts`, oversized request 413 |
+| Prisma generate | PASS — 7.10.1, offline, env/datasource yüklenmedi |
+| Production build | PASS — Next 16.4.6 webpack; `.env*` içinde yalnız `.env.example` bulundu |
+| Dependency audit | PASS — full 0 bulgu; production 0 bulgu |
+| Migrations | PASS — 20 migration; `git diff origin/main -- prisma/migrations` boş |
+| GET bütçeleri | PASS — opening/refresh/company switch GET = 1/1/1 |
+
+Taze loopback-synthetic M020 handler ölçümü (10 örnek/görünüm; SQL/production değil): receivables 1.440–1.495 ms; payables 1.623–1.664 ms; statement 1.433–1.623 ms; collections 1.432–1.461 ms; payments 1.626–1.716 ms; PDF 20.108–22.416 ms; XLSX 1.497–1.831 ms. `internalStoredFunctionSql` ölçülmedi. pg8 `client.query()` nested/concurrent kullanım deprecation uyarısı görünür ve açık kalır.
+
+GitHub kontrolü: aktif workflow sayısı 1 (`pusula-close-only`), yalnız `workflow_dispatch`; push trigger yok. Public `GET /repos/akinarslan/muhasebe-saas/deployments` boş liste döndürdü. Bu, harici hosting hesaplarının tam envanteri değildir. Canlı Neon/deployment/migration, gerçek işletme verisi, R2/backup/restore ve insan/WCAG testleri çalıştırılmadı.
+
+Doğrulama komutlarının ürettiği yerel loglar ve M020/Chrome raw raporları ignore edilen `.data/finance02-a/` altındadır; hassas credential raporlanmadı. İki GET budget JSON'u yeni ölçümle güncellendi. Önceki raporlar ve başarısız denemeler korundu.

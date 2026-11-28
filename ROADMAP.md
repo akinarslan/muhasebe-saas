@@ -744,20 +744,26 @@ GIT02 önerisi: main branch protection, zorunlu PR incelemesi ve secretsiz tsc/l
 
 ## FINANCE02-A — 28 Kasım 2026 — Yerel kabul STABLE (canlı kabul kapalı)
 
-Başlangıç: origin/main `07697c87f50abb8f1fcadf6f9e59b8723642b0f3`; worktree `.data/finance02`, branch `feat/finance02-a-20261128`. FINANCE02-A, FINANCE02.1–02.16'nın yerel tamamlayıcı alt paketidir; aynı sonucu ikinci kez saymaz ve FINANCE02 bütününü tamamlandı saymaz. Kanıt: `reports/PUSULA_FINANCE02_A_IMPLEMENTATION_20261128.md`, `reports/PUSULA_FINANCE02_A_REENTRY_20261128.json`, `reports/PUSULA_FINANCE02_A_BROWSER_20261128.json`, `reports/PUSULA_FINANCE02_A_PERFORMANCE_20261128.json`, `reports/PUSULA_FINANCE02_A_VALIDATION_20261128.json`.
+Devir HANDOVER03 ile yeniden doğrulandı. Worktree `.data/finance02`, branch `feat/finance02-a-20261128`; devralma anında HEAD ve `origin/main` `6cafbdef593e802efb3f62bbc0cad5c6767d038e` idi. FINANCE02-A, FINANCE02.1–02.16'nın tamamlayıcı alt paketidir; aynı sonucu ikinci kez saymaz ve FINANCE02 bütününü tamamlandı saymaz. Kanıt: `reports/PUSULA_FINANCE02_A_IMPLEMENTATION_20261128.md`, `reports/PUSULA_FINANCE02_A_REENTRY_20261128.json`, `reports/PUSULA_FINANCE02_A_BROWSER_20261128.json`, `reports/PUSULA_FINANCE02_A_PERFORMANCE_20261128.json`, `reports/PUSULA_FINANCE02_A_VALIDATION_20261128.json` ve yeni HANDOVER03 tekrar çalıştırmasının `.data/finance02/.data/finance02-a/` altındaki yerel logları.
 
 | Kod | Kapsam | Sonuç |
 |---|---|---|
-| FIN02-A.1 | Müşteri alacakları; canonical satış journal'ı, segment/şehir/ilçe filtreleri, tarihsel kalan | STABLE — yerel |
-| FIN02-A.2 | Tedarikçi/işletme borçları; DEBT/EXPENSE, tarihsel kalan, vade | STABLE — yerel |
-| FIN02-A.3 | Tahsilat geçmişi; allocation, actor, operation ve sayfalama | STABLE — yerel |
-| FIN02-A.4 | Ödeme geçmişi; allocation, actor, operation ve sayfalama | STABLE — yerel |
-| FIN02-A.5 | Cari hesap kartı; açık/kapalı kaynak, geçmiş, ekstre ve belge referansı geçişi | STABLE — yerel |
-| FIN02-A.6 | Tarihsel sayfalı ekstre; tam hesap bakiyesi, filtre ve sayfa boyundan bağımsız | STABLE — yerel |
-| FIN02-A.7 | PDF/XLSX/CSV export; altı rapor türü, tüm izinli kapsam, sunucu yetkisi, step-up | STABLE — yerel |
-| FIN02-A.8 | Yetkilendirme; OWN/DENY fail-closed, legacy STAFF ret, HR hassas kapsam reddi, revoke | STABLE — yerel |
-| FIN02-A.9 | M020 PostgreSQL, gerçek Chrome, restart, performans ve regresyon kabulü | STABLE — yerel |
+| FINANCE02-A.0 | Kaynak dizini tutarlılığı; finance worktree, branch/HEAD, kirli ana checkout izolasyonu, tek node_modules junction | PASS |
+| FINANCE02-A.1 | Müşteri alacakları; canonical satış kaynağı, segment/şehir/ilçe filtreleri, tarihsel kalan | PASS — yerel |
+| FINANCE02-A.2 | Tedarikçi borçları; DEBT/EXPENSE, tarihsel kalan ve vade | PASS — yerel |
+| FINANCE02-A.3 | Tahsilat; gerçek kısmi/tam tahsilat, allocation, idempotency, eşzamanlılık ve reversal | PASS — yerel |
+| FINANCE02-A.4 | Ödeme; gerçek kısmi/tam ödeme, allocation, idempotency, eşzamanlılık ve reversal | PASS — yerel |
+| FINANCE02-A.5 | Tahsilat/ödeme işlem geçmişleri; actor/operation, server pagination | PASS — yerel |
+| FINANCE02-A.6 | Cari hesap kartları; müşteri ve tedarikçi, açık/kapalı kaynaklar, işlem ve belge geçişleri | PASS — yerel |
+| FINANCE02-A.7 | Tarihsel ve sayfalı ekstre; 205+ hareket, carried balance, filtre/sayfadan bağımsız tam bakiye | PASS — yerel |
+| FINANCE02-A.8 | Gerçek PDF/XLSX/CSV; altı rapor türü, yetkili tam kapsam, step-up/no-store | PASS — yerel |
+| FINANCE02-A.9 | OWN/DENY/revoke, RLS/MFA, legacy STAFF ve HR hassas kapsamı | PASS — yerel |
+| FINANCE02-A.10 | Disposable gerçek M020 PostgreSQL; canonical ledger mutabakatı, checksum ve test sonunda stop | PASS — 42/42 |
+| FINANCE02-A.11 | Gerçek Chrome; ekonomik akışlar, dosya indirme, 128 responsive görünüm, PostgreSQL/Next restart | PASS — 19 kontrol, 0 hata/retry |
+| FINANCE02-A.12 | Performans/regresyon/GitHub teslimatı; GET bütçesi, 413 regresyonu, tsc/lint/test/generate/build/audit ve güvenli push | PASS — kaynak commit 6cafbde origin/main'de; HANDOVER03 rapor push'u ayrıca doğrulanır |
 
-Doğrulama özeti: gerçek M020 `postgres-reentry` 42/42 PASS (`stopped=true`); gerçek Chrome 19 işlevsel kontrol ve 128 responsive görünüm, 0 tarayıcı hatası, 0 yeniden deneme; PostgreSQL ve Next süreç restart sonrası kalıcılık PASS; regresyon 57 dosya/427 test PASS; tsc, ESLint, offline Prisma generate 7.10.1 ve secretsiz production build (Next 16.4.6 webpack) PASS; tam ve production dependency audit 0 bulgu; 20 canonical migration byte düzeyinde değişmedi. Ölçülen sınırlar: whole-scope PDF export ~30,5–32,7 sn; pg8 eşzamanlı `client.query` deprecation uyarısı; `internalStoredFunctionSql: NOT_MEASURED`; production ve insan/WCAG kabulü NOT_RUN. Canlı Neon, deployment, R2, gerçek müşteri verisi ve FINANCE02-B/C/D bu kabulün dışındadır.
+Güncel doğrulama: TypeScript, ESLint, 57 dosya/427 test, offline Prisma generate 7.10.1, Next 16.4.6 webpack production build ve tam/production dependency audit PASS; audit bulgusu 0. `tests/document-system.test.ts` 413 regresyonu PASS. GET açılış/refresh/şirket değişimi bütçeleri 1/1/1. Güncel loopback-sentetik performans 10 örnek/görünüm: alacak 1,44–1,50 sn; borç 1,62–1,66 sn; ekstre 1,43–1,62 sn; tahsilat 1,43–1,46 sn; ödeme 1,63–1,72 sn; XLSX 1,50–1,83 sn; PDF 20,11–22,42 sn. Bu production ölçümü değildir; `internalStoredFunctionSql` ölçülmedi. pg8 `client.query()` deprecation uyarısı raporlanır.
+
+M001–M020 migration byte'ları değişmedi (20 migration; `git diff origin/main -- prisma/migrations` boş). GitHub'da tek aktif workflow `workflow_dispatch`; push trigger yok. Public GitHub deployments API boş liste döndürdü. Yerel kabul canlı Neon/deployment, gerçek işletme verisi, R2/backup/restore, production performansı ve insan/WCAG kabulini kapsamaz; bunlar NOT_RUN'dır.
 
 HANDOVER01 kaydı: devir `TASK_STATE.md` ile yapılır. Sonraki ajan önce gerçek remote/branch/HEAD/worktree durumunu doğrular; FINANCE02-B/C/D'yi kullanıcı onayı olmadan başlatmaz. Yerel STABLE sonucu canlı finans kullanımı veya PUSULA bütünüyle tamamlanma anlamına gelmez. Açık kalan ana kapılar: FINANCE02-B/C/D, fatura/gider ekonomik onayı, genel fon transferi, çek/senet/taksit, yeni POS/mail order, avans, çoklu borç allocation, tam şirket tahmini; HR11, DOC02/08/09, USR01, RPT01–03, FX01, PERF02, GIT02, BCK01 ve canlı Neon/R2 kabulü.

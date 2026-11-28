@@ -5,7 +5,7 @@
   "ssr": "unchanged guard call site counted as +1; SSR is not rendered by this test",
   "samples": [
     {
-      "openingMs": 84.62910000000011,
+      "openingMs": 91.95910000000003,
       "openingGET": 1,
       "openingContexts": 1,
       "openingContextsWithSSRCallSite": 2,
@@ -13,13 +13,13 @@
       "openingBytes": 2246,
       "metadataReads": 2,
       "refreshGET": 1,
-      "switchMs": 49.85980000000018,
+      "switchMs": 63.492899999999736,
       "switchGET": 1,
       "switchContexts": 1,
       "switchBytes": 2246
     },
     {
-      "openingMs": 71.21090000000004,
+      "openingMs": 75.93870000000015,
       "openingGET": 1,
       "openingContexts": 1,
       "openingContextsWithSSRCallSite": 2,
@@ -27,13 +27,13 @@
       "openingBytes": 2246,
       "metadataReads": 2,
       "refreshGET": 1,
-      "switchMs": 43.80510000000004,
+      "switchMs": 47.09889999999996,
       "switchGET": 1,
       "switchContexts": 1,
       "switchBytes": 2246
     },
     {
-      "openingMs": 65.49710000000005,
+      "openingMs": 57.34760000000006,
       "openingGET": 1,
       "openingContexts": 1,
       "openingContextsWithSSRCallSite": 2,
@@ -41,13 +41,13 @@
       "openingBytes": 2246,
       "metadataReads": 2,
       "refreshGET": 1,
-      "switchMs": 30.859500000000025,
+      "switchMs": 31.301300000000083,
       "switchGET": 1,
       "switchContexts": 1,
       "switchBytes": 2246
     },
     {
-      "openingMs": 26.08739999999989,
+      "openingMs": 23.990999999999985,
       "openingGET": 1,
       "openingContexts": 1,
       "openingContextsWithSSRCallSite": 2,
@@ -55,13 +55,13 @@
       "openingBytes": 2246,
       "metadataReads": 2,
       "refreshGET": 1,
-      "switchMs": 25.267100000000028,
+      "switchMs": 31.864400000000387,
       "switchGET": 1,
       "switchContexts": 1,
       "switchBytes": 2246
     },
     {
-      "openingMs": 24.259199999999964,
+      "openingMs": 23.47940000000017,
       "openingGET": 1,
       "openingContexts": 1,
       "openingContextsWithSSRCallSite": 2,
@@ -69,13 +69,13 @@
       "openingBytes": 2246,
       "metadataReads": 2,
       "refreshGET": 1,
-      "switchMs": 31.253299999999854,
+      "switchMs": 31.28780000000006,
       "switchGET": 1,
       "switchContexts": 1,
       "switchBytes": 2246
     },
     {
-      "openingMs": 23.284999999999854,
+      "openingMs": 23.731399999999667,
       "openingGET": 1,
       "openingContexts": 1,
       "openingContextsWithSSRCallSite": 2,
@@ -83,13 +83,13 @@
       "openingBytes": 2246,
       "metadataReads": 2,
       "refreshGET": 1,
-      "switchMs": 31.665999999999713,
+      "switchMs": 30.812399999999798,
       "switchGET": 1,
       "switchContexts": 1,
       "switchBytes": 2246
     },
     {
-      "openingMs": 24.82609999999977,
+      "openingMs": 58.99469999999974,
       "openingGET": 1,
       "openingContexts": 1,
       "openingContextsWithSSRCallSite": 2,
@@ -97,13 +97,13 @@
       "openingBytes": 2246,
       "metadataReads": 2,
       "refreshGET": 1,
-      "switchMs": 79.49990000000025,
+      "switchMs": 48.02300000000014,
       "switchGET": 1,
       "switchContexts": 1,
       "switchBytes": 2246
     },
     {
-      "openingMs": 89.14719999999988,
+      "openingMs": 73.54190000000017,
       "openingGET": 1,
       "openingContexts": 1,
       "openingContextsWithSSRCallSite": 2,
@@ -111,13 +111,13 @@
       "openingBytes": 2246,
       "metadataReads": 2,
       "refreshGET": 1,
-      "switchMs": 66.93910000000005,
+      "switchMs": 45.70080000000007,
       "switchGET": 1,
       "switchContexts": 1,
       "switchBytes": 2246
     },
     {
-      "openingMs": 107.54580000000033,
+      "openingMs": 56.72659999999996,
       "openingGET": 1,
       "openingContexts": 1,
       "openingContextsWithSSRCallSite": 2,
@@ -125,13 +125,13 @@
       "openingBytes": 2246,
       "metadataReads": 2,
       "refreshGET": 1,
-      "switchMs": 77.49119999999994,
+      "switchMs": 36.10629999999992,
       "switchGET": 1,
       "switchContexts": 1,
       "switchBytes": 2246
     },
     {
-      "openingMs": 106.97530000000006,
+      "openingMs": 23.100000000000364,
       "openingGET": 1,
       "openingContexts": 1,
       "openingContextsWithSSRCallSite": 2,
@@ -139,7 +139,7 @@
       "openingBytes": 2246,
       "metadataReads": 2,
       "refreshGET": 1,
-      "switchMs": 30.317199999999957,
+      "switchMs": 31.339100000000144,
       "switchGET": 1,
       "switchContexts": 1,
       "switchBytes": 2246
@@ -148,11 +148,11 @@
   "statistics": {
     "openingMs": {
       "n": 10,
-      "mean": 62.346309999999995,
-      "median": 68.35400000000004,
-      "min": 23.284999999999854,
-      "max": 107.54580000000033,
-      "p95": 107.54580000000033
+      "mean": 50.88104000000003,
+      "median": 57.03710000000001,
+      "min": 23.100000000000364,
+      "max": 91.95910000000003,
+      "p95": 91.95910000000003
     },
     "openingGET": {
       "n": 10,
@@ -212,11 +212,11 @@
     },
     "switchMs": {
       "n": 10,
-      "mean": 46.695820000000005,
-      "median": 37.735549999999876,
-      "min": 25.267100000000028,
-      "max": 79.49990000000025,
-      "p95": 79.49990000000025
+      "mean": 39.70269000000003,
+      "median": 33.98535000000015,
+      "min": 30.812399999999798,
+      "max": 63.492899999999736,
+      "p95": 63.492899999999736
     },
     "switchGET": {
       "n": 10,
