@@ -153,7 +153,9 @@ fast-forward to `origin/main`. Immediately after the source push, `git rev-parse
 HEAD` and `git ls-remote origin refs/heads/main` both returned
 `d279ccd723615ea037655c5ae461a6fac7d0fab2`. The separate dirty repository-root
 checkout was untouched. This report/handoff synchronization is a separate
-documentation-only push; its final SHA equality is checked after that push.
+documentation-only push: `15ba9a7ed12bb5902d2859f67d35ad9d429d6f30`
+(`docs(pusula): record FINANCE02-B1 delivery`). Its post-push local/remote SHA
+equality passed.
 
 Pre-push review found one manual `pusula-close-only` GitHub Actions workflow
 with no push trigger, an empty public deployments API result, and no deployment

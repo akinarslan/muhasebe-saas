@@ -203,7 +203,9 @@ FINANCE02-B1 stays **PARTIAL / IN_PROGRESS**. Complete B1-specific real
 Chrome/restart, cash/credit UI, and partial-payment coverage before calling the
 package accepted. B2/B3/B4/C/D were not started. Live/production/human
 acceptance remains **NOT_RUN**. This report-only synchronization is pushed
-separately; its final local/remote SHA equality is verified after that push.
+separately as `15ba9a7ed12bb5902d2859f67d35ad9d429d6f30`
+(`docs(pusula): record FINANCE02-B1 delivery`); the post-push local/remote SHA
+equality passed.
 
 Run the app only from the finance worktree:
 

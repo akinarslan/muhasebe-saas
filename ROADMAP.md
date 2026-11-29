@@ -825,3 +825,8 @@ repository deployment configuration; the public deployments API was empty.
 External provider settings are not visible. The two modified A budget JSONs
 and six untracked archive/report files remain excluded and preserved. No live
 deployment, migration, or Neon operation was invoked.
+
+The accompanying handoff/report synchronization commit,
+`15ba9a7ed12bb5902d2859f67d35ad9d429d6f30`
+(`docs(pusula): record FINANCE02-B1 delivery`), was also pushed to `origin/main`;
+post-push local/remote SHA equality passed.
