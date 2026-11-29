@@ -14,6 +14,7 @@ Son güncelleme: 29.11.2026
 - Existing B1 implementation and earlier worktree changes are preserved. No user checkout was cleaned or moved. Two modified FINANCE02-A budget JSON files and pre-existing untracked archive/report artifacts remain separate from this B1 delivery.
 - M001–M020 migration SQL bytes match `origin/main`; M021 is an additive local candidate. No live migration or deployment was attempted.
 - Next: implement/verify B1-specific real Chrome/restart, cash/credit UI, and partial-payment cases; then reassess B1 completion. Do not start B2/B3/B4/C/D.
+- 29.11.2026 close verification: current source baseline rerun PASS; close-specific 3000 cash, 6000 credit, 6100 invoice, 4000+2100 partial payment, real Chrome/restart, and screenshot matrix remain NOT_RUN/PARTIAL. Close fixture attempts were diagnostic only and removed; no close failure is counted as PASS.
 
 ## Completed package: DEV01
 

@@ -830,3 +830,7 @@ The accompanying handoff/report synchronization commit,
 `15ba9a7ed12bb5902d2859f67d35ad9d429d6f30`
 (`docs(pusula): record FINANCE02-B1 delivery`), was also pushed to `origin/main`;
 post-push local/remote SHA equality passed.
+
+## FINANCE02-B1-CLOSE — 29.11.2026 — PARTIAL
+
+The close task did not turn the existing baseline package into STABLE. Existing dynamic category/API and M021 invoice lifecycle coverage remain intact, but close-specific real Chrome, 3000 TRY cash expense, 6000 TRY credit expense, 6100 TRY invoice, 4000 plus 2100 partial payment, close-specific restart, 16 view combinations, screenshots, and close performance baseline remain NOT_RUN or PARTIAL. Close fixture attempts were diagnostic and removed; no failed attempt is counted as PASS.

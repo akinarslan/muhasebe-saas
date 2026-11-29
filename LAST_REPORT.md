@@ -207,6 +207,24 @@ separately as `15ba9a7ed12bb5902d2859f67d35ad9d429d6f30`
 (`docs(pusula): record FINANCE02-B1 delivery`); the post-push local/remote SHA
 equality passed.
 
+## FINANCE02-B1-CLOSE, 29.11.2026
+
+The close task was reclassified as **PARTIAL**. The latest baseline
+disposable PostgreSQL M001–M021 run passed with exit 0; close-specific real
+Chrome, 3000 TRY cash expense, 6000 TRY credit expense, 6100 TRY invoice,
+4000 plus 2100 partial/full payments, close-specific restart, viewport
+screenshots, and close performance measurements remain NOT_RUN or unresolved.
+
+Diagnostic close fixture attempts were removed and are not counted as PASS.
+They exposed a close-fund opening and browser verifier mismatch, not a
+completed economic acceptance. No product migration or second ledger was
+added. M001–M020 remain byte-identical; M021 remains additive local-only.
+
+The close report is
+`reports/PUSULA_FINANCE02_B1_CLOSE_IMPLEMENTATION_20261129.md`. Its current
+decision is PARTIAL. Live/production/human/WCAG acceptance remains NOT_RUN.
+B2/B3/B4/C/D and PERF03 optimization were not started.
+
 Run the app only from the finance worktree:
 
 ```powershell

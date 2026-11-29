@@ -197,7 +197,7 @@
         "new-prisma-client-persistent-read-after-disconnect",
         "real-signout-old-session-rejected"
       ],
-      "directory": "C:\\Users\\tb\\Desktop\\muhasebe-saas\\.data\\finance02\\.data\\r2-fixtures\\00a4f735-09c7-4a43-8a89-5e884bd4867a",
+      "directory": "C:\\Users\\tb\\Desktop\\muhasebe-saas\\.data\\finance02\\.data\\r2-fixtures\\447b68bb-90f5-411b-a9e1-717a51753784",
       "stopped": true,
       "preservation": {
         "before": {
@@ -215,15 +215,15 @@
           },
           "AuthUser": {
             "count": 1,
-            "hash": "032018ec1d923768acdb38d72f607a5b"
+            "hash": "7a2b553f1b02b01e0bddeef371be81b2"
           },
           "Membership": {
             "count": 1,
-            "hash": "6d765b2e54569b6a44721b4d5c550088"
+            "hash": "27d251fa343b2eeae227ba9d82c1407e"
           },
           "Customer": {
             "count": 1,
-            "hash": "ee1f08930a7279606ddc2c35db257e3f"
+            "hash": "606a24e1cb2851ab1263483ffb9d4adc"
           },
           "Material": {
             "count": 1,
@@ -235,15 +235,15 @@
           },
           "Supplier": {
             "count": 1,
-            "hash": "3000120ed5d0b1c6aee879b0f00733cd"
+            "hash": "738d110abca37aa323ee8aee8b835e66"
           },
           "PurchaseOrder": {
             "count": 1,
-            "hash": "6d2796f5c852247b04fffd313f538289"
+            "hash": "7e27f6da3451dc2d5c1ad9b8e1b0b367"
           },
           "RoleAssignment": {
             "count": 1,
-            "hash": "3d78df2a11488eaea0c7b87947bce061"
+            "hash": "884b86fa6ba32029c46016e447cc9b8a"
           },
           "PermissionScope": {
             "count": 1,
@@ -251,15 +251,15 @@
           },
           "StockLocation": {
             "count": 1,
-            "hash": "7584cc8cd19d99afdeed2686b135503f"
+            "hash": "cf5c33cda72f7e1baef2c24c52d9f3da"
           },
           "FinanceJournal": {
             "count": 1,
-            "hash": "265feae04339567153f46bff612a1e6f"
+            "hash": "e817a97c9928dea7fc8375071f0d5465"
           },
           "FinancePosting": {
             "count": 2,
-            "hash": "89fdb0e1239b4f2a65585d4b94be02a4"
+            "hash": "f9c4516254f1a2d7a52e72cf7d2915d1"
           }
         },
         "after": {
@@ -277,15 +277,15 @@
           },
           "AuthUser": {
             "count": 1,
-            "hash": "032018ec1d923768acdb38d72f607a5b"
+            "hash": "7a2b553f1b02b01e0bddeef371be81b2"
           },
           "Membership": {
             "count": 1,
-            "hash": "6d765b2e54569b6a44721b4d5c550088"
+            "hash": "27d251fa343b2eeae227ba9d82c1407e"
           },
           "Customer": {
             "count": 1,
-            "hash": "ee1f08930a7279606ddc2c35db257e3f"
+            "hash": "606a24e1cb2851ab1263483ffb9d4adc"
           },
           "Material": {
             "count": 1,
@@ -297,15 +297,15 @@
           },
           "Supplier": {
             "count": 1,
-            "hash": "3000120ed5d0b1c6aee879b0f00733cd"
+            "hash": "738d110abca37aa323ee8aee8b835e66"
           },
           "PurchaseOrder": {
             "count": 1,
-            "hash": "6d2796f5c852247b04fffd313f538289"
+            "hash": "7e27f6da3451dc2d5c1ad9b8e1b0b367"
           },
           "RoleAssignment": {
             "count": 1,
-            "hash": "3d78df2a11488eaea0c7b87947bce061"
+            "hash": "884b86fa6ba32029c46016e447cc9b8a"
           },
           "PermissionScope": {
             "count": 1,
@@ -313,15 +313,15 @@
           },
           "StockLocation": {
             "count": 1,
-            "hash": "7584cc8cd19d99afdeed2686b135503f"
+            "hash": "cf5c33cda72f7e1baef2c24c52d9f3da"
           },
           "FinanceJournal": {
             "count": 1,
-            "hash": "265feae04339567153f46bff612a1e6f"
+            "hash": "e817a97c9928dea7fc8375071f0d5465"
           },
           "FinancePosting": {
             "count": 2,
-            "hash": "89fdb0e1239b4f2a65585d4b94be02a4"
+            "hash": "f9c4516254f1a2d7a52e72cf7d2915d1"
           }
         }
       },
@@ -415,117 +415,117 @@
         "before": {
           "Employee": {
             "count": 12,
-            "hash": "90d153ab1c3abf175d0d74e9060e5e84"
+            "hash": "dd71afdb83ef224c7dfc410ee8417362"
           },
           "EmployeeDepartment": {
             "count": 3,
-            "hash": "281aace5dfbe4e71c925de8ecd5dfa50"
+            "hash": "51463f39e7d179585c5fa2c349338502"
           },
           "EmployeePrivate": {
             "count": 3,
-            "hash": "83fa57837efdc42f8fc6597dc1e5d549"
+            "hash": "fc8e5e6f162563308bf3522766c1f95f"
           },
           "EmployeeSalaryHistory": {
             "count": 5,
-            "hash": "96daf08e0436f674e7ad2af3d6cba1b8"
+            "hash": "0b6cf884e89a80a33d61d3b1039b1ab0"
           },
           "ExpenseCategory": {
             "count": 64,
-            "hash": "191c7e4f07edf9c93b231c556e175201"
+            "hash": "74bc4056fed1a8e69f618281071e3d82"
           },
           "ExpenseCategoryRevision": {
             "count": 71,
-            "hash": "06de8c8cca3768c79a097e38f5d2f1da"
+            "hash": "0c1be4a9cd17bc0447435b0b1efa12a3"
           },
           "ExpenseInvoice": {
             "count": 4,
-            "hash": "30cb11a2cf41eec4d99638857cf0b184"
+            "hash": "60d2f7f7c2a223390b4fa6e81fc4bf7d"
           },
           "FinanceAccount": {
             "count": 6,
-            "hash": "290a7f35e9a460abd87b53f03a8cee15"
+            "hash": "c2e2b17620e8ba25f3278149178278c3"
           },
           "FinanceJournal": {
             "count": 4,
-            "hash": "2e65b5c413c97d42ffa09ece84f63838"
+            "hash": "10ae3149c3ef1e6a6ad6d52fb6cb8eeb"
           },
           "FinancePosting": {
             "count": 9,
-            "hash": "4cb1919e041c1f4bac1bcc55878123d5"
+            "hash": "e697eb9941bc335b029c7a0610dcfaa8"
           },
           "FinanceOperation": {
             "count": 3,
-            "hash": "f039dc2d0ac699dfb31a664920d274eb"
+            "hash": "c97d9166ef5ab4b3e50f1b3c980b9484"
           },
           "FinanceFundMovement": {
             "count": 2,
-            "hash": "2cdba7a87fc82f2ebc6ab65c10cb4d8a"
+            "hash": "2c126f15a368333b39cb251b9921b917"
           },
           "FinanceAllocation": {
             "count": 1,
-            "hash": "b8ad44b2923f2b62dcfc2758417875ee"
+            "hash": "47ac6188a955993f96d4788ccfedbb8e"
           },
           "FinanceExpense": {
             "count": 1,
-            "hash": "f196b636922aad38697a422dae92f7da"
+            "hash": "fbae29bf846995f40e2fd4880aa68510"
           }
         },
         "after": {
           "Employee": {
             "count": 12,
-            "hash": "90d153ab1c3abf175d0d74e9060e5e84"
+            "hash": "dd71afdb83ef224c7dfc410ee8417362"
           },
           "EmployeeDepartment": {
             "count": 3,
-            "hash": "281aace5dfbe4e71c925de8ecd5dfa50"
+            "hash": "51463f39e7d179585c5fa2c349338502"
           },
           "EmployeePrivate": {
             "count": 3,
-            "hash": "83fa57837efdc42f8fc6597dc1e5d549"
+            "hash": "fc8e5e6f162563308bf3522766c1f95f"
           },
           "EmployeeSalaryHistory": {
             "count": 5,
-            "hash": "96daf08e0436f674e7ad2af3d6cba1b8"
+            "hash": "0b6cf884e89a80a33d61d3b1039b1ab0"
           },
           "ExpenseCategory": {
             "count": 64,
-            "hash": "191c7e4f07edf9c93b231c556e175201"
+            "hash": "74bc4056fed1a8e69f618281071e3d82"
           },
           "ExpenseCategoryRevision": {
             "count": 71,
-            "hash": "06de8c8cca3768c79a097e38f5d2f1da"
+            "hash": "0c1be4a9cd17bc0447435b0b1efa12a3"
           },
           "ExpenseInvoice": {
             "count": 4,
-            "hash": "30cb11a2cf41eec4d99638857cf0b184"
+            "hash": "60d2f7f7c2a223390b4fa6e81fc4bf7d"
           },
           "FinanceAccount": {
             "count": 6,
-            "hash": "290a7f35e9a460abd87b53f03a8cee15"
+            "hash": "c2e2b17620e8ba25f3278149178278c3"
           },
           "FinanceJournal": {
             "count": 4,
-            "hash": "2e65b5c413c97d42ffa09ece84f63838"
+            "hash": "10ae3149c3ef1e6a6ad6d52fb6cb8eeb"
           },
           "FinancePosting": {
             "count": 9,
-            "hash": "4cb1919e041c1f4bac1bcc55878123d5"
+            "hash": "e697eb9941bc335b029c7a0610dcfaa8"
           },
           "FinanceOperation": {
             "count": 3,
-            "hash": "f039dc2d0ac699dfb31a664920d274eb"
+            "hash": "c97d9166ef5ab4b3e50f1b3c980b9484"
           },
           "FinanceFundMovement": {
             "count": 2,
-            "hash": "2cdba7a87fc82f2ebc6ab65c10cb4d8a"
+            "hash": "2c126f15a368333b39cb251b9921b917"
           },
           "FinanceAllocation": {
             "count": 1,
-            "hash": "b8ad44b2923f2b62dcfc2758417875ee"
+            "hash": "47ac6188a955993f96d4788ccfedbb8e"
           },
           "FinanceExpense": {
             "count": 1,
-            "hash": "f196b636922aad38697a422dae92f7da"
+            "hash": "fbae29bf846995f40e2fd4880aa68510"
           }
         }
       }
