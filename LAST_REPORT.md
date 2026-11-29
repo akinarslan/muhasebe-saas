@@ -26,13 +26,16 @@ remain open or NOT_RUN.
 
 - Remote: `origin` → `https://github.com/akinarslan/muhasebe-saas.git`;
   destination: `main`.
-- Pre-delivery local `HEAD`: `c30f7415b691ab0b78ccfb4c47af87ea2403e14a`.
-- Pre-delivery `origin/main`: `c30f7415b691ab0b78ccfb4c47af87ea2403e14a`.
+- Pre-delivery local `HEAD` and `origin/main`:
+  `c30f7415b691ab0b78ccfb4c47af87ea2403e14a`.
 - Active worktree branch: `feat/finance02-a-20261128`. The separate dirty
   repository-root checkout was left untouched.
-- Source commit/push for this continuation: **pending final stage review**.
-- After delivery, this report must be synchronized with the source commit,
-  push result, final remote SHA, and any excluded/uncommitted changes.
+- Source commit: `d279ccd723615ea037655c5ae461a6fac7d0fab2`
+  (`feat(finance02-b1): add invoice lifecycle candidate`).
+- Push: **PASS**, fast-forward to `origin/main`; immediately after the source
+  push, local and remote SHA both equaled
+  `d279ccd723615ea037655c5ae461a6fac7d0fab2`. A documentation-only report
+  synchronization follows, with its final SHA equality checked after push.
 
 ## FINANCE02-A.0–A.12 — historical local acceptance
 
@@ -127,7 +130,7 @@ Two failed attempts are retained as history and were not counted as passes:
 | Secrets-free production build | PASS — Next.js 16.4.6 Webpack |
 | Full dependency audit | PASS — 0 vulnerabilities |
 | Production dependency audit | PASS — 0 vulnerabilities |
-| `git diff --check` | PASS — only existing working-copy line-ending warnings |
+| Committed diff whitespace check | PASS with `core.whitespace=cr-at-eol`; the default check flags only M021 CRLF line endings (576 lines), not trailing spaces |
 | M001–M020 byte comparison | PASS — 20 files, 0 mismatches |
 | Disk threshold | PASS — 14.99 GB free at final measurement, above 3 GB floor |
 
@@ -171,23 +174,36 @@ Handoff/report files: `AGENTS.md`, `ROADMAP.md`, `TASK_STATE.md`,
 `LAST_REPORT.md`, `reports/PUSULA_FINANCE02_B1_IMPLEMENTATION_20261129.md`,
 `reports/PUSULA_FINANCE02_B1_POSTGRES_20261129.json`.
 
-Two modified FINANCE02-A budget JSON files and pre-existing untracked
-archive/report artifacts are preserved but excluded from this B1 delivery.
+Excluded and preserved: modified
+`reports/PUSULA_FINANCE02_A_GET_BUDGETS_PHASE1_20261128.json` and
+`reports/PUSULA_FINANCE02_A_GET_BUDGETS_PHASE2_20261128.json`; untracked
+`reports/PUSULA_FINANCE02_B_IMPLEMENTATION_20261128.md`,
+`reports/PUSULA_LAST_REPORT_BEFORE_FINANCE02_A_MAIN_20261128.md`,
+`reports/PUSULA_LAST_REPORT_BEFORE_FINANCE02_A_ROOT_20261128.md`,
+`reports/PUSULA_LAST_REPORT_BEFORE_FINANCE02_B1_20261129.md`,
+`reports/PUSULA_PHASE1_B_20261126.json`, and
+`reports/PUSULA_PHASE2_B_20261126.json`.
 Secrets, environment files, actual customer/personnel/financial data,
 PostgreSQL data directories, `node_modules`, `.next`, and disposable
 fixture/runtime logs are excluded from staging.
 
 ## Delivery state and next steps
 
-At this report revision, the B1 changes are not yet committed or pushed.
-Commit/push must follow the exact stage review; after delivery, update this
-section with commit message/SHA, push result, final `origin/main` SHA, and any
-remaining uncommitted changes.
+The exact 27-file B1 source/test/report package was reviewed and committed as
+`d279ccd723615ea037655c5ae461a6fac7d0fab2`, then pushed by fast-forward to
+`origin/main`. The remote SHA matched immediately after that push. Only the two
+modified A budget JSONs and six listed untracked archive/report files remain
+outside the commit; the separate dirty repository-root checkout was untouched.
+The source push preflight found one manual `pusula-close-only` workflow with no
+push trigger, an empty public deployments API result, and no deployment
+configuration in the repository. External hosting settings are not visible.
+No live deployment or migration was invoked.
 
 FINANCE02-B1 stays **PARTIAL / IN_PROGRESS**. Complete B1-specific real
 Chrome/restart, cash/credit UI, and partial-payment coverage before calling the
 package accepted. B2/B3/B4/C/D were not started. Live/production/human
-acceptance remains **NOT_RUN**.
+acceptance remains **NOT_RUN**. This report-only synchronization is pushed
+separately; its final local/remote SHA equality is verified after that push.
 
 Run the app only from the finance worktree:
 

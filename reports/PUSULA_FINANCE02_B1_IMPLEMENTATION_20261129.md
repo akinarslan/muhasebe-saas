@@ -99,7 +99,7 @@ full suite passed 77 files / 792 tests.
 | Secrets-free Next.js 16.4.6 Webpack production build | PASS |
 | Full `npm audit` | PASS — 0 vulnerabilities |
 | Production `npm audit --omit=dev` | PASS — 0 vulnerabilities |
-| `git diff --check` | PASS; only existing LF-to-CRLF working-copy warnings |
+| Committed diff whitespace check | PASS with `core.whitespace=cr-at-eol`; default Git flags only M021 CRLF line endings (576 lines), not trailing spaces |
 | GitHub Actions | One active workflow, `pusula-close-only`; manual `workflow_dispatch` only, no push trigger |
 | GitHub deployments API | Empty result |
 | Repository deployment config | No Vercel/Netlify/Fly/Render/Wrangler/Docker deployment config found |
@@ -131,19 +131,35 @@ trigger; external provider settings are not visible from this worktree.
   `LAST_REPORT.md`, and this report. The PostgreSQL JSON acceptance is retained
   beside this report.
 
-Previously modified FINANCE02-A budget JSON files and pre-existing untracked
-archive/report artifacts are preserved but excluded from this B1 delivery.
+Excluded and preserved: modified
+`reports/PUSULA_FINANCE02_A_GET_BUDGETS_PHASE1_20261128.json` and
+`reports/PUSULA_FINANCE02_A_GET_BUDGETS_PHASE2_20261128.json`; untracked
+`reports/PUSULA_FINANCE02_B_IMPLEMENTATION_20261128.md`,
+`reports/PUSULA_LAST_REPORT_BEFORE_FINANCE02_A_MAIN_20261128.md`,
+`reports/PUSULA_LAST_REPORT_BEFORE_FINANCE02_A_ROOT_20261128.md`,
+`reports/PUSULA_LAST_REPORT_BEFORE_FINANCE02_B1_20261129.md`,
+`reports/PUSULA_PHASE1_B_20261126.json`, and
+`reports/PUSULA_PHASE2_B_20261126.json`.
 Secrets, environment files, real customer/personnel/financial data, PostgreSQL
 data directories, `node_modules`, `.next`, and disposable fixture/runtime logs
 are excluded.
 
 ## Delivery and scope
 
-At report creation, local `HEAD` and `origin/main` were both
-`c30f7415b691ab0b78ccfb4c47af87ea2403e14a`; the B1 changes were not yet
-committed or pushed. The source branch is `feat/finance02-a-20261128`. No live
-Neon access, migration, deployment, actual business data, backup/restore, or
-closer workflow was used.
+The 27-file B1 source/test/report package was committed as
+`d279ccd723615ea037655c5ae461a6fac7d0fab2`
+(`feat(finance02-b1): add invoice lifecycle candidate`) and pushed by
+fast-forward to `origin/main`. Immediately after the source push, `git rev-parse
+HEAD` and `git ls-remote origin refs/heads/main` both returned
+`d279ccd723615ea037655c5ae461a6fac7d0fab2`. The separate dirty repository-root
+checkout was untouched. This report/handoff synchronization is a separate
+documentation-only push; its final SHA equality is checked after that push.
+
+Pre-push review found one manual `pusula-close-only` GitHub Actions workflow
+with no push trigger, an empty public deployments API result, and no deployment
+configuration in the repository. External provider settings are not visible.
+No live Neon access, migration, deployment, actual business data, backup/restore,
+or closer workflow was used.
 
 FINANCE02-B1 remains **PARTIAL / IN_PROGRESS**. FINANCE02-B2/B3/B4/C/D were not
 started. Next: complete B1-specific real Chrome/restart and cash/credit plus

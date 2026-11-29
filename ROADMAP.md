@@ -811,3 +811,17 @@ The local disposable PostgreSQL candidate M021 and the tested invoice lifecycle 
 The first acceptance retry found a second opening attempt on an already-open fund; the test was corrected to use the existing canonical fund. The next retry found a hard-coded December query against a current-period synthetic invoice; the test now queries the actual service period. A full-suite run then exposed unregistered M018–M021 migration inventory; exact successor hashes were added without widening the stock scope or backup source release profiles. Focused safeguards passed 49/49 and the final full suite passed 77/77 files, 792/792 tests.
 
 No live Neon, production migration/deployment, actual business data, backup/restore, or closer operation was used. B1 remains **PARTIAL / IN_PROGRESS**. Do not begin B2/B3/B4/C/D without the relevant authorization.
+
+### FINANCE02-B1 source delivery — 29.11.2026
+
+The verified 27-file source/schema/test/report package was committed as
+`d279ccd723615ea037655c5ae461a6fac7d0fab2`
+(`feat(finance02-b1): add invoice lifecycle candidate`) and pushed by
+fast-forward to `origin/main`; local and remote SHA equality passed immediately
+after the push. The package remains PARTIAL: B1 Chrome/restart, complete
+cash/credit UI, partial-payment variants, B1 performance, and human acceptance
+are NOT_RUN. The source push preflight found no GitHub push-trigger workflow or
+repository deployment configuration; the public deployments API was empty.
+External provider settings are not visible. The two modified A budget JSONs
+and six untracked archive/report files remain excluded and preserved. No live
+deployment, migration, or Neon operation was invoked.
