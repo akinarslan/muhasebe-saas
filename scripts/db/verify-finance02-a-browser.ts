@@ -185,6 +185,7 @@ export async function verifyFinance02ABrowser(
       }
     };
     await page.goto(`${origin}/login`);
+    await page.locator('form[data-client-ready="true"]').waitFor();
     await page.locator("input[name=email]").fill(credentials.email);
     await page.locator("input[name=password]").fill(credentials.password);
     await page.locator("button.login-submit").click();

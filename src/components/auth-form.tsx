@@ -10,12 +10,19 @@ export function AuthForm() {
   const [factor, setFactor] = useState(false);
   const [recovery, setRecovery] = useState(false);
   const [account, setAccount] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
   const codeInput = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    formRef.current?.setAttribute("data-client-ready", "true");
+  }, []);
   useEffect(() => {
     if (factor) codeInput.current?.focus();
   }, [factor, recovery]);
   return (
     <form
+      ref={formRef}
+      method="post"
+      data-client-ready="false"
       onSubmit={async (event) => {
         event.preventDefault();
         setPending(true);

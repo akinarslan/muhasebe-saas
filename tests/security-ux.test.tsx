@@ -113,6 +113,11 @@ it("TOTP phase separates read-only account, focuses empty six digits and support
     ),
   );
   render(<AuthForm />);
+  const loginForm = screen
+    .getByRole("button", { name: "Giriş yap" })
+    .closest("form") as HTMLFormElement;
+  expect(loginForm.method).toBe("post");
+  expect(loginForm.dataset.clientReady).toBe("true");
   await user.type(
     screen.getByLabelText("Kurumsal e-posta"),
     "fixture@example.invalid",
