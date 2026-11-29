@@ -27,7 +27,14 @@ type Expense = {
   accountId: string;
   payment: string;
 };
-const supported = { RENT: "Kira", ELECTRICITY: "Elektrik" };
+const officeSupported = { RENT: "Kira", ELECTRICITY: "Elektrik" };
+const otherSupported = {
+  TRANSPORT: "Nakliye",
+  MAINTENANCE: "Makine bakım",
+  CONSUMABLES: "Mürekkep ve sarf giderleri",
+  INSTALLATION: "Montaj",
+  OTHER: "Diğer / sınıflandırılmamış",
+};
 const labels: Record<string, string> = {
   collections: "Tahsil edilen (POS dahil)",
   payments: "Ödenen (peşin gider dahil)",
@@ -56,7 +63,7 @@ export function ExpenseDesk({
   funds,
   refresh,
 }: {
-  mode: "expenses" | "summary";
+  mode: "expenses" | "other" | "summary";
   dates: { from: string; through: string };
   datesUI: ReactNode;
   call: <T>(path: string, method?: string, body?: object) => Promise<T>;
@@ -75,6 +82,10 @@ export function ExpenseDesk({
       summary?: Record<string, string>;
     } | null>(null),
     [error, setError] = useState("");
+  const [categoryOptions, setCategoryOptions] = useState<
+    { id: string; name: string; parentId: string | null }[]
+  >([]);
+  const [categoryOptionsReady, setCategoryOptionsReady] = useState(false);
   const [payment, setPayment] = useState("CASH"),
     [net, setNet] = useState(""),
     [vat, setVat] = useState("0,00");
@@ -90,17 +101,29 @@ export function ExpenseDesk({
     "materials.costView",
   ].every((p) => actions.includes(p));
   const canRead =
-    actions.includes("finance.payables") && (mode === "expenses" || canReport);
+    actions.includes("finance.payables") &&
+    (mode !== "summary" || canReport);
+  const canReadCategories =
+    mode === "other" && actions.includes("expenseCategories.view");
   useEffect(() => {
     let live = true;
     if (!canRead) return;
     const load = async () => {
-      if (mode === "expenses") {
-        const expenses = await call<Expense[]>(
-          `finance/office-expenses?from=${dates.from}&through=${dates.through}`,
-        );
+      if (mode !== "summary") {
+        const [expenses, categories] = await Promise.all([
+          call<Expense[]>(
+            `finance/${mode === "expenses" ? "office-expenses" : "other-expenses"}?from=${dates.from}&through=${dates.through}`,
+          ),
+          canReadCategories
+            ? call<
+                { id: string; name: string; parentId: string | null }[]
+              >("finance/expense-categories")
+            : Promise.resolve([]),
+        ]);
         if (live) {
           setResult({ key, expenses });
+          setCategoryOptions(categories);
+          setCategoryOptionsReady(true);
           setError("");
         }
       } else {
@@ -116,13 +139,15 @@ export function ExpenseDesk({
     void load().catch((e) => {
       if (live) {
         setResult(null);
+        setCategoryOptions([]);
+        setCategoryOptionsReady(true);
         setError(financeError(e));
       }
     });
     return () => {
       live = false;
     };
-  }, [call, mode, dates.from, dates.through, key, canRead]);
+  }, [call, mode, dates.from, dates.through, key, canRead, canReadCategories]);
   const current = result?.key === key ? result : null;
   let gross: string | null = null;
   try {
@@ -140,7 +165,11 @@ export function ExpenseDesk({
   return (
     <section
       aria-label={
-        mode === "expenses" ? "Kurum içi büro giderleri" : "Günlük finans özeti"
+        mode === "expenses"
+          ? "Kurum içi büro giderleri"
+          : mode === "other"
+            ? "Diğer işletme giderleri"
+            : "Günlük finans özeti"
       }
     >
       {datesUI}
@@ -178,33 +207,47 @@ export function ExpenseDesk({
         </>
       ) : (
         <>
-          <h4>Büro gideri ekle</h4>
-          <p>
-            Yalnız Kira ve Elektrik kalıcı kategoriyle desteklenir. Stok alımı
-            ve yatırım bu formun kapsamı değildir. Gider dönemi/personel alanı
-            kaydedilmiyor.
-          </p>
-          <details>
-            <summary>Henüz desteklenmeyen büro alt kategorileri</summary>
-            <div className="finance-category-options">
-              {[
-                "Su",
-                "Doğalgaz",
-                "Telefon",
-                "İnternet",
-                "Kırtasiye",
-                "Temizlik",
-                "Büro ekipmanları",
-                "Bakım ve onarım",
-                "Diğer",
-              ].map((s) => (
-                <Button disabled key={s}>
-                  {s} · FINANCE01-C
-                </Button>
-              ))}
-            </div>
-            <p>Bu seçenekler OTHER altında gizlice kaydedilmez.</p>
-          </details>
+          <h4>
+            {mode === "other"
+              ? "Diğer işletme gideri ekle"
+              : "Büro gideri ekle"}
+          </h4>
+          {mode === "other" ? (
+            <p>
+              Yalnız Nakliye, Makine bakım, Mürekkep ve sarf, Montaj ve Diğer
+              işletme giderleri desteklenir. Personel giderleri ayrı hassas
+              kapsamda; stok alımı ve yatırım bu formun dışındadır.
+            </p>
+          ) : (
+            <>
+              <p>
+                Yalnız Kira ve Elektrik kalıcı kategoriyle desteklenir. Stok
+                alımı ve yatırım bu formun kapsamı değildir. Gider
+                dönemi/personel alanı kaydedilmiyor.
+              </p>
+              <details>
+                <summary>Henüz desteklenmeyen büro alt kategorileri</summary>
+                <div className="finance-category-options">
+                  {[
+                    "Su",
+                    "Doğalgaz",
+                    "Telefon",
+                    "İnternet",
+                    "Kırtasiye",
+                    "Temizlik",
+                    "Büro ekipmanları",
+                    "Bakım ve onarım",
+                    "Diğer",
+                  ].map((s) => (
+                    <Button disabled key={s}>
+                      {s} · FINANCE01-C
+                    </Button>
+                  ))}
+                </div>
+                <p>Bu seçenekler OTHER altında gizlice kaydedilmez.</p>
+              </details>
+            </>
+          )}
           {actions.includes("finance.approve") && (
             <>
               <StepUpVerification
@@ -218,31 +261,54 @@ export function ExpenseDesk({
                   e.preventDefault();
                   const f = new FormData(e.currentTarget);
                   void run(async () => {
-                    await record("EXPENSE", "office-expenses", {
-                      category: String(f.get("category")),
-                      description: String(f.get("description")),
-                      documentRef: String(f.get("documentRef")),
-                      bookedOn: String(f.get("date")),
-                      dueOn: payment === "CREDIT" ? String(f.get("due")) : null,
-                      net: turkishMoney(net),
-                      vat: turkishMoney(vat),
-                      supplierId: String(f.get("supplier")) || null,
-                      payment,
-                      fundAccountId:
-                        payment === "CREDIT" ? null : String(f.get("fund")),
-                    });
+                    await record(
+                      "EXPENSE",
+                      mode === "other" ? "other-expenses" : "office-expenses",
+                      {
+                        ...(mode === "other" &&
+                        categoryOptions.length &&
+                        categoryOptionsReady
+                          ? { categoryId: String(f.get("categoryId")) }
+                          : { category: String(f.get("category")) }),
+                        description: String(f.get("description")),
+                        documentRef: String(f.get("documentRef")),
+                        bookedOn: String(f.get("date")),
+                        dueOn:
+                          payment === "CREDIT" ? String(f.get("due")) : null,
+                        net: turkishMoney(net),
+                        vat: turkishMoney(vat),
+                        supplierId: String(f.get("supplier")) || null,
+                        payment,
+                        fundAccountId:
+                          payment === "CREDIT" ? null : String(f.get("fund")),
+                      },
+                    );
                   });
                 }}
               >
                 <label>
                   Gider kategorisi
-                  <select name="category">
-                    {Object.entries(supported).map(([id, label]) => (
-                      <option key={id} value={id}>
-                        {label}
-                      </option>
-                    ))}
-                  </select>
+                  {mode === "other" &&
+                  categoryOptions.length > 0 &&
+                  categoryOptionsReady ? (
+                    <select name="categoryId" required>
+                      {categoryOptions.map((option) => (
+                        <option key={option.id} value={option.id}>
+                          {option.name}
+                        </option>
+                      ))}
+                    </select>
+                  ) : (
+                    <select name="category">
+                      {Object.entries(
+                        mode === "other" ? otherSupported : officeSupported,
+                      ).map(([id, label]) => (
+                        <option key={id} value={id}>
+                          {label}
+                        </option>
+                      ))}
+                    </select>
+                  )}
                 </label>
                 <label>
                   İşlem tarihi
@@ -346,17 +412,29 @@ export function ExpenseDesk({
                 </label>
                 <Button
                   type="submit"
-                  disabled={busy || pending || gross === null}
+                  disabled={
+                    busy ||
+                    pending ||
+                    gross === null ||
+                    (mode === "other" &&
+                      canReadCategories &&
+                      !categoryOptionsReady)
+                  }
                 >
                   Gideri kaydet
                 </Button>
               </form>
             </>
           )}
-          <h4>Gerçekleşen büro giderleri</h4>
+          <h4>
+            {mode === "other"
+              ? "Gerçekleşen diğer işletme giderleri"
+              : "Gerçekleşen büro giderleri"}
+          </h4>
           <p>
-            Seçili tarih aralığı, yalnız Kira/Elektrik, en fazla 200 kayıt. Bu
-            liste işletmenin tüm gider toplamı değildir.
+            {mode === "other"
+              ? "Seçili tarih aralığında yalnız desteklenen personel dışı işletme kategorileri, en fazla 200 kayıt. Bu liste işletmenin tüm gider toplamı değildir."
+              : "Seçili tarih aralığı, yalnız Kira/Elektrik, en fazla 200 kayıt. Bu liste işletmenin tüm gider toplamı değildir."}
           </p>
           {current?.expenses && (
             <>
@@ -380,8 +458,15 @@ export function ExpenseDesk({
                           {x.documentRef}
                         </td>
                         <td>
-                          {x.payment === "PERSONNEL" ? x.category : supported[x.category as keyof typeof supported] ??
-                            "Desteklenmeyen kategori"}
+                          {x.payment === "PERSONNEL"
+                            ? x.category
+                            : (mode === "other"
+                                ? otherSupported[
+                                    x.category as keyof typeof otherSupported
+                                  ]
+                                : officeSupported[
+                                    x.category as keyof typeof officeSupported
+                                  ]) ?? "Desteklenmeyen kategori"}
                           <br />
                           {x.description}
                         </td>
@@ -426,7 +511,11 @@ export function ExpenseDesk({
                 </table>
               </div>
               {!current.expenses.length && (
-                <p>Seçili aralıkta desteklenen büro gideri yok.</p>
+                <p>
+                  {mode === "other"
+                    ? "Seçili aralıkta desteklenen diğer işletme gideri yok."
+                    : "Seçili aralıkta desteklenen büro gideri yok."}
+                </p>
               )}
             </>
           )}

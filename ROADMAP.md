@@ -767,3 +767,47 @@ Güncel doğrulama: TypeScript, ESLint, 57 dosya/427 test, offline Prisma genera
 M001–M020 migration byte'ları değişmedi (20 migration; `git diff origin/main -- prisma/migrations` boş). GitHub'da tek aktif workflow `workflow_dispatch`; push trigger yok. Public GitHub deployments API boş liste döndürdü. Yerel kabul canlı Neon/deployment, gerçek işletme verisi, R2/backup/restore, production performansı ve insan/WCAG kabulini kapsamaz; bunlar NOT_RUN'dır.
 
 HANDOVER01 kaydı: devir `TASK_STATE.md` ile yapılır. Sonraki ajan önce gerçek remote/branch/HEAD/worktree durumunu doğrular; FINANCE02-B/C/D'yi kullanıcı onayı olmadan başlatmaz. Yerel STABLE sonucu canlı finans kullanımı veya PUSULA bütünüyle tamamlanma anlamına gelmez. Açık kalan ana kapılar: FINANCE02-B/C/D, fatura/gider ekonomik onayı, genel fon transferi, çek/senet/taksit, yeni POS/mail order, avans, çoklu borç allocation, tam şirket tahmini; HR11, DOC02/08/09, USR01, RPT01–03, FX01, PERF02, GIT02, BCK01 ve canlı Neon/R2 kabulü.
+
+## FINANCE02-B continuation — 29 Kasım 2026 — PARTIAL
+
+DEV01 local startup issue and one restricted expense increment are implemented in `.data/finance02` on `feat/finance02-a-20261128`. Standard `npm run dev` uses Next.js 16.4.6 Webpack for the worktree dependency-junction layout; `dev:turbopack` remains explicit. The local browser smoke test returned HTTP 200 for `/` and `/api/exchange-rate`; it is not login, database, or live financial acceptance.
+
+The “other operating expenses” view accepts only existing K4 categories `TRANSPORT`, `MAINTENANCE`, `CONSUMABLES`, `INSTALLATION`, and unclassified `OTHER`; office categories and `STAFF` are excluded. Writes call the existing canonical K4 expense command, with no second PAY or ledger event. Category linkage to dynamic `ExpenseCategory` metadata and draft-invoice economic approval are still open; no migration was added.
+
+Current targeted tests (52), `security-ux` (3), and the final full Vitest suite (57 files / 435 tests) passed; the full run includes the HTTP 413 oversized-input regression. TypeScript, full repository ESLint, offline Prisma Client 7.10.1 generation, secrets-free production build, and full/production dependency audits (0 findings each) passed. The first post-change M020 re-entry failed at real Chrome login (`input[name=code]` timeout); the login form's native GET fallback was unsafe before hydration, so it now uses POST and the browser harness waits for client readiness. Its generated local log was redacted. The second M020 rerun passed 42/42, including real Chrome (19 checks, 128 views, 0 errors/retries), restart, checksum verification, and fixture stop. B-specific PostgreSQL and new-view Chrome acceptance remain NOT_RUN. Do not mark FINANCE02-B complete or advance to C/D. Live Neon, production deployment, R2/backup/restore, and real business data remain out of scope.
+
+## FINANCE02-B package map — 29 Kasım 2026
+
+The user explicitly authorizes FINANCE02-B1 only. Preserve the existing FINANCE02 and FINANCE02-A roadmap entries; do not mark a whole B package complete from a partial subtask.
+
+| Package | Scope | Status |
+|---|---|---|
+| FINANCE02-B1 | Dynamic expense categories, canonical expense economics, invoice draft/edit/approval/payment, security, and local economic acceptance | IN_PROGRESS — M021 and 192-check local PostgreSQL acceptance pass; B1 Chrome/restart and full UI/payment matrix remain open |
+| FINANCE02-B2 | Monthly/yearly expense reporting and recurring expenses | NOT_STARTED — do not begin in this task |
+| FINANCE02-B3 | Cash/bank/fund transfers and historical fund balances | NOT_STARTED — do not begin in this task |
+| FINANCE02-B4 | Daily finance, quick actions, export, security, integrated acceptance | NOT_STARTED — do not begin in this task |
+
+FINANCE02-B1 subcriteria: B1.1 dynamic category linkage and immutable history; B1.2 expense entry and cash/credit economics; B1.3 editable invoice drafts; B1.4 idempotent, atomic, step-up invoice approval; B1.5 canonical partial/full supplier payments and debt status; B1.6 real PostgreSQL economic/security scenarios; B1.7 additive migration and RLS verification; B1.8 finance UI with personnel separation; B1.9 real Chrome/restart acceptance; B1.10 regression, build, audits, budgets, and performance baseline. Each criterion is reported independently; NOT_RUN is not PASS.
+
+PERF03 remains an approved roadmap item. For B1, record only a reproducible baseline for expense and invoice operations. Do not rebuild the general PDF performance system. The existing P2028/503, pg8 `client.query()` deprecation, and PDF latency limitations remain visible and are not represented as fixed by B1.
+
+### FINANCE02-B1 verification update — 29.11.2026
+
+The local disposable PostgreSQL candidate M021 and the tested invoice lifecycle are **PASS** (192 checks; fixture stopped). The B1 checks exercised TOTP step-up, draft edit/idempotency and stale-version rejection, concurrent approval creating one canonical K4 expense, one K3 payment allocation, and reversal restoring the historical balance. M001–M020 migration bytes remain unchanged.
+
+| B1 criterion | Current status |
+|---|---|
+| B1.1 Category revision and immutable snapshot | PASS for exercised API scenarios |
+| B1.2 Cash/credit expense economics | PARTIAL — credit invoice exercised; full cash/credit UI matrix NOT_RUN |
+| B1.3 Draft create/edit/replay | PASS |
+| B1.4 Step-up and concurrent idempotent approval | PASS |
+| B1.5 Supplier payments/debt status | PARTIAL — one full payment and reversal; partial-payment variations NOT_RUN |
+| B1.6 Disposable PostgreSQL economic/security scenarios | PASS — 192 checks |
+| B1.7 M021 additive migration and RLS | PASS for local candidate; no production migration |
+| B1.8 Finance UI/personnel separation | PARTIAL — regression tests passed; B1 Chrome interaction NOT_RUN |
+| B1.9 Real Chrome and restart | NOT_RUN for B1 |
+| B1.10 Regression/build/audits/performance | PARTIAL — 77 files/792 tests, TypeScript, ESLint, offline Prisma, production build and audits PASS; B1-specific performance NOT_RUN |
+
+The first acceptance retry found a second opening attempt on an already-open fund; the test was corrected to use the existing canonical fund. The next retry found a hard-coded December query against a current-period synthetic invoice; the test now queries the actual service period. A full-suite run then exposed unregistered M018–M021 migration inventory; exact successor hashes were added without widening the stock scope or backup source release profiles. Focused safeguards passed 49/49 and the final full suite passed 77/77 files, 792/792 tests.
+
+No live Neon, production migration/deployment, actual business data, backup/restore, or closer operation was used. B1 remains **PARTIAL / IN_PROGRESS**. Do not begin B2/B3/B4/C/D without the relevant authorization.

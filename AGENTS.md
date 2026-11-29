@@ -16,17 +16,23 @@ Her PUSULA geliştirme görevinin sonunda ayrıntılı teknik raporları `report
 
 ## GIT01 — GitHub Sürümleme ve Teslimat Standardı
 
-Kullanıcı doğrulanmış geliştirmelerin düzenli commit ve push teslimatını onaylamıştır. Depo: https://github.com/akinarslan/muhasebe-saas; remote: origin; hedef: main. Her işlemden önce gerçek remote ve branch durumunu doğrula. Önceki commit/push yasakları aşağıdaki koşulları karşılayan kaynak teslimatları için kaldırılmıştır; ayrıca kullanıcı onayı bekleme.
+Kullanıcı doğrulanmış geliştirme paketlerinin commit ve GitHub push teslimatını önceden onaylamıştır; ayrıca commit/push için onay isteme. Depo `akinarslan/muhasebe-saas`, remote `origin`, hedef `main`'dir. Geliştirme paketlerini birbirinden bağımsız doğrula ve teslim et; FINANCE02-B alt paketlerinin tamamlanmasını bekleyip doğrulanmış paketi elde tutma.
 
-Her geliştirme sonunda değişiklikleri incele; TypeScript, ESLint, secretsiz build ve ilgili regresyonları doğrula; güvenlik/veri sızıntısı kontrolü yap; ROADMAP.md ve LAST_REPORT.md dosyalarını güncelle. Yalnız doğrulanmış kapsam dosyalarını açık adlarıyla stage et, açıklayıcı commit oluştur, origin/main hedefine güvenli push yap ve yerel/uzak SHA eşitliğini doğrula. Kontrolsüz `git add .` kullanma.
+Her paket için zorunlu sıra:
 
-.env, credential, parola/token/bağlantı sırrı, gerçek müşteri/personel/finans verisi, PostgreSQL data directory, node_modules, .next, geçici test ortamı, hassas log ve büyük gereksiz test dosyalarını aktarma. .gitignore ile stage içeriğini kontrol et.
+1. Gerçek remote, branch, HEAD, worktree ve temiz/kirli dosya durumunu doğrula.
+2. Kapsam kodunu uygula; değişiklikleri ve test/üretim davranışını incele.
+3. TypeScript, ESLint, ilgili regresyonlar, secretsiz production build ve uygulanabilen kabul testlerini çalıştır; test/build işlemlerini sırala.
+4. Migration byte/checksum bütünlüğünü ve gizli veri sızıntısı ihtimalini kontrol et.
+5. Push öncesi GitHub Actions workflow'larını ve mevcut otomatik deployment bağlantısı/etkisini doğrula. Push canlı deployment, migration veya yetkisiz operasyon tetikleyebilecekse push yapma; `BLOCKED` olarak raporla.
+6. Yalnız doğrulanmış kapsam dosyalarını açık dosya adlarıyla stage et. `.env`, credential, parola/token/DSN, gerçek müşteri/personel/finans verisi, PostgreSQL data directory, `node_modules`, `.next`, geçici test ortamı, hassas log ve gereksiz büyük test çıktısı stage etme. Kontrolsüz `git add .` yasaktır.
+7. Açıklayıcı commit oluştur ve güvenli fast-forward uygunsa `git push origin HEAD:main` ile teslim et. Force push, kontrolsüz merge/rebase veya push başarısızlığını başarılı gösterme yasaktır.
+8. Push sonrası `git rev-parse HEAD` ve `git ls-remote origin refs/heads/main` değerlerini bağımsız karşılaştır; yerel commit SHA ile uzak `main` SHA eşit olmalıdır.
+9. `TASK_STATE.md`, `ROADMAP.md`, ayrıntılı teknik rapor ve `LAST_REPORT.md` içinde commit mesajı/SHA, push sonucu, uzak SHA, aktarılan/hariç tutulan dosyalar, commit edilmemiş değişiklikler, deployment kontrolü ve çalıştırılmamış testleri kaydet. Nihai raporun kendi commit/push sonucu için de rapor commit'inden sonra SHA karşılaştırmasını tekrarla.
 
-Push öncesinde GitHub Actions ve otomatik deployment bağlantılarını incele. Push canlı deployment, migration veya yetkisiz operasyon tetikliyorsa durdur ve raporla. Başarısız test, çözülemeyen kritik güvenlik sorunu, remote uyuşmazlığı veya merge çatışması varsa otomatik push yapma. Effect/Prisma açık güvenlik bulgusunu gizleme; teslimat kapsamına etkisini değerlendir.
+Başarısız test, çözülemeyen kritik güvenlik sorunu, remote uyuşmazlığı, merge çatışması, SHA eşitsizliği veya onaysız canlı etki varsa otomatik push yapma; durumu `PUSH_FAILED`/`BLOCKED` olarak açıkla. Effect/Prisma açık güvenlik bulgusunu gizleme ve teslimat kapsamına etkisini değerlendir. `.gitignore` ve gerçek stage listesini her teslimatta kontrol et.
 
-Force push, git reset --hard, kullanıcı değişikliği silme, kontrolsüz merge/rebase, canlı Neon migration/deployment/credential değişikliği ve R2/backup/restore operasyonları yasaktır.
-
-Genel raporda depo, branch, commit mesajı/SHA, push sonucu, uzak branch doğrulaması, aktarılan/hariç tutulan dosyalar, commit edilmemiş kalan değişiklikler ve otomatik deployment kontrolünü belirt. Başarısız push'u başarılı sayma. Sonraki geliştirme görevine kullanıcı onayı olmadan başlama.
+Force push, `git reset --hard`, `git clean`, kullanıcı değişikliği silme/taşıma, kontrolsüz merge/rebase, canlı Neon migration/deployment/credential değişikliği ve R2/backup/restore/closer/V4 operasyonları yasaktır. Güvenli kaynak teslimatı için sonraki pakete geçmeden önce kullanıcı onayı gerekmez; kapsam dışı canlı operasyon için yetki çıkarımı yapılmaz.
 
 ## SOURCE01 ve FINANCE02-A kalıcı kuralları
 
@@ -52,3 +58,23 @@ Devirde kaynak kabulü yalnız doğrulanmış worktree ve uzak `main` SHA'sına 
 - Güncel TypeScript, ESLint, 57 dosya/427 test, offline Prisma generate, secretsiz Next production build ve tam/production npm audit PASS; iki audit'te de bulgu 0. `tests/document-system.test.ts` 413 regresyonu geçti. GET bütçeleri açılış/refresh/şirket değişimi için 1/1/1.
 - Güncel loopback sentetik performans production ölçümü değildir; PDF aralığı ve pg8 `client.query()` deprecation uyarısı raporda korunur. Canlı Neon, deployment, gerçek işletme verisi, R2/backup/restore ve insan/WCAG kabulü çalıştırılmaz.
 - `TASK_STATE.md` bu worktree'deki kalan değişiklikleri ve son commit/push SHA doğrulamasını izler. FINANCE02-B/C/D kullanıcı onayı olmadan başlatılmaz.
+
+## FINANCE02-B continuation — 29.11.2026
+
+- FINANCE02-B work was explicitly authorized in the continuation context; this authorizes only the B scope, not FINANCE02-C/D or live operations.
+- DEV01's local startup fix and one limited non-personnel operating-expense view are recorded in `TASK_STATE.md` and `reports/PUSULA_FINANCE02_B_IMPLEMENTATION_20261128.md`. This is PARTIAL progress, not FINANCE02-B acceptance.
+- The expense view uses existing K4 categories and the canonical K4 expense command. Do not create a second ledger or issue a separate PAY for the same cash/bank expense. `OTHER` means unclassified. Dynamic custom-category linkage and invoice draft economic approval remain unresolved.
+- Current M020 re-entry after the expense increment must be recorded only after its final exit status, migration checksum verification, and disposable PostgreSQL stop are observed. Unit/UI tests do not substitute for B-specific real PostgreSQL or Chrome acceptance.
+- The present branch has not been committed or pushed. Before any delivery, repeat remote/branch verification, review the exact stage set, secrets and migration bytes, and inspect push-triggered workflows/deployment paths. Do not include the preserved untracked report/budget artifacts.
+- First post-change M020 rerun exited 1 after economic, pagination, export/performance, and security passed; Chrome login timed out waiting for `input[name=code]`. The default GET fallback was removed (`method="post"`), and the browser harness now waits for a client-readiness marker before submission. The generated local server log was redacted. Second rerun passed 42/42, including Chrome (19 checks, 128 views, 0 errors/retries) and restart; retain both attempts and distinguish FINANCE02-A baseline acceptance from B-specific acceptance.
+- Final validation update: full Vitest PASS, 57 files / 435 tests, including the HTTP 413 oversized-input regression; full repository ESLint and offline Prisma Client 7.10.1 generation PASS. This does not close FINANCE02-B: B-specific PostgreSQL and expense-view Chrome/restart acceptance remain NOT_RUN.
+
+## FINANCE02-B1 acceptance update — 29.11.2026
+
+- The disposable M001–M021 PostgreSQL acceptance now passes: `db02`, 192 checks, `stopped=true`. It covers M021 preservation/re-entry, real TOTP step-up, draft edit/idempotency, concurrent approval with one canonical K4 posting, one existing-path payment allocation, and reversal restoring the as-of balance.
+- Two failed attempts were corrected without changing ledger semantics: the fixture no longer tries to create a second opening event for an already-open cash fund, and B1 balance assertions now use the invoice's actual service period.
+- M001–M020 migration SQL bytes remain identical to `origin/main`; M021 is an additive local candidate with explicit local-only guards. Do not apply it to live Neon or deploy it.
+- The new M021 was added to exact successor hash inventories used by the stock and backup checks. Stock scope remains M001–M016; backup source profiles remain limited to their explicitly supported M001–M017 histories and still reject later histories. No migration, backup, restore, or cloud-operation gate was removed.
+- Current regression: focused migration safety tests 49/49; full Vitest 77 files / 792 tests; TypeScript, full ESLint, offline Prisma Client 7.10.1 generation, secrets-free Next.js 16.4.6 build, and full/production npm audits (0 findings) PASS.
+- FINANCE02-B1 remains PARTIAL / IN_PROGRESS. Real B1 Chrome/restart acceptance, complete cash/credit UI coverage, partial supplier payment variations, B1-specific performance budgets, and human acceptance are NOT_RUN. The prior M020 Chrome result is only FINANCE02-A baseline evidence.
+- Latest GitHub check: only `pusula-close-only` exists and it is `workflow_dispatch` only; no GitHub deployment records or repository deployment configuration were found. External provider settings are not visible from the repository. No live Neon, production migration/deployment, real business data, or R2/backup/restore operation was used.

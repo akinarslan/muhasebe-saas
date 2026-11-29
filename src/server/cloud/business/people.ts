@@ -10,6 +10,7 @@ import {
   authorize,
   AccessError,
   type Context,
+  requireStepUp,
 } from "@/server/authorization/context";
 import {
   resource,
@@ -47,6 +48,16 @@ export async function peopleCommand(tx: Tx, op: string, input: object) {
   const rows = await tx.$queryRaw<
     { id: string }[]
   >`SELECT public.db02_command(${op},${JSON.stringify(input)}::jsonb) id`;
+  return rows[0];
+}
+async function invoiceUpdateCommand(tx: Tx, input: object) {
+  const rows = await tx.$queryRaw<{ id: string }[]>`
+    SELECT public.db02_invoice_update(${JSON.stringify(input)}::jsonb) id`;
+  return rows[0];
+}
+async function invoiceApproveCommand(tx: Tx, input: object) {
+  const rows = await tx.$queryRaw<{ id: string }[]>`
+    SELECT public.b1_invoice_approve(${JSON.stringify(input)}::jsonb) id`;
   return rows[0];
 }
 export async function seedExpenseCategories(tx: Tx, c: Context, s: Scope) {
@@ -179,6 +190,13 @@ export async function peopleRequest(
   );
   const [, kind, id, sub] = path;
   if (path.length > 4) throw new AccessError(404, "NOT_FOUND");
+  if (method === "POST" && kind === "invoices" && id && sub === "approve") {
+    authorize(c, "expenseInvoices.manage", resource(c, s));
+    authorize(c, "finance.accounts", resource(c, s));
+    authorize(c, "finance.approve", resource(c, s));
+    authorize(c, "finance.payables", resource(c, s));
+    await requireStepUp(headers, source);
+  }
   try {
     return await scoped(
       c,
@@ -300,6 +318,23 @@ export async function peopleRequest(
           }
           if (kind === "invoices") {
             authorize(c, "expenseInvoices.view", r);
+            if (id === "suppliers" && !sub) {
+              authorize(c, "suppliers.view", r);
+              authorize(c, "finance.payables", r);
+              const rows = await tx.supplier.findMany({
+                where: {
+                  tenantId: c.tenantId,
+                  ...s,
+                  active: true,
+                },
+                select: { id: true, name: true },
+                orderBy: [{ name: "asc" }, { id: "asc" }],
+                take: 201,
+              });
+              if (rows.length > 200)
+                throw new AccessError(422, "SUPPLIER_LIMIT_NARROW_SCOPE");
+              return { rows };
+            }
             const year = z.coerce
               .number()
               .int()
@@ -318,6 +353,11 @@ export async function peopleRequest(
               .min(0)
               .max(10000)
               .parse(query.get("page") ?? 0);
+            const lifecycleEnabled = (
+              await tx.$queryRaw<{ enabled: boolean }[]>`
+                SELECT to_regprocedure('public.db02_invoice_update(jsonb)') IS NOT NULL enabled
+              `
+            )[0]?.enabled ?? false;
             const rows = await tx.expenseInvoice.findMany({
               where: {
                 tenantId: c.tenantId,
@@ -342,13 +382,46 @@ export async function peopleRequest(
               orderBy: [{ dueOn: "asc" }, { id: "asc" }],
               take: 26,
               skip: page * 25,
+              select: {
+                id: true,
+                categoryId: true,
+                categoryName: true,
+                provider: true,
+                invoiceNumber: true,
+                subscriberNo: true,
+                installationNo: true,
+                serviceYear: true,
+                serviceMonth: true,
+                issuedOn: true,
+                bookedOn: true,
+                dueOn: true,
+                net: true,
+                vat: true,
+                gross: true,
+                currency: true,
+                documentRef: true,
+                description: true,
+                sourceExpenseId: true,
+              },
             });
+            const lifecycleRows =
+              lifecycleEnabled && rows.length
+                ? await tx.$queryRaw<
+                    { id: string; version: number; status: string }[]
+                  >`
+                    SELECT id,version,status FROM "ExpenseInvoice"
+                    WHERE id=ANY(${rows.map((row) => row.id)}::uuid[])`
+                : [];
+            const lifecycleById = new Map(
+              lifecycleRows.map((row) => [row.id, row]),
+            );
             // Financial authority stays in the original ledger. No source => unknown.
             const linked = rows.flatMap((x) =>
               x.sourceExpenseId ? [x.sourceExpenseId] : [],
             );
             type Balance = {
               id: string;
+              supplierId: string | null;
               paid: string;
               outstanding: string;
               status: string;
@@ -358,22 +431,28 @@ export async function peopleRequest(
               can(c, "finance.accounts", r) &&
               can(c, "finance.payables", r)
                 ? await tx.$queryRaw<Balance[]>`
-            SELECT x.id,CASE WHEN rev.id IS NOT NULL THEN 'REVERSED' WHEN x.payment<>'CREDIT' OR coalesce(a.paid,0)>=x.net+x.vat THEN 'PAID' WHEN x."dueOn"<CURRENT_DATE THEN 'OVERDUE' WHEN coalesce(a.paid,0)>0 THEN 'PARTIAL' ELSE 'UNPAID' END status,
-              CASE WHEN rev.id IS NOT NULL THEN NULL WHEN x.payment<>'CREDIT' THEN (x.net+x.vat)::text ELSE coalesce(a.paid,0)::text END paid,
+            SELECT x.id,x."supplierId",CASE WHEN rev.id IS NOT NULL THEN 'REVERSED' WHEN x.payment<>'CREDIT' OR coalesce(a.paid,0)>=x.net+x.vat THEN 'PAID' WHEN x."dueOn"<CURRENT_DATE THEN 'OVERDUE' WHEN coalesce(a.paid,0)>0 THEN 'PARTIAL' ELSE 'UNPAID' END status,
+              CASE WHEN rev.id IS NOT NULL THEN NULL WHEN x.payment<>'CREDIT' THEN (x.net+x.vat)::text ELSE coalesce(a.paid,0)::numeric(18,2)::text END paid,
               CASE WHEN rev.id IS NOT NULL THEN NULL WHEN x.payment<>'CREDIT' THEN '0' ELSE (x.net+x.vat-coalesce(a.paid,0))::text END outstanding
             FROM "FinanceExpense" x LEFT JOIN "FinanceJournal" rev ON rev."reversesId"=x."journalId"
-            LEFT JOIN (SELECT "sourceJournalId",sum(amount) paid FROM "FinanceAllocation" GROUP BY "sourceJournalId") a ON a."sourceJournalId"=x."journalId"
+              AND rev."bookedOn"<=CURRENT_DATE
+            LEFT JOIN (SELECT a."sourceJournalId",sum(a.amount) paid FROM "FinanceAllocation" a
+              JOIN "FinanceOperation" p ON p.id=a."operationId"
+              WHERE p."bookedOn"<=CURRENT_DATE GROUP BY a."sourceJournalId") a ON a."sourceJournalId"=x."journalId"
             WHERE x.id=ANY(${linked}::uuid[])`
                 : [];
             const byId = new Map(balances.map((x) => [x.id, x]));
             return {
+              lifecycleEnabled,
               rows: rows.slice(0, 25).map((row) => ({
                 ...row,
+                version: lifecycleById.get(row.id)?.version ?? 1,
                 ...(row.sourceExpenseId && byId.get(row.sourceExpenseId)
                   ? byId.get(row.sourceExpenseId)
                   : {
                       paid: null,
                       outstanding: null,
+                      supplierId: null,
                       status: row.sourceExpenseId
                         ? "LEDGER_UNAVAILABLE"
                         : "DRAFT",
@@ -499,6 +578,19 @@ export async function peopleRequest(
               ...edit.parse({ id, version: changed.version }),
             },
           );
+        }
+        if (kind === "invoices" && id && sub === "approve")
+          return invoiceApproveCommand(
+            tx,
+            C.invoiceApproval.parse({ ...(input as object), id }),
+          );
+        if (kind === "invoices" && id && !sub) {
+          const changed = C.invoiceUpdate.parse({ ...(input as object), id });
+          return invoiceUpdateCommand(tx, {
+            ...changed.data,
+            id: changed.id,
+            version: changed.version,
+          });
         }
         if (kind === "invoices" && !id)
           return peopleCommand(

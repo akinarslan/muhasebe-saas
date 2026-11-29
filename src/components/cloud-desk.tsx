@@ -1535,10 +1535,18 @@ function LoadedCloudDesk({
                   key={`${company}:${activity}:${financeEntry?.view}`}
                   company={company}
                   activity={activity}
+                  actions={data.actions}
                   mode={
                     financeEntry?.view === "invoices"
                       ? "invoices"
                       : "categories"
+                  }
+                  onPaySupplier={(supplierId) =>
+                    openFinance({
+                      view: "pay",
+                      compose: true,
+                      partyId: supplierId,
+                    })
                   }
                 />
               ) : (

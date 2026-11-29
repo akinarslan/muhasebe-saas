@@ -17,7 +17,12 @@ import { saleFinance } from "./sales";
 import * as T from "@/lib/cloud/treasury-contracts";
 import { treasuryCommand, treasuryRead } from "./treasury";
 import { expenseCreate, financeRange } from "@/lib/cloud/expense-contracts";
-import { createExpense, expenseList, financeSummary } from "./expenses";
+import {
+  createCategorizedExpense,
+  createExpense,
+  expenseList,
+  financeSummary,
+} from "./expenses";
 import { cashActivity, financeHistory, requireNonPersonnelScope } from "./ui-reads";
 import { requireCompleteEmployeeFinanceScope } from "../employee-finance";
 import { planningQuery } from "@/lib/finance-planning";
@@ -95,12 +100,71 @@ export async function accountingRequest(
           });
           return financePlanning(tx, data);
         }
-        if (path.length === 2 && ["expenses", "summary", "office-expenses", "daily-summary"].includes(id)) {
+        if (method === "GET" && id === "expense-categories" && path.length === 2) {
+          authorize(c, "expenseCategories.view", r);
+          const rows = await tx.expenseCategory.findMany({
+            where: { tenantId: c.tenantId, ...s, active: true, sensitive: false },
+            select: { id: true, name: true, parentId: true, systemKey: true },
+            orderBy: [{ position: "asc" }, { name: "asc" }],
+            take: 501,
+          });
+          if (rows.length > 500)
+            throw new AccessError(422, "CATEGORY_LIMIT_NARROW_SCOPE");
+          return rows.filter(
+            (row) =>
+              !/^(root:(0|3|4)|child:(0|3|4):)/.test(row.systemKey ?? ""),
+          );
+        }
+        if (path.length === 2 && ["expenses", "summary", "office-expenses", "other-expenses", "daily-summary"].includes(id)) {
           authorize(c, "finance.payables", r);
-          if (method === "POST" && ["expenses", "office-expenses"].includes(id)) {
+          if (method === "POST" && ["expenses", "office-expenses", "other-expenses"].includes(id)) {
             const data = expenseCreate.parse(input);
+            if (data.categoryId) {
+              if (id !== "other-expenses")
+                throw new AccessError(403, "DYNAMIC_CATEGORY_VIEW_UNSUPPORTED");
+              authorize(c, "expenseCategories.view", r);
+              const rows = await tx.$queryRaw<
+                { id: string; revisionId: string; sensitive: boolean; systemKey: string | null }[]
+              >`
+                SELECT c.id,c.sensitive,c."systemKey",r.id "revisionId"
+                FROM "ExpenseCategory" c
+                JOIN "ExpenseCategoryRevision" r
+                  ON r."tenantId"=c."tenantId"
+                  AND r."legalEntityId"=c."legalEntityId"
+                  AND r."activityId" IS NOT DISTINCT FROM c."activityId"
+                  AND r."categoryId"=c.id AND r.version=c.version
+                WHERE c.id=${data.categoryId}::uuid
+                  AND c."tenantId"=${c.tenantId}::uuid
+                  AND c."legalEntityId"=${s.legalEntityId}::uuid
+                  AND c."activityId" IS NOT DISTINCT FROM ${s.activityId}::uuid
+                  AND c.active
+                LIMIT 1`;
+              const category = rows[0];
+              if (!category)
+                throw new AccessError(404, "EXPENSE_CATEGORY_NOT_FOUND");
+              if (
+                category.sensitive ||
+                /^(root:(0|3|4)|child:(0|3|4):)/.test(
+                  category.systemKey ?? "",
+                )
+              )
+                throw new AccessError(403, "EXPENSE_CATEGORY_UNSUPPORTED");
+              return createCategorizedExpense(
+                tx,
+                data,
+                category.id,
+                category.revisionId,
+              );
+            }
+            if (!data.category)
+              throw new AccessError(422, "EXPENSE_CATEGORY_REQUIRED");
             if (id === "office-expenses" && !["RENT", "ELECTRICITY"].includes(data.category))
               throw new AccessError(403, "OFFICE_CATEGORY_UNSUPPORTED");
+            if (
+              id === "other-expenses" &&
+              !["TRANSPORT", "MAINTENANCE", "CONSUMABLES", "INSTALLATION", "OTHER"].includes(data.category)
+            )
+              throw new AccessError(403, "OTHER_CATEGORY_UNSUPPORTED");
             return createExpense(tx, data);
           }
           if (method === "GET") {
@@ -108,8 +172,17 @@ export async function accountingRequest(
               from: query.get("from"),
               through: query.get("through"),
             });
-            if (["expenses", "office-expenses"].includes(id))
-              return expenseList(tx, range.from, range.through, id === "office-expenses");
+            if (["expenses", "office-expenses", "other-expenses"].includes(id))
+              return expenseList(
+                tx,
+                range.from,
+                range.through,
+                id === "office-expenses"
+                  ? "office"
+                  : id === "other-expenses"
+                    ? "other"
+                    : "all",
+              );
             // A scope-wide report must not silently become an OWN-only partial total.
             for (const permission of [
               "reports.finance",

@@ -161,6 +161,84 @@ it("keeps office filtering on the server query, not in the client list", async (
   expect(q.sql).toContain("x.category IN ('RENT','ELECTRICITY')");
   expect(q.values).toContain(false);
 });
+it("keeps other-expense filtering server-side and excludes personnel entries", async () => {
+  const f = fixture();
+  await read(f, "other-expenses");
+  const q = f.seen.find((q) =>
+    q.sql.includes('FROM "FinanceExpense" x JOIN "FinanceOperation" o'),
+  )!;
+  expect(q.sql).toContain(
+    "x.category NOT IN ('RENT','ELECTRICITY','STAFF')",
+  );
+  expect(q.values).toContain(false);
+  expect(f.seen.some((q) => q.sql.includes('"EmployeeFinanceEvent"'))).toBe(
+    false,
+  );
+});
+it("rejects personnel and office categories on the other-expense command", async () => {
+  const f = fixture();
+  const body = {
+    legalEntityId: companyId(),
+    intentId: companyId(),
+    idempotencyKey: companyId(),
+    currency: "TRY",
+    category: "STAFF",
+    description: "synthetic",
+    documentRef: "REF-01",
+    bookedOn: "2026-11-26",
+    net: "100",
+    vat: "0",
+    payment: "CASH",
+    fundAccountId: companyId(),
+  };
+  await expect(
+    accountingRequest(
+      new Headers(),
+      ["finance", "other-expenses"],
+      "POST",
+      body,
+      new URLSearchParams(),
+      f.db,
+      f.source,
+    ),
+  ).rejects.toMatchObject({
+    status: 403,
+    reason: "OTHER_CATEGORY_UNSUPPORTED",
+  });
+  expect(f.seen.some((q) => q.sql.includes("k4_expense"))).toBe(false);
+});
+it.each(["TRANSPORT", "MAINTENANCE", "CONSUMABLES", "INSTALLATION", "OTHER"])(
+  "routes supported %s expenses through the canonical K4 command",
+  async (category) => {
+    const f = fixture();
+    const body = {
+      legalEntityId: companyId(),
+      intentId: companyId(),
+      idempotencyKey: companyId(),
+      currency: "TRY",
+      category,
+      description: "synthetic operating expense",
+      documentRef: "REF-01",
+      bookedOn: "2026-11-26",
+      net: "100",
+      vat: "0",
+      payment: "CASH",
+      fundAccountId: companyId(),
+    };
+    await expect(
+      accountingRequest(
+        new Headers(),
+        ["finance", "other-expenses"],
+        "POST",
+        body,
+        new URLSearchParams(),
+        f.db,
+        f.source,
+      ),
+    ).resolves.toEqual({ id: companyId() });
+    expect(f.seen.some((q) => q.sql.includes("k4_expense"))).toBe(true);
+  },
+);
 it("bounds history and passes date/kind values separately from SQL", async () => {
   const f = fixture();
   const result = (await read(f, "history", "&kind=COLLECT")) as {

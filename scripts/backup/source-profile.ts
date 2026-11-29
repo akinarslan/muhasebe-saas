@@ -60,14 +60,14 @@ export async function profileMigrations(release: SourceRelease) {
     .filter((e) => e.isDirectory())
     .sort((a, b) => a.name.localeCompare(b.name));
   requireCheck(
-    entries.length === 17,
+    entries.length === 21,
     "BACKUP_MIGRATION_INVENTORY_REVIEW_REQUIRED",
   );
   const pins = JSON.parse(
     await readFile("scripts/backup/source-profile-pins.json", "utf8"),
   ) as Record<string, string>;
-  return Promise.all(
-    entries.slice(0, sourceProfile(release).migrationCount).map(async (e) => {
+  const files = await Promise.all(
+    entries.map(async (e) => {
       const sql = await readFile(
         join("prisma/migrations", e.name, "migration.sql"),
         "utf8",
@@ -80,6 +80,7 @@ export async function profileMigrations(release: SourceRelease) {
       return { name: e.name, checksum, sql };
     }),
   );
+  return files.slice(0, sourceProfile(release).migrationCount);
 }
 export function validateProfileHistory(
   rows: {

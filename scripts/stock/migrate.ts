@@ -22,6 +22,28 @@ import { runPrisma } from "../db/migrate";
 export const stockMigration = "202610210016_goods_receipts";
 export const stockChecksum =
   "27b2c82d9a2915ca1c32d516e578662f2b778b4d088cf9cf08f39ecfd886a567";
+const reviewedSuccessorChecksums = new Map<string, string>([
+  [
+    "202610230017_finance",
+    "9024e8fda804f7cddf74ae7fc2fd03a670604fd2a90995704738f80b1fb3587c",
+  ],
+  [
+    "202611270018_people_expense_metadata",
+    "e2dbf4d51b31daba203ce0b24defd7c3c8ff18e515f51751847ee16351dd53ac",
+  ],
+  [
+    "202611270019_employee_finance",
+    "21dff7c1f6e550f368f807d20aaaeeda9145b051c46a890e9ba243a683e02117",
+  ],
+  [
+    "202611270020_personnel_reporting_security",
+    "ee45caf82ccea77ef15b94b66e9f1e8a7268bea4368586ed2c003c2354d4bfab",
+  ],
+  [
+    "202611290021_finance02_b1_expense_lifecycle",
+    "e891aef10da71ae093bf209be53fb4b851934fb3663e204c5b55e94230618966",
+  ],
+]);
 export type AclPins = { pre: string; post: string };
 export function requireAclPins(pins: unknown): asserts pins is AclPins {
   const p = pins as Partial<AclPins> | null;
@@ -128,7 +150,9 @@ export async function stockFiles() {
   const all = await migrationFiles();
   check(
     all.every(
-      (f) => f.name <= stockMigration || f.name === "202610230017_finance",
+      (f) =>
+        f.name <= stockMigration ||
+        reviewedSuccessorChecksums.get(f.name) === f.checksum,
     ),
     "STOCK_UNKNOWN_SUCCESSOR",
   );

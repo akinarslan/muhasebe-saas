@@ -1,4 +1,5 @@
 import { z } from "zod";
+import Decimal from "decimal.js";
 export const peopleScope = z.object({
   legalEntityId: z.uuid(),
   activityId: z.uuid().nullable().default(null),
@@ -82,9 +83,44 @@ export const invoiceInput = peopleScope
     currency: z.enum(["TRY", "USD", "EUR"]).default("TRY"),
     documentRef: z.string().trim().max(200).default(""),
     description: z.string().trim().max(500).default(""),
-    sourceExpenseId: z.uuid().nullable().default(null),
+    sourceExpenseId: z.null().default(null),
+  })
+  .strict()
+  .superRefine((v, ctx) => {
+    if (
+      money.safeParse(v.net).success &&
+      money.safeParse(v.vat).success &&
+      money.safeParse(v.gross).success &&
+      !new Decimal(v.net).plus(v.vat).eq(v.gross)
+    )
+      ctx.addIssue({ code: "custom", message: "INVOICE_GROSS_MISMATCH" });
+    if (v.dueOn < v.bookedOn)
+      ctx.addIssue({ code: "custom", message: "INVALID_INVOICE_DATES" });
+  });
+export const invoiceUpdate = z
+  .object({
+    id: z.uuid(),
+    version: z.number().int().positive(),
+    data: invoiceInput,
   })
   .strict();
+export const invoiceApproval = peopleScope
+  .extend({
+    id: z.uuid(),
+    version: z.number().int().positive(),
+    payment: z.enum(["CASH", "BANK", "CREDIT"]),
+    supplierId: z.uuid().nullable().default(null),
+    fundAccountId: z.uuid().nullable().default(null),
+  })
+  .strict()
+  .superRefine((v, ctx) => {
+    if (
+      v.payment === "CREDIT"
+        ? !v.supplierId || v.fundAccountId
+        : !v.fundAccountId
+    )
+      ctx.addIssue({ code: "custom", message: "INVALID_INVOICE_PAYMENT" });
+  });
 export const employeeWithDetails = z
   .object({
     employee: employeeInput,

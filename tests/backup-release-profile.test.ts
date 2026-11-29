@@ -94,6 +94,41 @@ describe("explicit backup source release profiles", () => {
       );
     },
   );
+  it("keeps M018-M021 histories outside the supported backup source releases", async () => {
+    const files = await profileMigrations("post017");
+    const rows = files.map((file) => ({
+      migration_name: file.name,
+      checksum: file.checksum,
+      finished_at: true,
+      rolled_back_at: null as unknown,
+    }));
+    const laterMigrations = [
+      [
+        "202611270018_people_expense_metadata",
+        "e2dbf4d51b31daba203ce0b24defd7c3c8ff18e515f51751847ee16351dd53ac",
+      ],
+      [
+        "202611270019_employee_finance",
+        "21dff7c1f6e550f368f807d20aaaeeda9145b051c46a890e9ba243a683e02117",
+      ],
+      [
+        "202611270020_personnel_reporting_security",
+        "ee45caf82ccea77ef15b94b66e9f1e8a7268bea4368586ed2c003c2354d4bfab",
+      ],
+      [
+        "202611290021_finance02_b1_expense_lifecycle",
+        "e891aef10da71ae093bf209be53fb4b851934fb3663e204c5b55e94230618966",
+      ],
+    ].map(([migration_name, checksum]) => ({
+      migration_name,
+      checksum,
+      finished_at: true,
+      rolled_back_at: null as unknown,
+    }));
+    expect(() =>
+      validateProfileHistory([...rows, ...laterMigrations], files),
+    ).toThrow("MIGRATIONS_INCOMPLETE");
+  });
   it("keeps release activation on remote blocked before connecting", async () => {
     await expect(
       inspectSource(

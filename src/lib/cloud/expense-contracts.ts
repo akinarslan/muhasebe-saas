@@ -24,7 +24,8 @@ export const expenseCreate = z
         keyof typeof expenseCategories,
         ...(keyof typeof expenseCategories)[],
       ],
-    ),
+    ).optional(),
+    categoryId: z.uuid().optional(),
     description: z.string().trim().min(3).max(500),
     documentRef: z.string().trim().min(3).max(200),
     bookedOn: accountingDate,
@@ -37,6 +38,8 @@ export const expenseCreate = z
   })
   .strict()
   .superRefine((v, ctx) => {
+    if (Boolean(v.category) === Boolean(v.categoryId))
+      ctx.addIssue({ code: "custom", message: "EXPENSE_CATEGORY_REQUIRED" });
     if (
       !tryAmount.safeParse(v.net).success ||
       !tryAmount.safeParse(v.vat).success

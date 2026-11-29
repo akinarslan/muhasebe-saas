@@ -123,6 +123,10 @@ export function financeError(e: unknown) {
           "Tarayıcı bekleyen işlem referansını güvenle saklayamıyor. Yeni finans kaydı gönderilmedi; oturum depolamasını etkinleştirin.",
         RESULT_LIMIT_NARROW_FILTER:
           "Kayıt sınırı aşıldı. Tarih aralığını daraltın; eksik toplam gösterilmiyor.",
+        OFFICE_CATEGORY_UNSUPPORTED:
+          "Büro giderlerinde yalnız kira ve elektrik desteklenir.",
+        OTHER_CATEGORY_UNSUPPORTED:
+          "Seçilen kategori bu gider ekranında desteklenmiyor.",
         FINANCE_COMMAND_REJECTED:
           "İşlem reddedildi. Belge kalanı, fon bakiyesi, referans ve yetkinizi kontrol edin.",
       } as Record<string, string>
@@ -241,6 +245,7 @@ function FinanceWorkspace({
       const fundsNeeded =
         view === "funds" ||
         view === "expenses" ||
+        view === "other" ||
         ((view === "collect" || view === "pay") && compose);
       const docsNeeded =
         view === "receivables" ||
@@ -248,7 +253,8 @@ function FinanceWorkspace({
         ((view === "collect" || view === "pay") && compose);
       const payable = view === "pay" || view === "payables";
       const partiesNeeded =
-        (payable || view === "expenses") && can("suppliers.view");
+        (payable || view === "expenses" || view === "other") &&
+        can("suppliers.view");
       const range = `from=${dates.from}&through=${dates.through}`;
       const [funds, documents, parties, accounts, history] = await Promise.all([
         fundsNeeded ? call<Fund[]>("finance/b-funds") : [],
@@ -569,7 +575,7 @@ function FinanceWorkspace({
                   işlem oluşturulmaz.
                 </p>
               )}
-              {["kitchen", "personnel", "other"].includes(view) ? (
+              {["kitchen", "personnel"].includes(view) ? (
                 <div className="finance-unavailable">
                   <h4>
                     {view === "personnel"
@@ -619,10 +625,16 @@ function FinanceWorkspace({
                   </div>
                 </div>
               ) : null}
-              {["overview", "daily", "expenses"].includes(view) && (
+              {["overview", "daily", "expenses", "other"].includes(view) && (
                 <ExpenseDesk
                   key={`${view}:${revision}`}
-                  mode={view === "expenses" ? "expenses" : "summary"}
+                  mode={
+                    view === "expenses"
+                      ? "expenses"
+                      : view === "other"
+                        ? "other"
+                        : "summary"
+                  }
                   dates={dates}
                   datesUI={datesUI}
                   call={call}

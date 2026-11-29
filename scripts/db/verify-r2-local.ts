@@ -19,7 +19,9 @@ import { verifyPeopleApp } from "./verify-people-app";
 import { verifyHrLedger } from "./verify-hr-ledger";
 const finance02 = process.argv.includes("--finance02");
 const finance02A = process.argv.includes("--finance02-a");
-const hrLedger02 = process.argv.includes("--hr-ledger02") || finance02A;
+const finance02B1 = process.argv.includes("--finance02-b1");
+const hrLedger02 =
+  process.argv.includes("--hr-ledger02") || finance02A || finance02B1;
 const hrLedger = process.argv.includes("--hr-ledger") || hrLedger02;
 const db02 = process.argv.includes("--db02") || hrLedger;
 
@@ -684,6 +686,51 @@ async function runScenario(scenario: string, start: 15 | 16 | 17 | 18) {
           try{result.checks.push(...await verifyHrLedger(admin,target,ids,false));}finally{delete process.env.PUSULA_HR_LEDGER02_FIXTURE;}
           const history20=await realR2History(admin);assert.equal(history20.length,20);await setupLocalR2(target,20);assert.deepEqual(await realR2History(admin),history20);result.checks.push("20-real-prisma-history-idempotent");
           result.history=history20.map(row=>({name:row.migration_name,checksum:row.checksum}));
+          if (finance02B1) {
+            const preservedTables = [
+              "FinanceJournal",
+              "FinancePosting",
+              "FinanceOperation",
+              "FinanceAllocation",
+              "FinanceExpense",
+            ];
+            const preserveLedger = async () => {
+              const out: DataSnapshot = {};
+              for (const table of preservedTables) {
+                const row = (
+                  await admin!.query(
+                    `SELECT count(*)::int count,md5(coalesce(string_agg(to_jsonb(x)::text,'' ORDER BY id),'')) hash FROM "${table}" x`,
+                  )
+                ).rows[0];
+                out[table] = row;
+              }
+              const invoiceRows = (
+                await admin!.query(
+                  'SELECT count(*)::int count,md5(coalesce(string_agg(jsonb_build_array(id,"sourceExpenseId","requestKey","payloadHash")::text,\'\' ORDER BY id),\'\')) hash FROM "ExpenseInvoice"',
+                )
+              ).rows[0];
+              out.ExpenseInvoice = invoiceRows;
+              return out;
+            };
+            const before21 = await preserveLedger();
+            await setupLocalR2(target, 21);
+            assert.deepEqual(await preserveLedger(), before21);
+            const history21 = await realR2History(admin);
+            assert.equal(history21.length, 21);
+            await setupLocalR2(target, 21);
+            assert.deepEqual(await realR2History(admin), history21);
+            result.checks.push(
+              "m021-additive-upgrade-preserves-canonical-ledger-and-invoice-identities",
+              "21-real-prisma-history-and-repeat-setup",
+            );
+            result.history = history21.map((row) => ({
+              name: row.migration_name,
+              checksum: row.checksum,
+            }));
+            result.checks.push(
+              ...(await verifyPeopleApp(admin, target, ids, false, true)),
+            );
+          }
           if(finance02A) {
             const {verifyFinance02A}=await import("./verify-finance02-a");
             result.checks.push(...await verifyFinance02A(admin,target,ids,async()=>{
@@ -795,7 +842,7 @@ async function main() {
   mkdirSync(root, { recursive: true });
   if(localR2Workspace()!==process.cwd())process.env.TEMP=process.env.TMP=join(localR2Workspace(),"temp");
   const hashes = sqlHashes();
-  for (const [name, phase] of finance02A ? ([["db02fresh",18]] as const) : finance02 ? ([["finance02",17]] as const) : db02
+  for (const [name, phase] of finance02B1 ? ([["db02",17]] as const) : finance02A ? ([["db02fresh",18]] as const) : finance02 ? ([["finance02",17]] as const) : db02
     ? ([
         ["db02", 17],
         ["db02fresh", 18],
@@ -809,7 +856,7 @@ async function main() {
     if (!process.argv.includes("--hr-smoke") || name === "db02") await runScenario(name, phase);
   assert.deepEqual(sqlHashes(), hashes);
   writeFileSync(
-    finance02A ? "reports/PUSULA_FINANCE02_A_POSTGRES_20261128.json" : finance02 ? "reports/PUSULA_FINANCE02_POSTGRES_20261128.json" : hrLedger02 ? "reports/PUSULA_HR_LEDGER02_POSTGRES_20261127.json" : hrLedger ? "reports/PUSULA_HR_LEDGER01_POSTGRES_20261127.json" : db02
+    finance02B1 ? "reports/PUSULA_FINANCE02_B1_POSTGRES_20261129.json" : finance02A ? "reports/PUSULA_FINANCE02_A_POSTGRES_20261128.json" : finance02 ? "reports/PUSULA_FINANCE02_POSTGRES_20261128.json" : hrLedger02 ? "reports/PUSULA_HR_LEDGER02_POSTGRES_20261127.json" : hrLedger ? "reports/PUSULA_HR_LEDGER01_POSTGRES_20261127.json" : db02
       ? "reports/PUSULA_DB02_POSTGRES_20261127.json"
       : process.argv.includes("--hr-ledger02-regression") ? "reports/PUSULA_HR_LEDGER02_LEGACY_POSTGRES_20261127.json" : process.argv.includes("--hr-regression") ? "reports/PUSULA_HR_LEDGER01_LEGACY_POSTGRES_20261127.json" : process.argv.includes("--db02-regression")
         ? "reports/PUSULA_DB01_R2_REGRESSION_20261127.json"

@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState, useId, type FormEvent } from "react";
 import { hrNavigation, hrCardTabs, type HrView } from "@/lib/hr-navigation";
 import { EmployeeFinancePanel } from "./employee-finance-panel";
 import { PersonnelReportingPanel } from "./personnel-reporting-panel";
+import { StepUpVerification } from "./step-up-verification";
 
 type Employee = {
   id: string;
@@ -35,17 +36,31 @@ type Category = {
 };
 type Invoice = {
   id: string;
+  categoryId: string;
   provider: string;
   categoryName: string;
+  invoiceNumber: string | null;
+  subscriberNo: string;
+  installationNo: string;
   serviceYear: number;
   serviceMonth: number;
+  issuedOn: string;
+  bookedOn: string;
   gross: string;
+  net: string;
+  vat: string;
   currency: string;
   dueOn: string;
+  documentRef: string;
+  description: string;
+  version: number;
+  sourceExpenseId: string | null;
+  supplierId: string | null;
   paid: string | null;
   outstanding: string | null;
   status: string;
 };
+type InvoiceSupplier = { id: string; name: string };
 type Salary = {
   id: string;
   amount: string;
@@ -74,8 +89,10 @@ const empty: Listing = {
   capabilities: [],
   hasMore: false,
 };
+const noActions: string[] = [];
 const invoiceStatus: Record<string, string> = {
   DRAFT: "Taslak",
+  APPROVED: "Onaylandı",
   PAID: "Ödendi",
   UNPAID: "Ödeme bekliyor",
   PARTIAL: "Kısmen ödendi",
@@ -102,12 +119,16 @@ export function PeoplePanel({
   view = "list",
   mode = "hr",
   onNavigate,
+  actions = noActions,
+  onPaySupplier,
 }: {
   company: string;
   activity: string;
   view?: HrView;
   mode?: "hr" | "categories" | "invoices";
   onNavigate?: (view: HrView) => void;
+  actions?: string[];
+  onPaySupplier?: (supplierId: string) => void;
 }) {
   const scope = { legalEntityId: company, activityId: activity || null };
   const [cardTab, setCardTab] = useState<string>(hrCardTabs[0]);
@@ -117,7 +138,16 @@ export function PeoplePanel({
   const [selected, setSelected] = useState("");
   const [categories, setCategories] = useState<Category[]>([]),
     [invoices, setInvoices] = useState<Invoice[]>([]);
+  const [invoiceSuppliers, setInvoiceSuppliers] = useState<InvoiceSupplier[]>(
+    [],
+  );
+  const [supplierListUnavailable, setSupplierListUnavailable] = useState(false);
+  const [editingInvoice, setEditingInvoice] = useState<Invoice | null>(null),
+    [approvingInvoice, setApprovingInvoice] = useState<Invoice | null>(null);
+  const [stepUpReady, setStepUpReady] = useState(false);
   const [invoiceHasMore, setInvoiceHasMore] = useState(false);
+  const [invoiceLifecycleEnabled, setInvoiceLifecycleEnabled] =
+    useState(false);
   const [category, setCategory] = useState<Category | null>(null),
     [categoryManage, setCategoryManage] = useState(false),
     [sensitiveManage, setSensitiveManage] = useState(false);
@@ -144,6 +174,7 @@ export function PeoplePanel({
     department,
     period,
     revision,
+    actions.includes("suppliers.view"),
   ]);
   const loading = loadedKey !== loadKey;
   const request = useCallback(
@@ -193,11 +224,25 @@ export function PeoplePanel({
                 controller.signal,
               ),
               request("categories", undefined, controller.signal),
-            ]).then(([v, c]) => {
+              actions.includes("suppliers.view")
+                ? request(
+                    "invoices/suppliers",
+                    undefined,
+                    controller.signal,
+                  ).then((value) => ({
+                    rows: value.rows as InvoiceSupplier[],
+                    unavailable: false,
+                  })).catch(() => ({ rows: [], unavailable: true }))
+                : Promise.resolve({ rows: [], unavailable: true }),
+            ]).then(([v, c, supplierResult]) => {
               if (controller.signal.aborted) return;
               setInvoices(v.rows);
               setInvoiceHasMore(v.hasMore ?? false);
+              setInvoiceLifecycleEnabled(v.lifecycleEnabled === true);
               setCategories(c.rows);
+              setSensitiveManage(c.canSensitive);
+              setInvoiceSuppliers(supplierResult.rows);
+              setSupplierListUnavailable(supplierResult.unavailable);
             });
     load
       .then(() => {
@@ -209,7 +254,10 @@ export function PeoplePanel({
           setDetail(null);
           setSelected("");
           setInvoices([]);
+          setInvoiceLifecycleEnabled(false);
           setCategories([]);
+          setInvoiceSuppliers([]);
+          setSupplierListUnavailable(true);
           setCategory(null);
           setCategoryManage(false);
           setSensitiveManage(false);
@@ -220,7 +268,18 @@ export function PeoplePanel({
         if (!controller.signal.aborted) setLoadedKey(loadKey);
       });
     return () => controller.abort();
-  }, [request, mode, q, active, page, department, period, revision, loadKey]);
+  }, [
+    request,
+    mode,
+    q,
+    active,
+    page,
+    department,
+    period,
+    revision,
+    loadKey,
+    actions,
+  ]);
   const save = async (path: string, body: unknown) => {
     if (busy) return;
     setBusy(true);
@@ -233,6 +292,11 @@ export function PeoplePanel({
       setRequestKey(crypto.randomUUID());
       setDetail(null);
       setCategory(null);
+      if (path === "invoices" || path.startsWith("invoices/")) {
+        setEditingInvoice(null);
+        setApprovingInvoice(null);
+        setStepUpReady(false);
+      }
       if (path === "employees") {
         setSelected(result.id);
         setCardTab("Genel Bilgiler");
@@ -1121,8 +1185,9 @@ export function PeoplePanel({
               />
             </label>
             <p>
-              Deftere bağlanmamış taslaklarda ödenen ve kalan tutar bilinmiyor.
-              Bu ekran yeni ödeme veya muhasebe kaydı oluşturmaz.
+              Taslaklar yalnızca belge metadatasıdır; ödeme ve bakiye
+              oluşturmaz. Onay, TRY faturayı canonical gider defterine
+              aktarır. Tedarikçi ödemesi ayrı olarak Ödemeler ekranından yapılır.
             </p>
             <div className="people-table-scroll">
               <table>
@@ -1136,6 +1201,7 @@ export function PeoplePanel({
                     <th>Ödenen</th>
                     <th>Kalan</th>
                     <th>Durum</th>
+                    <th>İşlem</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1153,6 +1219,61 @@ export function PeoplePanel({
                       <td>{money(i.paid)}</td>
                       <td>{money(i.outstanding)}</td>
                       <td>{invoiceStatus[i.status] ?? "Bilinmiyor"}</td>
+                      <td>
+                        {invoiceLifecycleEnabled &&
+                          i.status === "DRAFT" &&
+                          actions.includes("expenseInvoices.manage") && (
+                            <>
+                              <button
+                                type="button"
+                                disabled={busy}
+                                onClick={() => {
+                                  setApprovingInvoice(null);
+                                  setEditingInvoice(i);
+                                }}
+                              >
+                                Taslağı düzenle
+                              </button>{" "}
+                              {[
+                                "finance.accounts",
+                                "finance.approve",
+                                "finance.payables",
+                                "suppliers.view",
+                              ].every((permission) =>
+                                actions.includes(permission),
+                              ) && (
+                                <button
+                                  type="button"
+                                  disabled={
+                                    busy ||
+                                    i.currency !== "TRY" ||
+                                    invoiceSuppliers.length === 0
+                                  }
+                                  onClick={() => {
+                                    setEditingInvoice(null);
+                                    setApprovingInvoice(i);
+                                    setStepUpReady(false);
+                                  }}
+                                >
+                                  Canonical deftere onayla
+                                </button>
+                              )}
+                            </>
+                          )}
+                        {i.supplierId &&
+                          onPaySupplier &&
+                          ["UNPAID", "PARTIAL", "OVERDUE"].includes(
+                            i.status,
+                          ) && (
+                            <button
+                              type="button"
+                              disabled={!actions.includes("finance.pay")}
+                              onClick={() => onPaySupplier(i.supplierId!)}
+                            >
+                              Ödemeye git
+                            </button>
+                          )}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -1171,9 +1292,15 @@ export function PeoplePanel({
               Sonraki
             </button>
           </div>
-          <details className="panel hr-panel">
-            <summary>Fatura dönemi ekle</summary>
+          <details
+            className="panel hr-panel"
+            open={editingInvoice !== null}
+          >
+            <summary>
+              {editingInvoice ? "Fatura taslağını düzenle" : "Fatura taslağı ekle"}
+            </summary>
             <form
+              key={editingInvoice?.id ?? "new-invoice"}
               className="hr-fields"
               onSubmit={(e) => {
                 const f = fields(e);
@@ -1196,14 +1323,31 @@ export function PeoplePanel({
                   currency: String(f.currency),
                   documentRef: String(f.documentRef),
                   description: String(f.description),
-                  sourceExpenseId: String(f.sourceExpenseId) || null,
+                  sourceExpenseId: null,
                 };
-                void save("invoices", data);
+                void save(
+                  editingInvoice ? `invoices/${editingInvoice.id}` : "invoices",
+                  editingInvoice
+                    ? { version: editingInvoice.version, data }
+                    : data,
+                );
               }}
             >
               <label>
                 Kategori
-                <select name="categoryId" required>
+                <select
+                  name="categoryId"
+                  required
+                  defaultValue={editingInvoice?.categoryId}
+                >
+                  {editingInvoice &&
+                    !categories.some(
+                      (c) => c.id === editingInvoice.categoryId,
+                    ) && (
+                      <option value={editingInvoice.categoryId}>
+                        {editingInvoice.categoryName} · mevcut taslak
+                      </option>
+                    )}
                   {categories
                     .filter((c) => c.active)
                     .map((c) => (
@@ -1236,12 +1380,24 @@ export function PeoplePanel({
                       name,
                     )}
                     maxLength={name === "description" ? 500 : 200}
+                    defaultValue={
+                      editingInvoice
+                        ? String(
+                            editingInvoice[
+                              name as keyof Invoice
+                            ] ?? "",
+                          )
+                        : undefined
+                    }
                   />
                 </label>
               ))}
               <label>
                 Para birimi
-                <select name="currency">
+                <select
+                  name="currency"
+                  defaultValue={editingInvoice?.currency ?? "TRY"}
+                >
                   <option>TRY</option>
                   <option>USD</option>
                   <option>EUR</option>
@@ -1253,7 +1409,13 @@ export function PeoplePanel({
                   type="month"
                   name="period"
                   required
-                  defaultValue={period}
+                  defaultValue={
+                    editingInvoice
+                      ? `${editingInvoice.serviceYear}-${String(
+                          editingInvoice.serviceMonth,
+                        ).padStart(2, "0")}`
+                      : period
+                  }
                 />
               </label>
               {[
@@ -1263,12 +1425,102 @@ export function PeoplePanel({
               ].map(([name, label]) => (
                 <label key={name}>
                   {label}
-                  <input name={name} type="date" required />
+                  <input
+                    name={name}
+                    type="date"
+                    required
+                    defaultValue={
+                      editingInvoice
+                        ? date(editingInvoice[name as "issuedOn" | "bookedOn" | "dueOn"])
+                        : undefined
+                    }
+                  />
                 </label>
               ))}
-              <button disabled={busy}>Fatura dönemini kaydet</button>
+              <button disabled={busy || categories.length === 0}>
+                {editingInvoice ? "Taslağı kaydet" : "Fatura taslağını kaydet"}
+              </button>
+              {editingInvoice && (
+                <button
+                  type="button"
+                  onClick={() => setEditingInvoice(null)}
+                >
+                  Düzenlemeyi iptal et
+                </button>
+              )}
             </form>
           </details>
+          {approvingInvoice && (
+            <section className="panel hr-panel" aria-label="Fatura onayı">
+              <h3>Fatura onayı · {approvingInvoice.provider}</h3>
+              {approvingInvoice.currency !== "TRY" ? (
+                <p>TRY dışı faturalar bu yerel K4 akışında desteklenmiyor.</p>
+              ) : (
+                <>
+                  <p>
+                    Bu işlem faturayı bir kez canonical K4 tedarikçi borcu
+                    olarak kaydeder. Tutar: {money(approvingInvoice.gross)} TRY.
+                    Sonraki ödeme yalnız Ödemeler ekranındaki PAY akışından
+                    yapılmalıdır.
+                  </p>
+                  <StepUpVerification
+                    onVerified={() => setStepUpReady(true)}
+                    returnLabel="Fatura onayına dön"
+                  />
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      const f = new FormData(e.currentTarget);
+                      void save(`invoices/${approvingInvoice.id}/approve`, {
+                        ...scope,
+                        version: approvingInvoice.version,
+                        payment: "CREDIT",
+                        supplierId: String(f.get("supplierId")) || null,
+                        fundAccountId: null,
+                      });
+                    }}
+                  >
+                    <label>
+                      Tedarikçi
+                      <select name="supplierId" required>
+                        <option value="">Tedarikçi seçin</option>
+                        {invoiceSuppliers.map((supplier) => (
+                          <option key={supplier.id} value={supplier.id}>
+                            {supplier.name}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    {supplierListUnavailable && (
+                      <p role="alert">
+                        Tedarikçi listesi yetkili olarak yüklenemedi; onay
+                        yapılamaz.
+                      </p>
+                    )}
+                    <button
+                      disabled={
+                        busy ||
+                        !stepUpReady ||
+                        supplierListUnavailable ||
+                        invoiceSuppliers.length === 0
+                      }
+                    >
+                      Canonical tedarikçi borcunu oluştur
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setApprovingInvoice(null);
+                        setStepUpReady(false);
+                      }}
+                    >
+                      İptal
+                    </button>
+                  </form>
+                </>
+              )}
+            </section>
+          )}
         </>
       )}
     </section>

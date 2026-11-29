@@ -127,7 +127,7 @@ async function seed(db: Client, full: boolean) {
 }
 export async function setupLocalR2(
   target: LocalR2Target,
-  through: 15 | 16 | 17 | 18 | 19 | 20 = 17,
+  through: 15 | 16 | 17 | 18 | 19 | 20 | 21 = 17,
 ) {
   const directory = safeR2Target(target);
   const url = new URL(
@@ -177,7 +177,7 @@ export async function setupLocalR2(
       join(migrations, "migration_lock.toml"),
     );
     const names = canonicalMigrations();
-    assert.equal(names.length, 20);
+    assert.equal(names.length, 21);
     const deploy = (count: number) => {
       for (const n of names.slice(0, count))
         cpSync(join("prisma/migrations", n), join(migrations, n), {
@@ -186,7 +186,7 @@ export async function setupLocalR2(
       if (count >= 17)
         url.searchParams.set(
           "options",
-          "-c pusula.finance_review=APPROVED_017_CANDIDATE"+(count>=18?" -c pusula.people_review=APPROVED_018_LOCAL_CANDIDATE":"")+(count>=19?" -c pusula.hr_ledger_review=APPROVED_019_LOCAL_CANDIDATE":"")+(count>=20?" -c pusula.hr_reporting_review=APPROVED_020_LOCAL_CANDIDATE":""),
+          "-c pusula.finance_review=APPROVED_017_CANDIDATE"+(count>=18?" -c pusula.people_review=APPROVED_018_LOCAL_CANDIDATE":"")+(count>=19?" -c pusula.hr_ledger_review=APPROVED_019_LOCAL_CANDIDATE":"")+(count>=20?" -c pusula.hr_reporting_review=APPROVED_020_LOCAL_CANDIDATE":"")+(count>=21?" -c pusula.finance02_b1_review=APPROVED_021_LOCAL_CANDIDATE":""),
         );
       const config = join(stage, "prisma.config.ts");
       writeFileSync(
@@ -268,6 +268,36 @@ export async function setupLocalR2(
         await ownerGrant.end();
       }
     }
+    if (through >= 21) {
+      const ownerGrant = new Client({
+        host: "127.0.0.1",
+        port: target.port,
+        database: target.database,
+        user: "fixture_admin",
+      });
+      await ownerGrant.connect();
+      try {
+        const actual = (
+          await ownerGrant.query(
+            "SELECT r2_fixture_control.data_directory() directory",
+          )
+        ).rows[0].directory;
+        assert.equal(
+          resolve(actual).toLowerCase(),
+          resolve(directory, "data").toLowerCase(),
+        );
+        await ownerGrant.query(
+          "GRANT pusula_people_executor,pusula_finance_executor TO fixture_migrator WITH ADMIN TRUE, INHERIT FALSE, SET TRUE",
+        );
+        deploy(21);
+        history = await realR2History(db);
+      } finally {
+        await ownerGrant.query(
+          "REVOKE pusula_people_executor,pusula_finance_executor FROM fixture_migrator",
+        );
+        await ownerGrant.end();
+      }
+    }
     assert.equal(history.length, through);
     return {
       identity,
@@ -290,7 +320,7 @@ if (
   assert.ok(targetFile && existsSync(targetFile), "FIXTURE_MARKER_REQUIRED");
   const marker = JSON.parse(readFileSync(targetFile, "utf8"));
   assert.equal(resolve(dirname(targetFile)), resolve(marker.directory));
-  setupLocalR2(marker,process.argv.includes("--hr-ledger02")?20:process.argv.includes("--hr-ledger")?19:process.argv.includes("--people")?18:17)
+  setupLocalR2(marker,process.argv.includes("--finance02-b1")?21:process.argv.includes("--hr-ledger02")?20:process.argv.includes("--hr-ledger")?19:process.argv.includes("--people")?18:17)
     .then((result) =>
       console.log(
         JSON.stringify({ status: "PASS", migrations: result.history.length }),

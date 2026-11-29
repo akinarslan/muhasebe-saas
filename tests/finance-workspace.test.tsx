@@ -120,6 +120,7 @@ beforeEach(() => {
             cashMovement: "1500.00",
             cash: "1500.00",
           };
+        if (path === "finance/other-expenses") result = [];
         if (path?.startsWith("finance/outcome"))
           result = { state: "SUCCEEDED", id };
       } else {
@@ -129,7 +130,10 @@ beforeEach(() => {
           if (lost) throw Error("lost response");
           result = { id };
         }
-        if (path === "finance/office-expenses") {
+        if (
+          path === "finance/office-expenses" ||
+          path === "finance/other-expenses"
+        ) {
           expenseCreate.parse(body);
           result = { id };
         }
@@ -262,6 +266,41 @@ it.each(["CASH", "CREDIT"] as const)(
     expect(calls.some((c) => c.path === "finance/pay")).toBe(false);
   },
 );
+it("records a supported non-personnel operating expense through its guarded route", async () => {
+  render(<FinanceDesk {...base} entry={{ view: "other" }} />);
+  const form = await screen.findByRole("form", { name: "Gider kayıt formu" });
+  await screen.findByRole("option", { name: "Synthetic Supplier" });
+  fireEvent.change(screen.getByLabelText("Net tutar (TL)"), {
+    target: { value: "250,00" },
+  });
+  fireEvent.change(screen.getByLabelText("KDV tutarı (TL)"), {
+    target: { value: "50,00" },
+  });
+  fireEvent.change(screen.getByLabelText("Açıklama"), {
+    target: { value: "Synthetic transport" },
+  });
+  fireEvent.change(screen.getByLabelText("Belge / dekont referansı"), {
+    target: { value: "TRANS-01" },
+  });
+  fireEvent.change(screen.getByLabelText("Ödeme hesabı"), {
+    target: { value: fund },
+  });
+  fireEvent.submit(form);
+  await waitFor(() =>
+    expect(
+      calls.some(
+        (c) => c.path === "finance/other-expenses" && c.method === "POST",
+      ),
+    ).toBe(true),
+  );
+  const body = calls.find(
+    (c) => c.path === "finance/other-expenses" && c.method === "POST",
+  )!.body!;
+  expect(body.category).toBe("TRANSPORT");
+  expect(body.net).toBe("250.00");
+  expect(body.fundAccountId).toBe(fund);
+  expect(calls.some((c) => c.path === "finance/pay")).toBe(false);
+});
 it("reconciles a lost response without blindly sending a second economic command", async () => {
   lost = true;
   const form = await fill("collect");

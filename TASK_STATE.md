@@ -1,12 +1,30 @@
-# PUSULA TASK_STATE — FINANCE02-A / HANDOVER03
+# PUSULA TASK_STATE — FINANCE02-B1 continuation
 
-Son güncelleme: 28.11.2026
+Son güncelleme: 29.11.2026
 
-## Aktif görev ve sonuç
+## Current active task
 
-- Görev: Devralınmış FINANCE02-A'yı güncel worktree üzerinde A.0–A.12 kabul kapılarına göre doğrulamak ve raporlamak.
-- Sonuç: FINANCE02-A yerel kabul **STABLE**. FINANCE02 bütünü **PARTIAL**. Canlı/production/human kabul **NOT_RUN**.
-- FINANCE02-B/C/D açık kullanıcı onayı olmadan başlatılmaz.
+- Görev: FINANCE02-B1'i tamamlamak; yalnız B1 kapsamı aktiftir. B2/B3/B4/C/D, canlı Neon, canlı deployment/migration ve R2/backup/restore işlemleri kapsam dışıdır.
+- Aktif paket: FINANCE02-B1. **PARTIAL / IN_PROGRESS**. M021 ve temel fatura yaşam döngüsü disposable PostgreSQL'de kabul edildi; B1 Chrome/restart ve tam cash/credit/payment varyantları açık.
+- DEV01: **PASS — ayrı kaynak commit'i push edildi**. `c30f7415b691ab0b78ccfb4c47af87ea2403e14a`, `origin/main` SHA eşleşmesi doğrulandı.
+- Latest M001–M021 disposable PostgreSQL acceptance: **PASS — 192 checks**, M021 preservation/re-entry and B1 scenarios passed, `stopped=true`. This does not constitute live or production acceptance.
+- Current regression: focused migration safety **49/49 PASS**; full Vitest **77 files / 792 tests PASS**; TypeScript, full ESLint, offline Prisma Client 7.10.1 generation, secrets-free production build, and full/production audits (0 findings) PASS.
+- FINANCE02-A historical local acceptance remains **STABLE** as a separate baseline. Prior M020 Chrome 19 checks / 128 views is not counted as B1 Chrome acceptance. Live/production/human acceptance remains **NOT_RUN**.
+- Worktree: `C:\Users\tb\Desktop\muhasebe-saas\.data\finance02`; branch `feat/finance02-a-20261128`; HEAD ve `origin/main`: `c30f7415b691ab0b78ccfb4c47af87ea2403e14a`.
+- Existing B1 implementation and earlier worktree changes are preserved. No user checkout was cleaned or moved. Two modified FINANCE02-A budget JSON files and pre-existing untracked archive/report artifacts remain separate from this B1 delivery.
+- M001–M020 migration SQL bytes match `origin/main`; M021 is an additive local candidate. No live migration or deployment was attempted.
+- Next: implement/verify B1-specific real Chrome/restart, cash/credit UI, and partial-payment cases; then reassess B1 completion. Do not start B2/B3/B4/C/D.
+
+## Completed package: DEV01
+
+- Next.js 16.4.6 `local-development.md`, `turbopack.md` ve `next` CLI yerel belgeleri okundu. Worktree'deki `node_modules` C:\Users\tb\Desktop\muhasebe-saas\node_modules hedefine Junction; Node `require.resolve` ve Webpack bu paketi çözümlüyor.
+- Turbopack hatası gerçek `npm.cmd run dev -- --port 3001` ile tekrarlandı: Ready çıktıktan sonra `/` isteği `Could not find the Next.js package (next/package.json)` / HTTP 500 verdi; resolver filesystem root'u FINANCE02 worktree olarak kullanıyor, bağlı dependency hedefi bu root'un dışında.
+- Next'in `turbopackAdditionalRoots` ile yalnız Junction hedefini tanımlama seçeneği denendi. `next` paketi hatası giderildi, fakat gerçek tarayıcı isteğinde `@swc/helpers/_/_interop_require_default` çözümlenemedi. Deneme config değişikliği geri alındı; broad repo root veya deneysel build-tracing ayarı bırakılmadı.
+- `package.json`: standart `dev` script artık `--webpack` kullanıyor, `node --use-system-ca` ve `127.0.0.1` korunuyor. `dev:turbopack` ve eşleşen `predev:turbopack` açık alternatif olarak eklendi.
+- Kabul: `PUSULA_AUTH_E2E=1`, `PORT=3001` ile tam `npm.cmd run dev` komutu çalıştı. `predev` içindeki offline Prisma Client 7.10.1 generate PASS; Next 16.4.6 (webpack) Ready; gerçek browser'da Pusula ana ekranı yüklendi, `GET /` ve `/api/exchange-rate` HTTP 200. Kullanıcının mevcut 3000 portundaki server'ı durdurulmadı; 3001 test server'ı kapatıldı.
+- Sınırlama: standart Turbopack komutu bu worktree Junction düzeninde desteklenmiş kabul edilmez; Webpack standart yoludur. Browser smoke yerel UI açılışıdır, login/DB/finansal acceptance değildir.
+- DEV01 testinde disk/RAM: C: yaklaşık 15.07 GB boş; RAM yaklaşık 1.73–2.63 GB boş. Disk eşiği aşılmadı; yeni dependency/worktree kopyası yok.
+- Taze regression: `node scripts/testing/validate-finance02-a.mjs postgres-reentry` — exit 0; `FIN02A_AUTH_TOTP_PASS`, economic scenarios, 205-movement pagination, export/performance, security, Chrome collect/pay ve final `status=PASS`, `stopped=true`, `checks=42`. M001–M020 checksum verification runner içinde doğrulandı; disposable PostgreSQL durduruldu. pg8 `client.query()` deprecation warning kaldı; negative tests sırasında beklenen 4xx denial logs gözlendi.
 
 ## Kaynak / çalışma ortamı
 
@@ -80,4 +98,36 @@ Yerel app çalıştırma komutu live acceptance değildir; uygun yerel yapıland
 
 ## Sonraki adım
 
-FINANCE02-A devrini bu teslimatla kapat. Source ve HANDOVER03 commit/push sonuçları raporlandı. Son rapor senkronizasyonu sonrası `git ls-remote` ile nihai branch SHA eşitliğini doğrula; bundan sonra FINANCE02-B/C/D için yalnız kullanıcı onayı verilirse yeni worktree ve ayrı kabul aç.
+FINANCE02-B1-specific Chrome/restart and remaining cash/credit/payment coverage are the next actionable scope. FINANCE02-B1 must remain PARTIAL until those are verified. Preserve the A baseline as historical evidence; do not advance to B2/B3/B4/C/D. Live Neon/migration/deployment, real business data, R2/backup/restore, and closer operations remain prohibited/out of scope.
+
+## 29.11.2026 continuation — FINANCE02-B limited expense increment
+
+- Implemented a separate “other operating expenses” view for existing K4-supported non-personnel categories `TRANSPORT`, `MAINTENANCE`, `CONSUMABLES`, `INSTALLATION`, and `OTHER`. `OTHER` remains explicitly unclassified. Office categories and `STAFF` are outside this view.
+- The new POST route enforces a strict allowlist and invokes the existing canonical K4 expense command. It does not create an additional PAY/ledger event. The GET path filters office/personnel categories in SQL and does not add employee finance events. No schema or migration changes were made.
+- `test-new`: PASS — 4 files / 52 tests. `tsc`: PASS. Focused ESLint: PASS. `git diff --check`: PASS (only the LF-to-CRLF working-copy warning for `finance-desk.tsx`).
+- Secrets-free Next.js 16.4.6 Webpack production build: PASS. Full and production `npm audit`: PASS, zero findings each. Build gate observed C: free space 16,004,354,048 bytes and free RAM 3,718,896,640 bytes; disk exceeded the 3 GB stop threshold.
+- M020 re-entry after these changes: second attempt PASS (runner exit 0), 42/42; migration history/checksums matched; economic scenarios, 205-movement pagination, export/performance, security, Chrome, and restart groups passed; `stopped=true`. First attempt failed before Chrome checks at login TOTP input and is retained under ignored `.data/finance02-a/runtime`.
+- FINANCE02-B real-PG scenario for the new expense route and new-view Chrome/restart acceptance remain NOT_RUN; invoice/category work remains incomplete. The current increment does not complete FINANCE02-B.
+- GitHub: only the manually dispatched `pusula-close-only` workflow was found; it has no push trigger. External hosting integrations were not independently enumerated. No deployment, migration, or live Neon operation was invoked.
+- Current files changed by this increment: `package.json`, `src/components/auth-form.tsx`, `src/components/expense-desk.tsx`, `src/components/finance-desk.tsx`, `src/server/cloud/business/accounting/accounts.ts`, `src/server/cloud/business/accounting/expenses.ts`, `scripts/db/verify-finance02-a-browser.ts`, `tests/finance-ui-reads.test.ts`, `tests/finance-workspace.test.tsx`, and `tests/security-ux.test.tsx`. Handoff docs and `reports/PUSULA_FINANCE02_B_IMPLEMENTATION_20261128.md` are also updated. `reports/PUSULA_FINANCE02_A_GET_BUDGETS_PHASE1_20261128.json` and `reports/PUSULA_FINANCE02_A_GET_BUDGETS_PHASE2_20261128.json` remain uncommitted; four pre-existing untracked artifacts remain excluded.
+- No migration was added; the current rerun verified the 20-entry M020 history against migration file checksums. Live use and FINANCE02-C/D remain out of scope.
+- Next step: resolve category/invoice behavior before changing schema or ledger semantics; add B-specific real PostgreSQL and new-view Chrome/restart acceptance. Do not start FINANCE02-C/D.
+- Login safety follow-up: `AuthForm` uses `method="post"` and exposes `data-client-ready` only after client hydration; the M020 browser harness waits for this marker before submitting credentials. `security-ux.test.tsx` verifies the POST fallback/readiness contract (3 tests PASS). Focused TypeScript, ESLint, diff check, and the final post-change production build PASS.
+- The first M020 rerun reached economic, pagination, export/performance, and security PASS but failed at Chrome login; no Chrome financial checks ran in that attempt. A second rerun after the login-safety fix completed with `status=PASS`, `stopped=true`, 42/42 checks; browser report: 19 checks, 128 views, 0 errors, 0 retries. This validates the existing FINANCE02-A flows, not the new B expense view.
+- Final validation after the login fix: full Vitest suite PASS — 57 files / 435 tests. This includes `tests/document-system.test.ts`'s oversized-input HTTP 413 regression. Full repository ESLint, TypeScript, offline Prisma Client 7.10.1 generation, secrets-free production build, and full/production npm audits (0 findings each) PASS.
+
+## Latest continuation — FINANCE02-B1, 29.11.2026
+
+- Active worktree: `C:\Users\tb\Desktop\muhasebe-saas\.data\finance02`; branch `feat/finance02-a-20261128`; pre-delivery `HEAD`=`c30f7415b691ab0b78ccfb4c47af87ea2403e14a`; `origin/main` matched at preflight. The separate dirty repository-root checkout remains untouched.
+- Completed locally: M021 additive migration and B1 real-PostgreSQL invoice flow. Acceptance command `node --require ./scripts/testing/local-network-only.cjs --conditions=react-server --import tsx ./scripts/db/verify-r2-local.ts --approve-local-fixture --finance02-b1` passed with `db02`, 192 checks, `stopped=true`. Coverage includes TOTP step-up, draft edit/replay/stale version, concurrent idempotent approval with one K4 posting, one full payment allocation, and reversal.
+- Failed attempts retained in this handoff: first hit a duplicate opening source key because the fund already had an opening; next reached payment/allocation but queried a fixed December period for a current-period synthetic invoice. The fixture now uses the existing fund, and invoice balance reads use its actual service period.
+- Migration integrity: all 20 M001–M020 SQL files match `origin/main` blobs (0 mismatches). M021 SQL SHA-256: `e891aef10da71ae093bf209be53fb4b851934fb3663e204c5b55e94230618966`. Before/after preservation fingerprints match.
+- Migration guard follow-up: exact successor hashes M017–M021 are recorded for the stock safety inventory and backup source inventory. Stock remains limited to M001–M016; backup profiles still reject database histories beyond their supported prefixes. Focused guard tests passed 49/49.
+- Full Vitest after guard update: 77 files / 792 tests PASS. An earlier run had 27 failures from the previously unregistered successor inventory; those safeguards were updated by explicit pins (not removed).
+- TypeScript, full ESLint, offline Prisma Client 7.10.1 generation, secrets-free Next.js 16.4.6 build, full audit and production audit (0 vulnerabilities each): PASS. Disk measured 14.99 GB free. `git diff --check`: PASS with existing line-ending warnings.
+- B1-specific Chrome/restart, full cash/credit UI, partial supplier payment variations, B1-specific performance budgets, and human acceptance: NOT_RUN. Historical M020 Chrome evidence is only FINANCE02-A baseline.
+- Changed source/test files: `prisma/schema.prisma`; `prisma/migrations/202611290021_finance02_b1_expense_lifecycle/migration.sql`; `scripts/backup/source-profile.ts`; `scripts/backup/source-profile-pins.json`; `scripts/db/local-r2-setup.ts`; `scripts/db/verify-people-app.ts`; `scripts/db/verify-r2-local.ts`; `scripts/stock/migrate.ts`; `src/components/cloud-desk.tsx`; `src/components/expense-desk.tsx`; `src/components/finance-desk.tsx`; `src/components/people-panel.tsx`; `src/lib/cloud/expense-contracts.ts`; `src/lib/people-contracts.ts`; `src/server/cloud/business/accounting/accounts.ts`; `src/server/cloud/business/accounting/expenses.ts`; `src/server/cloud/business/people.ts`; `tests/backup-release-profile.test.ts`; `tests/finance-ui-reads.test.ts`; `tests/finance-workspace.test.tsx`; `tests/people-contracts.test.ts`.
+- Handoff files updated: `AGENTS.md`, `ROADMAP.md`, `TASK_STATE.md`, `LAST_REPORT.md`, and `reports/PUSULA_FINANCE02_B1_IMPLEMENTATION_20261129.md`; machine-readable acceptance is `reports/PUSULA_FINANCE02_B1_POSTGRES_20261129.json`.
+- The two modified A budget JSONs and five pre-existing untracked archive/report artifacts are preserved and excluded from B1 staging. No credentials, real business data, PostgreSQL data directory, `.env`, `node_modules`, `.next`, or fixture/runtime logs are in scope.
+- Delivery is pending the final secret/stage review and clean push preflight. GitHub has one manual `workflow_dispatch` close-only workflow, the public deployments API is empty, and no deployment config was found in the repository. External provider settings are not visible; no live deployment or migration was invoked.
+- Next step: finish B1-specific Chrome/restart and payment/UI coverage, then reassess B1. Do not start B2/B3/B4/C/D.

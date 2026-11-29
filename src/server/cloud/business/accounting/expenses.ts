@@ -1,4 +1,5 @@
 import "server-only";
+import { Prisma } from "@/generated/prisma/client";
 import type { Tx } from "../catalog";
 import { AccessError } from "@/server/authorization/context";
 import { employeeExpenseEntries, employeeSummary } from "./employee-reads";
@@ -9,9 +10,67 @@ export async function createExpense(tx: Tx, input: object) {
   >`SELECT public.k4_expense(${JSON.stringify(input)}::jsonb) id`;
   return rows[0];
 }
-export async function expenseList(tx: Tx, from: string, through: string, officeOnly = false) {
-  const rows = await tx.$queryRaw<unknown[]>`
-    SELECT x.id,x.category,x.description,x."documentRef",x."supplierId",x."bookedOn"::text,x."dueOn"::text,
+export async function createCategorizedExpense(
+  tx: Tx,
+  input: object,
+  categoryId: string,
+  revisionId: string,
+) {
+  const rows = await tx.$queryRaw<{ id: string }[]>`
+    SELECT public.k4_expense_category(
+      ${JSON.stringify(input)}::jsonb,
+      ${categoryId}::uuid,
+      ${revisionId}::uuid
+    ) id`;
+  return rows[0];
+}
+export async function expenseList(
+  tx: Tx,
+  from: string,
+  through: string,
+  view: "all" | "office" | "other" = "all",
+) {
+  type ExpenseRow = {
+    id: string;
+    category: string;
+    categoryId: string | null;
+    categoryParentName: string | null;
+    description: string;
+    documentRef: string;
+    supplierId: string | null;
+    bookedOn: string;
+    dueOn: string | null;
+    net: string;
+    vat: string;
+    gross: string;
+    payment: string;
+    journalId: string;
+    accountId: string;
+    status: string;
+    outstanding: string;
+  };
+  const hasCategorySnapshots =
+    (
+      await tx.$queryRaw<{ present: boolean }[]>`
+        SELECT to_regclass('public."FinanceExpenseCategorySnapshot"') IS NOT NULL present
+      `
+    )[0]?.present ?? false;
+  const category = hasCategorySnapshots
+    ? Prisma.sql`coalesce(s."categoryName",x.category)`
+    : Prisma.sql`x.category`;
+  const categoryId = hasCategorySnapshots
+    ? Prisma.sql`s."categoryId"`
+    : Prisma.sql`NULL::uuid`;
+  const categoryParentName = hasCategorySnapshots
+    ? Prisma.sql`s."categoryParentName"`
+    : Prisma.sql`NULL::text`;
+  const categorySnapshotJoin = hasCategorySnapshots
+    ? Prisma.sql`LEFT JOIN "FinanceExpenseCategorySnapshot" s
+        ON s."tenantId"=x."tenantId" AND s."legalEntityId"=x."legalEntityId" AND s."expenseId"=x.id`
+    : Prisma.empty;
+  const rows = await tx.$queryRaw<ExpenseRow[]>`
+    SELECT x.id,${category} category,
+      ${categoryId} "categoryId",${categoryParentName} "categoryParentName",x.description,x."documentRef",x."supplierId",x."bookedOn"::text,x."dueOn"::text,
       x.net::text,x.vat::text,(x.net+x.vat)::text gross,x.payment,x."journalId",o."accountId",
       CASE WHEN EXISTS(SELECT 1 FROM "FinanceJournal" r WHERE r."reversesId"=x."journalId" AND r."bookedOn"<=${through}::date) THEN 'REVERSED'
         WHEN x.payment<>'CREDIT' THEN 'PAID'
@@ -20,14 +79,18 @@ export async function expenseList(tx: Tx, from: string, through: string, officeO
       CASE WHEN x.payment<>'CREDIT' OR EXISTS(SELECT 1 FROM "FinanceJournal" r WHERE r."reversesId"=x."journalId" AND r."bookedOn"<=${through}::date) THEN 0
         ELSE x.net+x.vat-coalesce((SELECT sum(a.amount) FROM "FinanceAllocation" a JOIN "FinanceOperation" p ON p.id=a."operationId" WHERE a."sourceJournalId"=x."journalId" AND p."bookedOn"<=${through}::date),0) END::text outstanding
     FROM "FinanceExpense" x JOIN "FinanceOperation" o ON o.id=x."operationId"
+      ${categorySnapshotJoin}
     WHERE x."bookedOn" BETWEEN ${from}::date AND ${through}::date
-      AND (${!officeOnly} OR x.category IN ('RENT','ELECTRICITY'))
+      AND (${view !== "office"} OR x.category IN ('RENT','ELECTRICITY'))
+      AND (${view !== "other"} OR x.category NOT IN ('RENT','ELECTRICITY','STAFF'))
     ORDER BY x."bookedOn" DESC,x.id LIMIT 201`;
   if (rows.length > 200)
     throw new AccessError(422, "RESULT_LIMIT_NARROW_FILTER");
-  const personnel=officeOnly?[]:await employeeExpenseEntries(tx,from,through);
-  if(rows.length+personnel.length>200)throw new AccessError(422,"RESULT_LIMIT_NARROW_FILTER");
-  return [...rows,...personnel];
+  const personnel =
+    view === "all" ? await employeeExpenseEntries(tx, from, through) : [];
+  if (rows.length + personnel.length > 200)
+    throw new AccessError(422, "RESULT_LIMIT_NARROW_FILTER");
+  return [...rows, ...personnel];
 }
 
 export async function financeSummary(tx: Tx, from: string, through: string) {

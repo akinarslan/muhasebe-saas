@@ -127,7 +127,7 @@ model ExpenseCategory {
   normalizedKey String @db.VarChar(200)
   parentId String? @db.Uuid
   active Boolean @default(true)
-  sensitive Boolean @default(false)
+  sensitive Boolean
   position Int @default(0)
   systemKey String? @db.VarChar(100)
   requestKey String @db.Uuid
@@ -158,13 +158,15 @@ model ExpenseCategoryRevision {
   categoryId String @db.Uuid
   name String @db.VarChar(200)
   parentId String? @db.Uuid
-  sensitive Boolean
+  sensitive Boolean @default(false)
   active Boolean
   position Int
   version Int
   entity LegalEntity @relation(fields: [tenantId, legalEntityId], references: [tenantId, id], onDelete: NoAction, onUpdate: NoAction)
   activity Activity? @relation(fields: [tenantId, legalEntityId, activityId], references: [tenantId, legalEntityId, id], onDelete: NoAction, onUpdate: NoAction)
   category ExpenseCategory @relation(fields: [tenantId, legalEntityId, categoryId], references: [tenantId, legalEntityId, id], onDelete: NoAction, onUpdate: NoAction)
+  invoices ExpenseInvoice[]
+  expenseSnapshots FinanceExpenseCategorySnapshot[]
   @@unique([tenantId, legalEntityId, categoryId, version])
   @@unique([tenantId, legalEntityId, id])
   @@index([tenantId, legalEntityId, activityId])
@@ -180,8 +182,12 @@ model ExpenseInvoice {
   updatedAt DateTime @default(now()) @db.Timestamptz(3)
   categoryId String @db.Uuid
   categoryName String @db.VarChar(200)
+  categoryParentName String? @db.VarChar(200)
   categoryVersion Int
+  categoryRevisionId String @db.Uuid
   sensitive Boolean
+  status String @default("DRAFT") @db.VarChar(12)
+  version Int @default(1)
   provider String @db.VarChar(200)
   providerKey String @db.VarChar(200)
   subscriberNo String @default("") @db.VarChar(100)
@@ -199,16 +205,42 @@ model ExpenseInvoice {
   documentRef String @default("") @db.VarChar(200)
   description String @default("") @db.VarChar(500)
   sourceExpenseId String? @db.Uuid
+  approvalHash String? @db.VarChar(64)
+  approvedAt DateTime? @db.Timestamptz(3)
+  approvedById String?
+  lastEditKey String? @db.Uuid
+  lastEditHash String? @db.VarChar(64)
   requestKey String @db.Uuid
   payloadHash String @db.VarChar(64)
   entity LegalEntity @relation(fields: [tenantId, legalEntityId], references: [tenantId, id], onDelete: NoAction, onUpdate: NoAction)
   activity Activity? @relation(fields: [tenantId, legalEntityId, activityId], references: [tenantId, legalEntityId, id], onDelete: NoAction, onUpdate: NoAction)
   @@unique([tenantId, legalEntityId, requestKey])
   category ExpenseCategory @relation(fields: [tenantId, legalEntityId, categoryId], references: [tenantId, legalEntityId, id], onDelete: NoAction, onUpdate: NoAction)
+  categoryRevision ExpenseCategoryRevision @relation(fields: [tenantId, legalEntityId, categoryRevisionId], references: [tenantId, legalEntityId, id], onDelete: NoAction, onUpdate: NoAction)
   sourceExpense FinanceExpense? @relation(fields: [tenantId, legalEntityId, sourceExpenseId], references: [tenantId, legalEntityId, id], onDelete: NoAction, onUpdate: NoAction)
   @@unique([tenantId, legalEntityId, providerKey, invoiceNumber])
   @@unique([tenantId, legalEntityId, sourceExpenseId], map: "invoice_source_once", where: raw("(\"sourceExpenseId\" IS NOT NULL)"))
   @@index([tenantId, legalEntityId, serviceYear, serviceMonth, dueOn])
+  @@unique([tenantId, legalEntityId, id])
+  @@index([tenantId, legalEntityId, activityId])
+}
+
+model FinanceExpenseCategorySnapshot {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  legalEntityId String @db.Uuid
+  activityId String? @db.Uuid
+  createdById String
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  expenseId String @db.Uuid
+  categoryId String @db.Uuid
+  categoryRevisionId String @db.Uuid
+  categoryName String @db.VarChar(200)
+  categoryParentName String? @db.VarChar(200)
+  sensitive Boolean @default(false)
+  expense FinanceExpense @relation(fields: [tenantId, legalEntityId, expenseId], references: [tenantId, legalEntityId, id], onDelete: NoAction, onUpdate: NoAction)
+  categoryRevision ExpenseCategoryRevision @relation(fields: [tenantId, legalEntityId, categoryRevisionId], references: [tenantId, legalEntityId, id], onDelete: NoAction, onUpdate: NoAction)
+  @@unique([tenantId, legalEntityId, expenseId])
   @@unique([tenantId, legalEntityId, id])
   @@index([tenantId, legalEntityId, activityId])
 }
@@ -1097,6 +1129,7 @@ model FinanceAllocation {
 
 model FinanceExpense {
   invoices ExpenseInvoice[]
+  categorySnapshot FinanceExpenseCategorySnapshot?
   @@unique([tenantId, legalEntityId, id])
   id               String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   tenantId         String           @db.Uuid
