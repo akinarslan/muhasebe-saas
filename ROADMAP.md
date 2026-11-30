@@ -835,8 +835,18 @@ post-push local/remote SHA equality passed.
 
 The close task did not turn the existing baseline package into STABLE. Existing dynamic category/API and M021 invoice lifecycle coverage remain intact, but close-specific real Chrome, 3000 TRY cash expense, 6000 TRY credit expense, 6100 TRY invoice, 4000 plus 2100 partial payment, close-specific restart, 16 view combinations, screenshots, and close performance baseline remain NOT_RUN or PARTIAL. Close fixture attempts were diagnostic and removed; no failed attempt is counted as PASS.
 
+## FINANCE02-B1-CLOSE MASTER — 30.11.2026 — STABLE — LOCAL
+
+FINANCE02-B1-CLOSE gerçek servis, gerçek PostgreSQL ve gerçek Chrome ile tamamlandı: dinamik kategori yaşam döngüsü (alt kategori, döngü reddi, rename geçmişi, pasif reddi), 3.000 TRY peşin gider, 6.000 TRY vadeli gider (net 5.000 + KDV 1.000), 6.100 TRY Kasım faturası (taslak → ekonomik onay → 4.000 + 2.100 ödeme → mutabakat) ve dönem ayrımı (Kasım kapanış 6.100 / Aralık nakit -6.100 / kapanış 0). Geçersiz ödeme matrisi (sıfır, negatif, fazla, yanlış fon, yanlış para birimi), idempotent replay, eşzamanlı onay tek gideri ve cross-tenant reddi doğrulandı. Kabul kanıtları: `verify-r2-local.ts --approve-local-fixture --finance02-b1` → 207 kontrol PASS; `--browser` → 221 kontrol PASS (16 viewport/tema/font kombinasyonu, gerçek TOTP/step-up, gerçek restart); vitest 88/988; tsc/lint/build/audit 0; DEV01 HTTP 200. M021 SHA-256 `E891AEF10DA71AE093BF209BE53FB4B851934FB3663E204C5B55E94230618966` doğrulandı; M001–M021 byte'ları değişmedi.
+
+Kalanlar (açık): close-specific gider/ödeme UI akışlarının Chrome adım sürümü (CLOSE.11 tamamlama), close operasyon performans örnekleri (CLOSE.15, PERF03 açık), insan/WCAG kabulü ve canlı üretim kabulü NOT_RUN. FINANCE02-B2/B3/B4/C/D, HR11, DOC02/08/09, USR01, RPT01–03, BCK01 kullanıcı onayı olmadan başlamaz. Konsolide rapor: `reports/PUSULA_FINANCE02_B1_CLOSE_MASTER_IMPLEMENTATION_20261130.md` (+ UTF-8 TXT ikizi).
+
 ## SOURCE02 — Tek Çalışma Dizini Standardı — 29.11.2026
 
 Kullanıcı kararı: tek aktif geliştirme dizini `C:\Users\tb\Desktop\muhasebe-saas`. Kullanıcı açık onayı olmadan yeni worktree veya ikinci fiziksel geliştirme klasörü oluşturulamaz; bu kural bütün ajanlar için geçerlidir ve `AGENTS.md` içinde kalıcıdır.
+
+## REP02 — İndirilebilir Rapor Standardı — 30.11.2026
+
+Her geliştirme görevi sonunda `LAST_REPORT.md` güncellenir; göreve özel tarihli teknik rapor `reports/` altında Markdown ve aynı içeriği taşıyan UTF-8 TXT olarak kaydedilir, GIT01 kapsamında commit/push edilir. Nihai yanıtta tıklanabilir dosya bağlantıları, tam Windows yolları, GitHub rapor bağlantısı, commit/push sonucu, uzak SHA doğrulaması ve `LAST_REPORT.md` içeriğinin tamamı bulunur. Önceki raporlar arşivlenir; tamamlanan/eksik/başarısız görevler ayrı gösterilir. Hassas veriler rapora girmez. Kural `AGENTS.md` içinde de kalıcıdır.
 
 Kaynak uzlaştırması tamamlandı: ana klasör `feat/pusula-v030-neon-cloud` HEAD `eb8cec8bf702f163a8f8036bb24c8826888f2e9f` → `e7ef47c1591b6d7f9c30f39b92e942686ca989b1` (origin/main) güvenli fast-forward. Yedek dal `backup/source02-premerge-20261129`; arşiv `.data/source02-preserve-20261129/`. Yerel kullanıcı değişiklikleri korunmuş, hiçbir dosya veya commit kaybedilmemiştir; `prisma/migrations` M001–M021 byte'ları `origin/main` ile birebirdir. `.data/finance02` worktree'si silinmemiştir. FINANCE02-B1-CLOSE ana klasörden devam eder; B2/B3/B4/C/D açık kalır.

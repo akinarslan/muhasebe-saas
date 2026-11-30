@@ -8,6 +8,7 @@ import type { Client } from "pg";
 import { localR2Workspace,type LocalR2Target } from "./local-r2-setup";
 import { permissions } from "../../src/lib/auth/catalog";
 import { verifyPeopleBrowser } from "./verify-people-browser";
+import { verifyFinance02B1Close } from "./verify-finance02-b1-close";
 
 export async function verifyPeopleApp(
   admin: Client,
@@ -105,6 +106,7 @@ export async function verifyPeopleApp(
               "finance.approve",
               "finance.pay",
               "finance.cash",
+              "finance.bank",
               "suppliers.view",
             ]
           : []),
@@ -231,6 +233,17 @@ export async function verifyPeopleApp(
         200,
       );
       checks.push("b1-real-totp-step-up-for-invoice-approval-and-payment");
+      await verifyFinance02B1Close({
+        admin,
+        call,
+        accountingCall,
+        authCall,
+        totpCode: code,
+        password,
+        scope,
+        userId: users[0].id,
+        checks,
+      });
     }
     const departmentName = `API synthetic department ${randomUUID()}`;
     const departmentDraft = {

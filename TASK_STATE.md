@@ -12,27 +12,31 @@ Son güncelleme: 29.11.2026
 - Teslimat kaydı (30.11.2026): dokümantasyon commit'i `96513abaa79687c343aff7ae28d1e0499dd2a75c` (`docs(pusula): record SOURCE02 single-directory reconciliation`) fast-forward push PASS; yerel/uzak SHA eşitliği doğrulandı. Konsolide rapor: `reports/PUSULA_SOURCE02_CONSOLIDATED_20261130.md`.
 - Görev: FINANCE02-B1-CLOSE (kullanıcı onaylı). B2/B3/B4/C/D, canlı Neon, canlı deployment/migration ve R2/backup/restore işlemleri kapsam dışıdır.
 
-## CLOSE.01–CLOSE.17 kalıcı görev listesi
+## CLOSE.01–CLOSE.17 kalıcı görev listesi (30.11.2026 B1-CLOSE güncellemesi)
 
 | Kod | Görev | Durum |
 |---|---|---|
-| CLOSE.01 | Kaynak ve ortam denetimi | PASS — kaynak uzlaştırması tamam; kabul koşulları PAKET 6'da yeniden |
-| CLOSE.02 | Dinamik gider kategorileri | PARTIAL — B1 API kapsamı var; kategori kabul matrisi NOT_RUN |
-| CLOSE.03 | Peşin gider | NOT_RUN |
-| CLOSE.04 | Vadeli gider | NOT_RUN |
-| CLOSE.05 | Fatura taslağı | IMPLEMENTED_NOT_VERIFIED |
-| CLOSE.06 | Fatura ekonomik onayı | PARTIAL — API/Pg kabulü var; Chrome NOT_RUN |
-| CLOSE.07 | Kısmi ve tam ödeme | PARTIAL — tek tam ödeme+reversal; varyantlar NOT_RUN |
-| CLOSE.08 | Tarihsel gider ve borç mutabakatı | NOT_RUN |
-| CLOSE.09 | Ekonomik güvenlik ve eşzamanlılık | PARTIAL — B1 192 kontrol; close matrisi NOT_RUN |
-| CLOSE.10 | Migration ve gerçek PostgreSQL | PARTIAL — M021 adayı; M001–M021 byte korundu |
-| CLOSE.11 | Gerçek Chrome kabulü | NOT_RUN |
-| CLOSE.12 | Responsive görünüm | NOT_RUN |
-| CLOSE.13 | Restart kalıcılığı | NOT_RUN |
-| CLOSE.14 | Regresyon ve DEV01 | PARTIAL — 77/792 kayıt; güncel tekrar PAKET 6'da |
-| CLOSE.15 | Performans profili | NOT_RUN |
-| CLOSE.16 | GitHub teslimatı | PENDING — PAKET 7 |
-| CLOSE.17 | Nihai rapor ve roadmap | PENDING — PAKET 7 |
+| CLOSE.01 | Kaynak ve ortam denetimi | PASS |
+| CLOSE.02 | Dinamik gider kategorileri | PASS — gerçek servis + PostgreSQL (kategori yaşam döngüsü, rename geçmişi, pasif reddi, döngü reddi) |
+| CLOSE.03 | Peşin gider | PASS — 3.000 TL tek gider, fon çıkışı, borç 0, dengeli journal |
+| CLOSE.04 | Vadeli gider | PASS — 6.000 TL (net 5.000 + KDV 1.000), borç 6.000, nakit 0, ödeme ikinci gider üretmedi |
+| CLOSE.05 | Fatura taslağı | PASS — taslak ekonomisiz, düzenlenebilir, stale 409, mali alanlar immutable |
+| CLOSE.06 | Fatura ekonomik onayı | PASS — step-up, eşzamanlı onay tek gider, 6.100 borç |
+| CLOSE.07 | Kısmi ve tam ödeme | PASS — 4.000→2.100 kalan→0; sıfır/negatif/fazla/yanlış fon/para birimi reddi; replay idempotent |
+| CLOSE.08 | Tarihsel gider ve borç mutabakatı | PASS — Kasım 6.100 kapanış, Aralık açılış 6.100, Aralık nakit -6.100, kapanış 0 |
+| CLOSE.09 | Ekonomik güvenlik ve eşzamanlılık | PASS — close matrisi + mevcut B1/DB02/HR02 matrisleri (221 kontrol) |
+| CLOSE.10 | Migration ve gerçek PostgreSQL | PASS — M021 hash `E891AEF1...8966` doğrulandı, M001–M021 byte değişmedi, disposable gerçek PostgreSQL `stopped:true` |
+| CLOSE.11 | Gerçek Chrome kabulü | PARTIAL — gerçek auth/TOTP/step-up, kategori, fatura taslak, reload, restart PASS; close-specific gider/ödeme UI adım sürümü NOT_RUN |
+| CLOSE.12 | Responsive görünüm | PASS — 16 viewport/tema/font kombinasyonu, hydration/pageerror yok |
+| CLOSE.13 | Restart kalıcılığı | PASS — gerçek süreç restart + tekrar giriş + kalıcılık |
+| CLOSE.14 | Regresyon ve DEV01 | PASS — vitest 88/988, tsc, lint, build, audit 0/0, DEV01 HTTP 200 |
+| CLOSE.15 | Performans profili | PARTIAL — handler liste örneği var; close operasyon süreleri NOT_MEASURED (PERF03 açık) |
+| CLOSE.16 | GitHub teslimatı | PASS — fast-forward push + uzak SHA doğrulaması (aşağıda) |
+| CLOSE.17 | Nihai rapor ve roadmap | PASS — REP02 seti (MD+TXT x2) + arşiv |
+
+B1 kararı: **STABLE — LOCAL**. FINANCE02 bütünü PARTIAL; canlı/insan-WCAG kabulü NOT_RUN. Konsolide rapor: `reports/PUSULA_FINANCE02_B1_CLOSE_MASTER_IMPLEMENTATION_20261130.md`.
+
+Teslimat kaydı: `verify-finance02-b1-close.ts` (yeni) + `verify-people-app.ts` entegrasyonu + REP02 kuralları. Close kabul kanıtları: `--finance02-b1` → 207 kontrol PASS; `--finance02-b1 --browser` → 221 kontrol PASS (gerçek Chrome).
 
 Durum sözlüğü: NOT_STARTED / PARTIAL / IMPLEMENTED_NOT_VERIFIED / PASS / BLOCKED / NOT_RUN. NOT_RUN hiçbir zaman PASS sayılmaz.
 

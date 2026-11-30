@@ -48,6 +48,10 @@ FINANCE02-A/B/C/D, FIN01–FIN12 ve FINANCE02.1–02.16'nın tamamlayıcı iş p
 
 Tek aktif geliştirme dizini `C:\Users\tb\Desktop\muhasebe-saas` olacaktır. Farklı Git branch'leri kullanılabilir ancak kullanıcı açık onayı olmadan yeni worktree veya ikinci fiziksel geliştirme klasörü oluşturulamaz. Bu kural Codex, Copilot, DeepSeek, MiMo ve gelecekte kullanılacak bütün geliştirme ajanları için geçerlidir. Bütün ajanlar geliştirme öncesinde aktif çalışma dizinini doğrulamalıdır.
 
+## REP02 — Zorunlu Rapor Dosyası Teslimat Standardı
+
+Her geliştirme görevinin sonunda `LAST_REPORT.md` güncellenir; göreve özel tarihli teknik rapor `reports/` klasöründe Markdown **ve** aynı eksiksiz içeriği taşıyan UTF-8 `.txt` olarak oluşturulur. Önceki raporlar arşivlenir ve korunur. Tamamlanan, eksik ve başarısız görevler ayrı gösterilir; test sonuçları, migration bilgileri, performans ölçümleri ve GitHub commit/push sonuçları eklenir. Rapor dosyaları GIT01 kapsamında commit ve push edilir. Nihai yanıtta tıklanabilir dosya bağlantıları, tam Windows yolları, GitHub rapor bağlantısı, son commit/push sonucu ve uzak SHA doğrulaması bulunur; `LAST_REPORT.md` içeriği eksiksiz gösterilir. Rapor yalnız sohbet geçmişinde kalmamalıdır; görev yarım kalsa bile mevcut ilerleme dosya olarak kaydedilir. API anahtarları, parolalar, tokenlar ve hassas işletme verileri rapora dahil edilmez. Raporun kendi commit SHA'sını sürekli yeniden yazarak sonsuz commit döngüsü oluşturulmaz; son rapor commit'inin push/uzak SHA doğrulaması nihai çıktıda ayrıca gösterilir. Bu standart bundan sonraki bütün geliştirme görevlerinde zorunludur.
+
 ## HANDOVER01 — Devir ve Sonraki Aşama Protokolü
 
 Her geliştirme teslimatının sonunda `TASK_STATE.md` güncel tutulur. Bu dosya; aktif görev, worktree yolu, branch, başlangıç/bitiş SHA'sı, tamamlanan ve kalan kapsam, değişen dosyalar, test/kabul sonuçları ve önerilen sonraki adımı içerir. Devir alan ajan önce gerçek `git remote -v`, `git ls-remote origin refs/heads/main`, `git status`, `git rev-parse HEAD` ve worktree durumunu doğrular; önceki rapor ve kanıtları silmez veya yeniden adlandırmaz.
