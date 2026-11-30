@@ -84,7 +84,8 @@ Notlar:
 ## 8. Commit / push durumu
 
 - Bu oturumda kaynak kod değişikliği yapılmadı; değişiklikler dokümantasyon (AGENTS/ROADMAP/TASK_STATE/raporlar) ve koruma amaçlı yerel çalışmalardır.
-- Teslimat: kaynak ağacı `e7ef47c`'te `origin/main` ile eşittir (uzak SHA `git ls-remote` ile doğrulandı). Dokümantasyon commit'i GIT01 kapsamında bu raporla birlikte aşağıda güncellenir.
+- Teslimat: kaynak ağacı `e7ef47c`'te `origin/main` ile eşittir. Dokümantasyon commit'i `96513abaa79687c343aff7ae28d1e0499dd2a75c` (`docs(pusula): record SOURCE02 single-directory reconciliation`) fast-forward ile `origin/main`'e push edildi; push sonrası `git rev-parse HEAD` = `git ls-remote origin refs/heads/main` = `96513abaa79687c343aff7ae28d1e0499dd2a75c` (eşitlik PASS).
+- Stage listesi açık adlarla yapıldı (6 dosya: AGENTS.md, ROADMAP.md, TASK_STATE.md, LAST_REPORT.md, 2 rapor). Bütçe JSON'ları, backup script'leri ve eski closer/backup artefaktları bilinçli hariç tutuldu. Secret taraması temiz (bulgular yalnız "secretsiz/Secrets-free" yanlış pozitifleri).
 - GitHub Actions: yalnız `pusula-close-only` (`workflow_dispatch`); push trigger yok; deployment kaydı yok (önceki doğrulamalarla aynı). Canlı etki riski yok.
 
 ## 9. Başarısız / kesintili denemeler (korunur, PASS sayılmaz)

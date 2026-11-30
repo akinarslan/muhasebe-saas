@@ -9,6 +9,7 @@ Son güncelleme: 29.11.2026
 - Korunan yerel çalışma: 3 backup script (`risk-managed-lease.ts`, `risk-managed-worker.ts`, `verify-local.ts`) commit edilmemiş olarak korunur; 2 FINANCE02-A bütçe JSON'u worktree ölçüm sürümüyle güncellendi (commit edilmemiş). Worktree `.data/finance02` silinmedi; 8 yarım kalmış dosyası ana klasöre kopyalandı (PHASE2_B çakışması `..._FINANCE02_WORKTREE.json` adıyla ayrıldı).
 - Çakışma çözümü: 5 izlenen dosyada yerel içerik upstream ile aynı veya üst kümesiydi (LAST_REPORT 28.11 içeriği `reports/PUSULA_LAST_REPORT_BEFORE_FINANCE02_A_ROOT_20261128.md` içinde birebir arşivli). 15 untracked çakışmadan 12'si byte-identical (arşivlenip e7ef47c sürümü alındı), 3'ü farklı (`.github/workflows/pusula-close-only.yml`, `docs/operations/off-host-closer/closer-workflow.yml.example`, `scripts/backup/off-host-closer-job.ts`) — yerel sürümleri `.data/source02-preserve-20261129/` içinde korunur, upstream sürümü kullanılır.
 - M001–M021 migration byte'ları `origin/main` ile birebir aynı (`git diff origin/main -- prisma/migrations` boş).
+- Teslimat kaydı (30.11.2026): dokümantasyon commit'i `96513abaa79687c343aff7ae28d1e0499dd2a75c` (`docs(pusula): record SOURCE02 single-directory reconciliation`) fast-forward push PASS; yerel/uzak SHA eşitliği doğrulandı. Konsolide rapor: `reports/PUSULA_SOURCE02_CONSOLIDATED_20261130.md`.
 - Görev: FINANCE02-B1-CLOSE (kullanıcı onaylı). B2/B3/B4/C/D, canlı Neon, canlı deployment/migration ve R2/backup/restore işlemleri kapsam dışıdır.
 
 ## CLOSE.01–CLOSE.17 kalıcı görev listesi
