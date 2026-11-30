@@ -834,3 +834,9 @@ post-push local/remote SHA equality passed.
 ## FINANCE02-B1-CLOSE — 29.11.2026 — PARTIAL
 
 The close task did not turn the existing baseline package into STABLE. Existing dynamic category/API and M021 invoice lifecycle coverage remain intact, but close-specific real Chrome, 3000 TRY cash expense, 6000 TRY credit expense, 6100 TRY invoice, 4000 plus 2100 partial payment, close-specific restart, 16 view combinations, screenshots, and close performance baseline remain NOT_RUN or PARTIAL. Close fixture attempts were diagnostic and removed; no failed attempt is counted as PASS.
+
+## SOURCE02 — Tek Çalışma Dizini Standardı — 29.11.2026
+
+Kullanıcı kararı: tek aktif geliştirme dizini `C:\Users\tb\Desktop\muhasebe-saas`. Kullanıcı açık onayı olmadan yeni worktree veya ikinci fiziksel geliştirme klasörü oluşturulamaz; bu kural bütün ajanlar için geçerlidir ve `AGENTS.md` içinde kalıcıdır.
+
+Kaynak uzlaştırması tamamlandı: ana klasör `feat/pusula-v030-neon-cloud` HEAD `eb8cec8bf702f163a8f8036bb24c8826888f2e9f` → `e7ef47c1591b6d7f9c30f39b92e942686ca989b1` (origin/main) güvenli fast-forward. Yedek dal `backup/source02-premerge-20261129`; arşiv `.data/source02-preserve-20261129/`. Yerel kullanıcı değişiklikleri korunmuş, hiçbir dosya veya commit kaybedilmemiştir; `prisma/migrations` M001–M021 byte'ları `origin/main` ile birebirdir. `.data/finance02` worktree'si silinmemiştir. FINANCE02-B1-CLOSE ana klasörden devam eder; B2/B3/B4/C/D açık kalır.

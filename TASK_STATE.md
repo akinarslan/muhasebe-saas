@@ -1,8 +1,41 @@
-# PUSULA TASK_STATE — FINANCE02-B1 continuation
+# PUSULA TASK_STATE — FINANCE02-B1-CLOSE / SOURCE02
 
 Son güncelleme: 29.11.2026
 
-## Current active task
+## Current active task — SOURCE02 tamamlandı, FINANCE02-B1-CLOSE devrede
+
+- Tek aktif geliştirme dizini: `C:\Users\tb\Desktop\muhasebe-saas` (SOURCE02 kararı). Farklı worktree/ikinci klasör kullanıcı onayı olmadan oluşturulmaz.
+- SOURCE02 kaynak uzlaştırması **PASS**: ana klasör `feat/pusula-v030-neon-cloud` HEAD `eb8cec8` iken `e7ef47c1591b6d7f9c30f39b92e942686ca989b1` (origin/main) içeriğine güvenli fast-forward ile güncellendi. Backup dal: `backup/source02-premerge-20261129` (eb8cec8). Yedek ve arşiv: `.data/source02-preserve-20261129/` (gitignored).
+- Korunan yerel çalışma: 3 backup script (`risk-managed-lease.ts`, `risk-managed-worker.ts`, `verify-local.ts`) commit edilmemiş olarak korunur; 2 FINANCE02-A bütçe JSON'u worktree ölçüm sürümüyle güncellendi (commit edilmemiş). Worktree `.data/finance02` silinmedi; 8 yarım kalmış dosyası ana klasöre kopyalandı (PHASE2_B çakışması `..._FINANCE02_WORKTREE.json` adıyla ayrıldı).
+- Çakışma çözümü: 5 izlenen dosyada yerel içerik upstream ile aynı veya üst kümesiydi (LAST_REPORT 28.11 içeriği `reports/PUSULA_LAST_REPORT_BEFORE_FINANCE02_A_ROOT_20261128.md` içinde birebir arşivli). 15 untracked çakışmadan 12'si byte-identical (arşivlenip e7ef47c sürümü alındı), 3'ü farklı (`.github/workflows/pusula-close-only.yml`, `docs/operations/off-host-closer/closer-workflow.yml.example`, `scripts/backup/off-host-closer-job.ts`) — yerel sürümleri `.data/source02-preserve-20261129/` içinde korunur, upstream sürümü kullanılır.
+- M001–M021 migration byte'ları `origin/main` ile birebir aynı (`git diff origin/main -- prisma/migrations` boş).
+- Görev: FINANCE02-B1-CLOSE (kullanıcı onaylı). B2/B3/B4/C/D, canlı Neon, canlı deployment/migration ve R2/backup/restore işlemleri kapsam dışıdır.
+
+## CLOSE.01–CLOSE.17 kalıcı görev listesi
+
+| Kod | Görev | Durum |
+|---|---|---|
+| CLOSE.01 | Kaynak ve ortam denetimi | PASS — kaynak uzlaştırması tamam; kabul koşulları PAKET 6'da yeniden |
+| CLOSE.02 | Dinamik gider kategorileri | PARTIAL — B1 API kapsamı var; kategori kabul matrisi NOT_RUN |
+| CLOSE.03 | Peşin gider | NOT_RUN |
+| CLOSE.04 | Vadeli gider | NOT_RUN |
+| CLOSE.05 | Fatura taslağı | IMPLEMENTED_NOT_VERIFIED |
+| CLOSE.06 | Fatura ekonomik onayı | PARTIAL — API/Pg kabulü var; Chrome NOT_RUN |
+| CLOSE.07 | Kısmi ve tam ödeme | PARTIAL — tek tam ödeme+reversal; varyantlar NOT_RUN |
+| CLOSE.08 | Tarihsel gider ve borç mutabakatı | NOT_RUN |
+| CLOSE.09 | Ekonomik güvenlik ve eşzamanlılık | PARTIAL — B1 192 kontrol; close matrisi NOT_RUN |
+| CLOSE.10 | Migration ve gerçek PostgreSQL | PARTIAL — M021 adayı; M001–M021 byte korundu |
+| CLOSE.11 | Gerçek Chrome kabulü | NOT_RUN |
+| CLOSE.12 | Responsive görünüm | NOT_RUN |
+| CLOSE.13 | Restart kalıcılığı | NOT_RUN |
+| CLOSE.14 | Regresyon ve DEV01 | PARTIAL — 77/792 kayıt; güncel tekrar PAKET 6'da |
+| CLOSE.15 | Performans profili | NOT_RUN |
+| CLOSE.16 | GitHub teslimatı | PENDING — PAKET 7 |
+| CLOSE.17 | Nihai rapor ve roadmap | PENDING — PAKET 7 |
+
+Durum sözlüğü: NOT_STARTED / PARTIAL / IMPLEMENTED_NOT_VERIFIED / PASS / BLOCKED / NOT_RUN. NOT_RUN hiçbir zaman PASS sayılmaz.
+
+## Previous active task — FINANCE02-B1 continuation (29.11.2026 tarihli kayıt)
 
 - Görev: FINANCE02-B1'i tamamlamak; yalnız B1 kapsamı aktiftir. B2/B3/B4/C/D, canlı Neon, canlı deployment/migration ve R2/backup/restore işlemleri kapsam dışıdır.
 - Aktif paket: FINANCE02-B1. **PARTIAL / IN_PROGRESS**. M021 ve temel fatura yaşam döngüsü disposable PostgreSQL'de kabul edildi; B1 Chrome/restart ve tam cash/credit/payment varyantları açık.

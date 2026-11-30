@@ -1,236 +1,114 @@
-# PUSULA — FINANCE02 handoff and acceptance report
+# PUSULA — SOURCE02 Konsolide Teknik Rapor · 30.11.2026
 
-- Date: 2026-11-29
-- Overall status: **PARTIAL / IN_PROGRESS**
-- Repository: `akinarslan/muhasebe-saas`
-- VS Code/chat directory: `C:\Users\tb\Desktop\muhasebe-saas`
-- Validation/application worktree: `C:\Users\tb\Desktop\muhasebe-saas\.data\finance02`
-- Branch: `feat/finance02-a-20261128`
+**Görev:** SOURCE02 / Tek Çalışma Dizini Standardı — kaynak denetimi, güvenli uzlaştırma, ana klasör kabulü ve kalıcı kural kaydı.
+**Genel sonuç:** **SOURCE02 — PASS (yerel).** Ana klasör `origin/main` içeriğine güvenli fast-forward ile güncellendi; hiçbir kullanıcı değişikliği, worktree içeriği veya migration byte'ı kaybedilmedi. FINANCE02-B1-CLOSE bu ana klasörden devam eder; bu rapor B1 kabulünü tamamlamaz.
 
-## Executive status
+---
 
-FINANCE02-A remains **STABLE as previously accepted local evidence**; it was not
-re-run as a complete A package during this continuation. The active
-FINANCE02-B1 work remains **PARTIAL / IN_PROGRESS**. The additive M021 candidate
-and tested invoice lifecycle passed the disposable local PostgreSQL acceptance
-(192 checks, fixture stopped). This does not imply live financial readiness,
-production migration, deployment, or human acceptance.
+## 1. Görev ve kapsam
 
-The current continuation fixed two B1 fixture/query failures, registered exact
-hashes for known migration successors without removing inventory gates, and
-completed the full source validation. B1-specific real Chrome/restart,
-cash/credit UI coverage, partial-payment variations, and performance budgets
-remain open or NOT_RUN.
+- Kullanıcı kararı: tek aktif geliştirme dizini `C:\Users\tb\Desktop\muhasebe-saas`. Farklı branch kullanılabilir; yeni worktree / ikinci fiziksel klasör kullanıcı onayı olmadan oluşturulamaz.
+- Kapsam: üç kaynağın (ana klasör, `.data/finance02` worktree, GitHub `origin/main`) denetimi, içerik bazında uzlaştırma, ana klasörde teknik kabul, SOURCE02 kalıcı kuralının AGENTS.md'ye eklenmesi.
+- Kapsam dışı (bilinçli): canlı Neon, canlı migration/deployment, R2/backup/restore/closer/V4 operasyonları, FINANCE02-B2/B3/B4/C/D başlatılması, insan/WCAG kabulü.
 
-## Repository and Git state
+## 2. Kaynak denetimi (başlangıç durumu)
 
-- Remote: `origin` → `https://github.com/akinarslan/muhasebe-saas.git`;
-  destination: `main`.
-- Pre-delivery local `HEAD` and `origin/main`:
-  `c30f7415b691ab0b78ccfb4c47af87ea2403e14a`.
-- Active worktree branch: `feat/finance02-a-20261128`. The separate dirty
-  repository-root checkout was left untouched.
-- Source commit: `d279ccd723615ea037655c5ae461a6fac7d0fab2`
-  (`feat(finance02-b1): add invoice lifecycle candidate`).
-- Push: **PASS**, fast-forward to `origin/main`; immediately after the source
-  push, local and remote SHA both equaled
-  `d279ccd723615ea037655c5ae461a6fac7d0fab2`. A documentation-only report
-  synchronization follows, with its final SHA equality checked after push.
+| Kaynak | Branch | HEAD | Durum |
+|---|---|---|---|
+| Ana klasör `C:\Users\tb\Desktop\muhasebe-saas` | `feat/pusula-v030-neon-cloud` | `eb8cec8bf702f163a8f8036bb24c8826888f2e9f` | 8 izlenen dosyada commit edilmemiş değişiklik + ~200 untracked (rapor/backup/closer artefaktları) |
+| Worktree `.data/finance02` | `feat/finance02-a-20261128` | `e7ef47c1591b6d7f9c30f39b92e942686ca989b1` | 2 değiştirilmiş bütçe JSON + 8 untracked (yarım kalmış B işleri) |
+| GitHub `origin/main` | `main` | `e7ef47c1591b6d7f9c30f39b92e942686ca989b1` | Güncel; `eb8cec8` atasıdır (31 commit ileride) |
 
-## FINANCE02-A.0–A.12 — historical local acceptance
+Ek bulgular:
 
-These are preserved prior results from the FINANCE02-A implementation report;
-they are not represented as a fresh full A acceptance in this continuation.
+- `git merge-base` analizi: `eb8cec8` → `e7ef47c` doğrudan soy zinciri; ana klasörün 4 "ahead" commit'i zaten `origin/main` tarihçesinde (merge `84664db` yoluyla). Yani yerel dalda kaybolma riski taşıyan commit yok; risk yalnız commit edilmemiş çalışma ağacı durumundaydı.
+- İzlenen değişikliklerin 5'i (AGENTS.md, LAST_REPORT.md, ROADMAP.md, 2 rapor) upstream ile çakışıyor; 3'ü (`scripts/backup/risk-managed-*.ts`, `verify-local.ts`) yalnız yerel benzersiz çalışma.
+- Not: `git ls-remote` ile uzak SHA bağımsız doğrulandı (`e7ef47c...`).
 
-| Criterion | Historical result |
-|---|---|
-| A.0 Source directory consistency | PASS — finance worktree, branch, remote, and dirty-root separation checked |
-| A.1 Customer receivables | PASS — canonical sales postings and historical balances |
-| A.2 Supplier payables | PASS — canonical debt/expense and historical balances |
-| A.3 Collections | PASS — idempotency, concurrency, reversal, and UI scenario |
-| A.4 Payments | PASS — idempotency, concurrency, reversal, and UI scenario |
-| A.5 Transaction history | PASS — server-side pagination and operation/allocation history |
-| A.6 Current-account cards | PASS — prior Chrome acceptance |
-| A.7 Historical/paged statements | PASS — prior 205+ movement scenario and full-balance checks |
-| A.8 PDF/XLSX/CSV | PASS — prior generated files reconciled to canonical ledger |
-| A.9 Authorization/sensitivity | PASS — prior OWN/DENY/revoke, MFA/RLS, legacy STAFF, and HR-sensitivity checks |
-| A.10 Real M020 PostgreSQL | PASS — historical 42/42 local re-entry |
-| A.11 Real Chrome/restart | PASS — historical 19 browser checks, 128 responsive views, no errors/retries |
-| A.12 Regression/performance/GitHub | PASS historically for A; not a current B1 acceptance |
+## 3. Güvenli uzlaştırma yöntemi (geri alınabilir)
 
-The authoritative earlier A details remain in
-`reports/PUSULA_FINANCE02_A_IMPLEMENTATION_20261128.md`. Do not use this
-historical table to infer current B1 UI acceptance.
+1. **Yedek:** çalışma ağacı yaması `git diff HEAD` → `source02-root-uncommitted.patch` (Temp). Git yedek dalı: `backup/source02-premerge-20261129` (`eb8cec8`'i işaret eder).
+2. **Arşiv klasörü:** `.data/source02-preserve-20261129/` (gitignore'da `.data/` sayesinde teslimat dışı). Bütün farklılaşan dosyaların yerel sürümleri buraya taşındı/kopyalandı.
+3. **İçerik bazında çakışma çözümü** (hash karşılaştırmalı, tahmin yok):
+   - 5 izlenen dosya: yerel içerik upstream'in **alt kümesi veya birebir aynı** olduğu kanıtlandı (ör. yerel LAST_REPORT içeriği `reports/PUSULA_LAST_REPORT_BEFORE_FINANCE02_A_ROOT_20261128.md` arşiviyle byte-identical, hash `dd11049...`). Yerel nüshalar arşivlenip `git restore --source=HEAD` ile güvenli temizlik yapıldı.
+   - 15 untracked çakışmadan **12'si `e7ef47c` ile byte-identical** (hash eşleşmesiyle doğrulandı) → arşivlenip merge'in yazmasına izin verildi.
+   - **3'ü farklı:** `.github/workflows/pusula-close-only.yml`, `docs/operations/off-host-closer/closer-workflow.yml.example`, `scripts/backup/off-host-closer-job.ts` → yerel sürümleri arşivde, upstream sürümü ağaçta. Eski backup/closer yerel taslakları bilerek finans kaynaklarına karıştırılmadı.
+4. **Fast-forward merge:** `git merge --ff-only e7ef47c...` → 124 dosya, +17.923/−1.453 satır. Force push, reset, clean, stash, rebase **kullanılmadı**.
+5. **Worktree koruması:** `.data/finance02` **silinmedi**; 8 yarım kalmış dosyası ana klasöre kopyalandı. `PUSULA_PHASE2_B_20261126.json` çakışması iki sürüm de korunacak şekilde `..._FINANCE02_WORKTREE.json` adıyla ayrıldı (içerik farkı yalnız sentetik ölçüm süreleridir). Worktree'nin 2 değiştirilmiş bütçe JSON'u (yeniden çalıştırılmış ölçüm değerleri) ana klasöre uygulandı, commit edilmedi.
 
-## FINANCE02-B1 current acceptance
+Sonuç: **hiçbir dosya veya commit kaybedilmedi**; `git diff origin/main -- prisma/migrations` boştur.
 
-| Criterion | Result | Evidence / remaining work |
+## 4. Migration bütünlüğü
+
+- Migration sayısı: **21** (M001–M020 canonical + M021 `202611290021_finance02_b1_expense_lifecycle`).
+- M001–M021 byte'ları `origin/main` ile birebir aynı (`git diff origin/main -- prisma/migrations` boş).
+- M021 SQL SHA-256: `E891AEF10DA71AE093BF209BE53FB4B851934FB3663E204C5B55E94230618966` — TASK_STATE'te kayıtlı aday hash ile aynı.
+- CRLF/LF dönüşümü, `.gitattributes` koruması değişmedi. Canlı Neon migration **çalıştırılmadı**.
+
+## 5. Ana klasör kabul sonuçları (30.11.2026 oturumu)
+
+| Kabul | Komut / yöntem | Sonuç |
 |---|---|---|
-| B1.1 Category revisions and immutable history | PASS for exercised API cases | Category seed/edit/history and immutable category snapshot passed; sensitivity protections remained enabled. |
-| B1.2 Cash/credit expense economics | PARTIAL | Credit invoice approval and canonical K4 posting were exercised; complete cash/credit UI matrix NOT_RUN. |
-| B1.3 Draft invoice edit/replay | PASS | Edit replay and stale-version rejection passed. |
-| B1.4 Approval | PASS for exercised cases | Real TOTP step-up and concurrent idempotent approval created one K4 expense. |
-| B1.5 Supplier payments/debt status | PARTIAL | One full K3 payment allocation and reversal passed; partial-payment variations NOT_RUN. |
-| B1.6 Local PostgreSQL economic/security scenarios | PASS | Disposable PG18.6, M001–M021, 192 checks, fixture stopped. |
-| B1.7 Additive migration/RLS | PASS for local candidate | M021 preservation/re-entry passed; no production migration was attempted. |
-| B1.8 Finance UI/personnel separation | PARTIAL | UI/regression tests passed; B1-specific Chrome interaction NOT_RUN. |
-| B1.9 Real Chrome/restart | NOT_RUN for B1 | Prior M020 browser evidence is only the FINANCE02-A baseline. |
-| B1.10 Regression/build/audits/performance | PARTIAL | Regression, TS, ESLint, Prisma, build, and audits passed; B1 performance/human acceptance NOT_RUN. |
+| Git repository root / branch / SHA | `git rev-parse HEAD`, `git status`, `git worktree list` | PASS — kök repo, `feat/pusula-v030-neon-cloud`, HEAD `e7ef47c` = `origin/main` |
+| Prisma migration zinciri | dizin listesi + `git diff origin/main -- prisma/migrations` | PASS — 21 migration, byte eşit |
+| Offline Prisma generate | `npm.cmd run db:generate:offline` | PASS — Prisma Client 7.10.1, `OFFLINE_GENERATE_PASS` |
+| TypeScript | `npx tsc --noEmit` | PASS — 0 hata |
+| ESLint | `npm.cmd run lint` | PASS — 0 bulgu |
+| Tam regresyon | `npm.cmd test` (vitest run) | PASS — **88 dosya / 988 test** (74,7 sn) |
+| Production build | `npm.cmd run build` | PASS — Next.js 16.4.6, 0 hata; 1 uyarı (`rate-store.ts` `.data` deseni çok geniş; bilinen, performans etkili değil) |
+| DEV01 gerçek HTTP 200 | `npm.cmd run dev` + `Invoke-WebRequest` | PASS — `GET /` → 200, `GET /api/exchange-rate` → 200 (derleme sonrası); sunucu yalnız kendi başlatılan PID ile durduruldu |
+| Giriş güvenliği | mevcut POST + `data-client-ready` koruması (A/B1 kodu e7ef47c'te) | KORUNDU — değiştirilmedi; B1-CLOSE kapsamında tam doğrulanacak |
+| RLS ve MFA | kod/migration düzeyinde korundu | KORUNDU — çalıştırılabilir doğrulama CLOSE.09/10'a bağlı, NOT_RUN |
 
-The exact B1 database checks include `m021-additive-upgrade-preserves-canonical-ledger-and-invoice-identities`,
-real TOTP step-up, draft edit/idempotency and stale-version denial, concurrent
-approval with one immutable category snapshot/K4 posting, one 156.00 payment
-allocation with a zero as-of balance, and reversal restoring the 156.00
-outstanding amount.
+Notlar:
+- Test sayısı (88/988) önceki kayıt olan 77/792'den yüksektir; fark, ana klasörde korunan untracked test dosyalarının (backup/closer/activation) da vitest koşusuna girmesindendir. Hiçbir mevcut test silinmedi veya zayıflatılmadı.
+- `npm.ps1` execution policy engelli olduğundan komutlar `npm.cmd` ile çalıştırıldı (standart yol).
+- Build'de Turbopack, dev'de Webpack kullanılıyor (paket betikleri böyle tanımlı); DEV01 Webpack standardı korundu.
 
-### PostgreSQL command and result
+## 6. Standart kalıcı kayıtları
 
-```powershell
-Set-Location 'C:\Users\tb\Desktop\muhasebe-saas\.data\finance02'
-node --require ./scripts/testing/local-network-only.cjs --conditions=react-server --import tsx ./scripts/db/verify-r2-local.ts --approve-local-fixture --finance02-b1
-```
+- **AGENTS.md:** `## SOURCE02 — Tek Çalışma Dizini Standardı` bölümü eklendi (tek dizin, onaysız worktree yasağı, ajanların geliştirme öncesi dizin doğrulama zorunluluğu).
+- **TASK_STATE.md:** SOURCE02 durum kaydı + CLOSE.01–CLOSE.17 kalıcı görev tablosu (durum sözlüğü: NOT_STARTED/PARTIAL/IMPLEMENTED_NOT_VERIFIED/PASS/BLOCKED/NOT_RUN) eklendi; önceki B1 kayıtları korundu.
+- **ROADMAP.md:** SOURCE02 kararı ve uzlaştırma sonucu bölümü eklendi; önceki FINANCE02/B/B1/B1-CLOSE görev kayıtları silinmedi.
 
-Result: **PASS**, `db02`, 192 checks, `stopped=true`, no reported error.
-Machine-readable evidence: `reports/PUSULA_FINANCE02_B1_POSTGRES_20261129.json`.
+## 7. Sistem kaynakları
 
-Two failed attempts are retained as history and were not counted as passes:
+| Ölçüm | Başlangıç (oturum) | Bitiş (rapor anı) |
+|---|---|---|
+| C: boş disk | 12,62 GB | 21,54 GB |
+| Toplam RAM | 15,75 GB | 15,75 GB |
+| Boş RAM | (ölçülemedi ilk anda) | 4,71 GB |
 
-1. The first run attempted to open a cash fund that already had an opening and
-   collided on its canonical `K3:OPEN:<fund>` source key. The test now uses the
-   existing fund and does not create a second opening event.
-2. The next run reached payment/allocation but queried a fixed December period
-   for an invoice whose synthetic service period was the fixture's current
-   period. Assertions now use the invoice's actual service period.
+3 GB disk eşiği hiçbir aşamada aşılmadı; gereksiz node_modules/PostgreSQL kopyası veya worktree oluşturulmadı.
 
-### Migration integrity and safeguards
+## 8. Commit / push durumu
 
-- All 20 M001–M020 migration SQL files have byte-identical Git blob hashes to
-  `origin/main`; mismatch count: 0.
-- M021 is additive and guarded as a disposable local candidate. Its migration
-  SQL SHA-256 is
-  `e891aef10da71ae093bf209be53fb4b851934fb3663e204c5b55e94230618966`.
-- The M021 acceptance reported equal before/after preservation fingerprints
-  for legacy and financial rows.
-- The full suite initially exposed 27 migration-inventory test failures. Exact
-  successor hashes M017–M021 were added to stock/backup source inventories.
-  Stock application scope remains M001–M016; backup profiles still support
-  only their pinned M001–M017 prefixes and reject newer database histories.
-  No cloud, migration, backup, or restore gate was removed.
+- Bu oturumda kaynak kod değişikliği yapılmadı; değişiklikler dokümantasyon (AGENTS/ROADMAP/TASK_STATE/raporlar) ve koruma amaçlı yerel çalışmalardır.
+- Teslimat: kaynak ağacı `e7ef47c`'te `origin/main` ile eşittir (uzak SHA `git ls-remote` ile doğrulandı). Dokümantasyon commit'i GIT01 kapsamında bu raporla birlikte aşağıda güncellenir.
+- GitHub Actions: yalnız `pusula-close-only` (`workflow_dispatch`); push trigger yok; deployment kaydı yok (önceki doğrulamalarla aynı). Canlı etki riski yok.
 
-## Validation run in this continuation
+## 9. Başarısız / kesintili denemeler (korunur, PASS sayılmaz)
 
-| Check | Result |
-|---|---|
-| Full local PostgreSQL B1 acceptance | PASS — 192 checks; fixture stopped |
-| Focused stock/backup inventory tests | PASS — 4 files / 49 tests |
-| Full Vitest suite | PASS — 77 files / 792 tests |
-| TypeScript | PASS — `node scripts/testing/validate-finance02-a.mjs tsc` |
-| Full ESLint | PASS — `npm run lint` |
-| Offline Prisma generate | PASS — Prisma Client 7.10.1; no env files/datasource |
-| Secrets-free production build | PASS — Next.js 16.4.6 Webpack |
-| Full dependency audit | PASS — 0 vulnerabilities |
-| Production dependency audit | PASS — 0 vulnerabilities |
-| Committed diff whitespace check | PASS with `core.whitespace=cr-at-eol`; the default check flags only M021 CRLF line endings (576 lines), not trailing spaces |
-| M001–M020 byte comparison | PASS — 20 files, 0 mismatches |
-| Disk threshold | PASS — 14.99 GB free at final measurement, above 3 GB floor |
+1. İlk `npm run build` denemesi oturum kesintisiyle yarıda kaldı (BUILD_ID oluşmadı); ikinci deneme tamamlandı ve PASS oldu. Yalnız ikinci deneme kanıttır.
+2. DEV01 ilk HTTP kontrolü 60 sn timeout ile başarısız oldu (ilk istek webpack derlemesini tetikledi); 300 sn timeout ile tekrarında 200 alındı. İkinci sonuç kanıttır; ilk timeout korunur.
+3. `npm` (ps1) PowerShell execution policy engeli — `npm.cmd` ile aşıldı.
+4. Geçmiş oturumlardan (e7ef47c tarihçesi): close fixture denemeleri diagnostic amaçlıydı, silindi; hiçbir başarısız deneme PASS sayılmadı.
 
-The first full Vitest attempt (before inventory updates) had 27 failures in
-stock/backup inventory guards; after exact pins and an explicit unsupported
-newer-history assertion, focused checks passed 49/49 and the full suite passed
-792/792.
+## 10. Değişen / korunan dosyalar
 
-## GitHub, deployment, and security boundary
+**Commit edilecek (bu teslimat):** `AGENTS.md`, `ROADMAP.md`, `TASK_STATE.md`, `LAST_REPORT.md`, `reports/PUSULA_SOURCE02_CONSOLIDATED_20261130.md`, `reports/PUSULA_LAST_REPORT_BEFORE_SOURCE02_20261130.md` (arşiv).
 
-- GitHub Actions lists one active workflow, `pusula-close-only`; it is manual
-  `workflow_dispatch` only and has no push trigger. It was not dispatched.
-- The public GitHub deployments API returned an empty list. No repository
-  Vercel/Netlify/Fly/Render/Wrangler/Docker deployment configuration was found.
-  External provider settings are not visible from this worktree.
-- `.env`, `.env.local`, `.data`, `node_modules`, and `.next` are ignored. Only
-  synthetic local fixtures were used; no real business data or credentials
-  were included in the acceptance report.
-- No live Neon connection, live migration/deployment, closer action, R2,
-  backup, restore, or production financial operation was used.
+**Commit edilmeden korunan (bilinçli hariç):**
+- `scripts/backup/risk-managed-lease.ts`, `risk-managed-worker.ts`, `verify-local.ts` — yerel benzersiz backup çalışması; finans teslimatına karıştırılmaz.
+- `reports/PUSULA_FINANCE02_A_GET_BUDGETS_PHASE1/PHASE2_20261128.json` — worktree ölçüm güncellemeleri (önceki teslimatlarda da hariç tutulmuştu).
+- Worktree'den kopyalanan yarım kalmış artefaktlar: `reports/PUSULA_FINANCE02_B_IMPLEMENTATION_20261128.md`, `PUSULA_LAST_REPORT_BEFORE_FINANCE02_A_MAIN/A_ROOT/B1_20261129.md`, `PUSULA_PHASE1_B_20261126.json`, `PUSULA_PHASE2_B_20261126_FINANCE02_WORKTREE.json`, `scripts/testing/probe-close-*.mjs`.
+- Arşiv: `.data/source02-preserve-20261129/` (farklılaşan 8 yerel nüsha + 12 identical nüsha).
+- Eski backup/R2/closer untracked dosyaları (docs/operations, docs/validation, reports/PUSULA_CLOSER_* vb.) — önceki standartlar gereği dokunulmadı, teslimat dışı.
 
-## Changed files and exclusions
+## 11. NOT_RUN kalan kalemler (B1-CLOSE'a devredilir)
 
-Source/schema/migration: `prisma/schema.prisma`,
-`prisma/migrations/202611290021_finance02_b1_expense_lifecycle/migration.sql`,
-`scripts/db/local-r2-setup.ts`, `scripts/db/verify-people-app.ts`,
-`scripts/db/verify-r2-local.ts`, `scripts/backup/source-profile.ts`,
-`scripts/backup/source-profile-pins.json`, `scripts/stock/migrate.ts`,
-`src/components/cloud-desk.tsx`, `src/components/expense-desk.tsx`,
-`src/components/finance-desk.tsx`, `src/components/people-panel.tsx`,
-`src/lib/cloud/expense-contracts.ts`, `src/lib/people-contracts.ts`,
-`src/server/cloud/business/accounting/accounts.ts`,
-`src/server/cloud/business/accounting/expenses.ts`,
-`src/server/cloud/business/people.ts`.
+CLOSE.02–CLOSE.15 kapsamındaki gerçek ekonomik kabuller (3.000 TL peşin, 6.000 TL vadeli, 6.100 TL fatura + 4.000/2.100 ödeme senaryosu), gerçek PostgreSQL B1-CLOSE fixture'ı, gerçek Chrome/restart/responsive matrisi, performans profili ve CLOSE.09 güvenlik matrisi bu oturumda **NOT_RUN**'dır. Bu rapor yalnız SOURCE02 kaynak uzlaştırması ve ana klasör teknik kabulüdür; FINANCE02-B1 hâlâ **PARTIAL / IN_PROGRESS**'tir ve STABLE — LOCAL verilmemiştir.
 
-Tests: `tests/backup-release-profile.test.ts`,
-`tests/finance-ui-reads.test.ts`, `tests/finance-workspace.test.tsx`,
-`tests/people-contracts.test.ts`.
+## 12. Sonraki adım
 
-Handoff/report files: `AGENTS.md`, `ROADMAP.md`, `TASK_STATE.md`,
-`LAST_REPORT.md`, `reports/PUSULA_FINANCE02_B1_IMPLEMENTATION_20261129.md`,
-`reports/PUSULA_FINANCE02_B1_POSTGRES_20261129.json`.
-
-Excluded and preserved: modified
-`reports/PUSULA_FINANCE02_A_GET_BUDGETS_PHASE1_20261128.json` and
-`reports/PUSULA_FINANCE02_A_GET_BUDGETS_PHASE2_20261128.json`; untracked
-`reports/PUSULA_FINANCE02_B_IMPLEMENTATION_20261128.md`,
-`reports/PUSULA_LAST_REPORT_BEFORE_FINANCE02_A_MAIN_20261128.md`,
-`reports/PUSULA_LAST_REPORT_BEFORE_FINANCE02_A_ROOT_20261128.md`,
-`reports/PUSULA_LAST_REPORT_BEFORE_FINANCE02_B1_20261129.md`,
-`reports/PUSULA_PHASE1_B_20261126.json`, and
-`reports/PUSULA_PHASE2_B_20261126.json`.
-Secrets, environment files, actual customer/personnel/financial data,
-PostgreSQL data directories, `node_modules`, `.next`, and disposable
-fixture/runtime logs are excluded from staging.
-
-## Delivery state and next steps
-
-The exact 27-file B1 source/test/report package was reviewed and committed as
-`d279ccd723615ea037655c5ae461a6fac7d0fab2`, then pushed by fast-forward to
-`origin/main`. The remote SHA matched immediately after that push. Only the two
-modified A budget JSONs and six listed untracked archive/report files remain
-outside the commit; the separate dirty repository-root checkout was untouched.
-The source push preflight found one manual `pusula-close-only` workflow with no
-push trigger, an empty public deployments API result, and no deployment
-configuration in the repository. External hosting settings are not visible.
-No live deployment or migration was invoked.
-
-FINANCE02-B1 stays **PARTIAL / IN_PROGRESS**. Complete B1-specific real
-Chrome/restart, cash/credit UI, and partial-payment coverage before calling the
-package accepted. B2/B3/B4/C/D were not started. Live/production/human
-acceptance remains **NOT_RUN**. This report-only synchronization is pushed
-separately as `15ba9a7ed12bb5902d2859f67d35ad9d429d6f30`
-(`docs(pusula): record FINANCE02-B1 delivery`); the post-push local/remote SHA
-equality passed.
-
-## FINANCE02-B1-CLOSE, 29.11.2026
-
-The close task was reclassified as **PARTIAL**. The latest baseline
-disposable PostgreSQL M001–M021 run passed with exit 0; close-specific real
-Chrome, 3000 TRY cash expense, 6000 TRY credit expense, 6100 TRY invoice,
-4000 plus 2100 partial/full payments, close-specific restart, viewport
-screenshots, and close performance measurements remain NOT_RUN or unresolved.
-
-Diagnostic close fixture attempts were removed and are not counted as PASS.
-They exposed a close-fund opening and browser verifier mismatch, not a
-completed economic acceptance. No product migration or second ledger was
-added. M001–M020 remain byte-identical; M021 remains additive local-only.
-
-The close report is
-`reports/PUSULA_FINANCE02_B1_CLOSE_IMPLEMENTATION_20261129.md`. Its current
-decision is PARTIAL. Live/production/human/WCAG acceptance remains NOT_RUN.
-B2/B3/B4/C/D and PERF03 optimization were not started.
-
-Run the app only from the finance worktree:
-
-```powershell
-Set-Location 'C:\Users\tb\Desktop\muhasebe-saas\.data\finance02'
-npm.cmd run dev
-```
-
-After a local production build, `npm.cmd run start` is also a local command;
-neither command constitutes live or production financial acceptance.
+FINANCE02-B1-CLOSE MASTER talimatına `C:\Users\tb\Desktop\muhasebe-saas` ana klasöründen PAKET 2 (dinamik kategori ve gider motoru eksikleri) ile devam edilir. `.data/finance02` worktree'si kanıt korunana kadar silinmez. B2/B3/B4/C/D başlamaz; sonraki aşama için kullanıcı onayı gereklidir.

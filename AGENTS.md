@@ -44,6 +44,10 @@ Eksik OWN/DENY/personel/fon kapsamını genel toplam gibi sunma. Rapor ve export
 
 FINANCE02-A/B/C/D, FIN01–FIN12 ve FINANCE02.1–02.16'nın tamamlayıcı iş paketleridir; aynı sonucu iki kez sayma. Yerel kabul cloud gate'i veya canlı finans kullanımını açmaz. Sonraki aşamayı kullanıcı onayı olmadan başlatma.
 
+## SOURCE02 — Tek Çalışma Dizini Standardı
+
+Tek aktif geliştirme dizini `C:\Users\tb\Desktop\muhasebe-saas` olacaktır. Farklı Git branch'leri kullanılabilir ancak kullanıcı açık onayı olmadan yeni worktree veya ikinci fiziksel geliştirme klasörü oluşturulamaz. Bu kural Codex, Copilot, DeepSeek, MiMo ve gelecekte kullanılacak bütün geliştirme ajanları için geçerlidir. Bütün ajanlar geliştirme öncesinde aktif çalışma dizinini doğrulamalıdır.
+
 ## HANDOVER01 — Devir ve Sonraki Aşama Protokolü
 
 Her geliştirme teslimatının sonunda `TASK_STATE.md` güncel tutulur. Bu dosya; aktif görev, worktree yolu, branch, başlangıç/bitiş SHA'sı, tamamlanan ve kalan kapsam, değişen dosyalar, test/kabul sonuçları ve önerilen sonraki adımı içerir. Devir alan ajan önce gerçek `git remote -v`, `git ls-remote origin refs/heads/main`, `git status`, `git rev-parse HEAD` ve worktree durumunu doğrular; önceki rapor ve kanıtları silmez veya yeniden adlandırmaz.
