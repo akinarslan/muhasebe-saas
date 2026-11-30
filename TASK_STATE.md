@@ -36,7 +36,7 @@ Son güncelleme: 29.11.2026
 
 B1 kararı: **STABLE — LOCAL**. FINANCE02 bütünü PARTIAL; canlı/insan-WCAG kabulü NOT_RUN. Konsolide rapor: `reports/PUSULA_FINANCE02_B1_CLOSE_MASTER_IMPLEMENTATION_20261130.md`.
 
-Teslimat kaydı: `verify-finance02-b1-close.ts` (yeni) + `verify-people-app.ts` entegrasyonu + REP02 kuralları. Close kabul kanıtları: `--finance02-b1` → 207 kontrol PASS; `--finance02-b1 --browser` → 221 kontrol PASS (gerçek Chrome).
+Teslimat kaydı: `verify-finance02-b1-close.ts` (yeni) + `verify-people-app.ts` entegrasyonu + REP02 kuralları. Close kabul kanıtları: `--finance02-b1` → 207 kontrol PASS; `--finance02-b1 --browser` → 221 kontrol PASS (gerçek Chrome). GIT01: kaynak commit `f75c2bac3d233e138a62ae6fd6a51f9b8cc6d774` (`feat(finance02-b1-close): verify close acceptance on real service and PostgreSQL`) fast-forward push edildi; yerel/uzak SHA eşitliği doğrulandı.
 
 Durum sözlüğü: NOT_STARTED / PARTIAL / IMPLEMENTED_NOT_VERIFIED / PASS / BLOCKED / NOT_RUN. NOT_RUN hiçbir zaman PASS sayılmaz.
 
